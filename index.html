@@ -411,6 +411,16 @@ ART.habitat=`<svg viewBox="0 0 320 200" aria-hidden="true"><rect width="320" hei
   <path d="M232 70c-8-10-24 0-12 12l12 12 12-12c12-12-4-22-12-12z" fill="#D2E2B6" stroke="#1E2B16" stroke-width="3"/>
   <line x1="70" y1="158" x2="250" y2="158" stroke="#1E2B16" stroke-width="3" stroke-linecap="round"/></svg>`;
 ART.resilus=ART.habitat;
+ART.executive=ART.reinvent; ART.solutions=ART.channels; ART.growth=ART.boostability; ART.digital=ART.insights;
+ART.startup=`<svg viewBox="0 0 320 200" aria-hidden="true"><rect width="320" height="200" fill="#E0E9C6"/>
+  <g fill="#1E2B16"><circle cx="70" cy="50" r="3"/><circle cx="250" cy="40" r="3"/><circle cx="270" cy="120" r="2.5"/><circle cx="56" cy="130" r="2.5"/></g>
+  <g transform="rotate(35 160 100)">
+    <path d="M160 34c22 18 30 44 26 78h-52c-4-34 4-60 26-78z" fill="#fff" stroke="#1E2B16" stroke-width="3" stroke-linejoin="round"/>
+    <circle cx="160" cy="76" r="11" fill="#4C7A2A" stroke="#1E2B16" stroke-width="3"/>
+    <path d="M134 98l-16 22 20-4zM186 98l16 22-20-4z" fill="#C9DCAA" stroke="#1E2B16" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M146 114q14 34 28 0" fill="#EEF0C8" stroke="#1E2B16" stroke-width="3" stroke-linejoin="round"/>
+  </g>
+  <g transform="translate(232 150)"><circle r="24" fill="#4C7A2A" stroke="#1E2B16" stroke-width="3"/><text y="8" text-anchor="middle" font-family="Geist,system-ui" font-weight="700" font-size="22" fill="#fff">$</text></g></svg>`;
 const STICKER = `<svg class="sticker" viewBox="0 0 300 300" role="img" aria-label="Ari’s monogram sticker">
   <circle cx="150" cy="150" r="140" fill="#DCE8C4" stroke="#1E2B16" stroke-width="4"/>
   <circle cx="150" cy="150" r="104" fill="#fff" stroke="#1E2B16" stroke-width="4"/>
@@ -421,35 +431,41 @@ const STICKER = `<svg class="sticker" viewBox="0 0 300 300" role="img" aria-labe
 
 /* ---------- Content ---------- */
 const CASES = [
-  {id:"reinvent", kind:"work", tint:"sky", name:"AWS Executive Marketing", hook:"Getting 5,000 busy executives to actually show up.",
-   stat:"$10B+ pipeline", role:"Digital Marketing Manager", when:"2023–2025", where:"AWS · New York",
+  {id:"executive", kind:"work", tint:"sky", name:"Executive Marketing", hook:"Getting 5,000 busy executives to actually show up.",
+   stat:"$10B+ pipeline", role:"Digital Marketing Program Manager", when:"Jul 2023–Aug 2025", where:"AWS Global Executive Marketing · New York",
    tags:["Enterprise B2B","Event marketing","ABM","Sports marketing"],
    setup:"Executives have very full calendars, and re:Invent is AWS’s biggest event of the year. My job was to move the right leaders from “invited” to “in the room,” while running digital campaigns for executive and pan-Amazon engagements, account-based marketing and sports marketing.",
-   did:["Built the re:Invent demand generation strategy in Marketo, aimed at 5,000+ executives","Shaped audience targeting and personalized engagement for executive events and briefings","Tuned live campaigns in Salesforce and AI-enabled analytics tools on deliverability, open rate, CTR and unsubscribes","Ran social for the AWS Executive Insights LinkedIn page","Scoped and piloted new event-tech vendors to cut manual work and get real-time feedback"],
+   did:["Built the re:Invent demand generation strategy in Marketo, aimed at 5,000+ executives","Managed end-to-end digital campaigns for executive and pan-Amazon engagements, ABM and sports marketing","Shaped audience targeting and personalized engagement for executive events and briefings","Tuned live campaigns in Salesforce and AI-enabled analytics tools on deliverability, open rate, CTR and unsubscribes","Ran social for the AWS Executive Insights LinkedIn page","Scoped and piloted new event-tech vendors to cut manual work and get real-time feedback"],
    results:[["$10B+","marketing pipeline revenue contributed"],["+10%","re:Invent invite-to-attended conversion"],["5,000+","executives targeted"]]},
-  {id:"channels", kind:"work", tint:"pink", name:"AWS Channel Marketing", hook:"One launch, many languages, zero lost in translation.",
-   stat:"15,000+ interactions", role:"Channels Marketing Manager", when:"2025–2026", where:"AWS Integrated Demand Center · New York",
-   tags:["Lifecycle","Localization","Product launches","Startups"],
-   setup:"AWS launches don’t happen in one language or one channel. I led localization for multi-language launches across EMEA, and ran the email program that helped startups, from pre-Series A to scaled, sign up for AWS Activate credits.",
-   did:["Led localization for multi-language launches, using email and A/B tests to sharpen messaging","Lined up launch and activation campaigns across email, organic social, paid media and paid search for developer tools and European Sovereign Cloud","Directed lifecycle email for startups: launches, nurture streams and newsletters","Built B2B targeting and messaging with product marketing, creative, sales and analytics"],
-   results:[["15,000+","unique customer interactions"],["EMEA","multi-language, multi-product launches"]]},
-  {id:"boostability", kind:"work", tint:"sun", name:"Boostability", hook:"Growing a startup with an ad budget of exactly $0.",
-   stat:"4× engagement", role:"Growth Marketing Intern", when:"Sept–Nov 2026", where:"Remote · EdTech",
+  {id:"startup", kind:"work", tint:"peach", name:"Startup Marketing", hook:"Getting founders to build on AWS from day one.",
+   stat:"AWS Activate", role:"Channels Marketing Manager", when:"Aug 2025–Jun 2026", where:"AWS Integrated Demand Center · New York",
+   tags:["Lifecycle email","Startups","Nurture","A/B testing"],
+   setup:"Startups pick their cloud early, and switching later is hard. AWS Activate gives startups credits to get going. I ran the email program that moved founders, from pre-Series A to scaled companies, into Activate.",
+   did:["Directed lifecycle email strategy for pre-Series A and scaled startups","Built launch emails, nurture streams and newsletters that drove sign-ups to the AWS Activate credit program","Used email and A/B tests to sharpen messaging for each stage","Partnered with product marketing, creative, sales and analytics on startup targeting"],
+   results:[["Pre-A → scale","startup stages the program served"],["3","program types: launches, nurture streams, newsletters"]]},
+  {id:"solutions", kind:"work", tint:"pink", name:"Solutions Marketing", hook:"One launch, many languages, zero lost in translation.",
+   stat:"15,000+ interactions", role:"Channels Marketing Manager", when:"Aug 2025–Jun 2026", where:"AWS Integrated Demand Center · New York",
+   tags:["Product launches","Localization","EMEA","Integrated campaigns"],
+   setup:"AWS launches don’t happen in one language or one channel. I led localization for multi-language launches across EMEA, and lined up launch campaigns for developer tools and European Sovereign Cloud. My first taste of solutions marketing came earlier, as an intern at SAP.",
+   did:["Led localization for multi-language launches across product lines, using email and A/B tests to optimize messaging","Aligned launch and activation campaigns across email, organic social, paid media and paid search for developer tools and European Sovereign Cloud in EMEA","Built B2B targeting and campaign messaging with product marketing, creative, sales and analytics","At SAP (2019), organized 150+ content assets from the SAP Fieldglass and SAP Ariba solution marketing teams into one shared platform, and helped plan SAP Fieldglass’s largest tradeshow"],
+   results:[["15,000+","unique customer interactions"],["EMEA","multi-language, multi-product launches"],["150+","solution marketing assets organized at SAP"]]},
+  {id:"growth", kind:"work", tint:"sun", name:"Growth Marketing", hook:"Growing a startup with an ad budget of exactly $0.",
+   stat:"4× engagement", role:"Growth Marketing Intern", when:"Sept–Nov 2026", where:"Boostability · Remote",
    tags:["Organic growth","Events","Go-to-market","EdTech / AI"],
    setup:"Boostability is a bootstrapped student assignment management platform. No paid budget means every post and every event has to earn its own attention. I led organic LinkedIn and brand messaging, ran event outreach, and wrote the go-to-market plan from a blank page.",
    did:["Set the organic LinkedIn strategy and brand voice","Ran outreach for workshops and events through targeted messaging, email and partnerships","Built marketing and sales plans from scratch: target audiences, outreach channels and performance tracking"],
    results:[["4×","average post engagement"],["75","event registrations"],["47%","attendance rate"]]},
-  {id:"insights", kind:"work", tint:"mint", name:"Executive Insights Content", hook:"Keeping the content calendar full, and worth reading.",
-   stat:"+40% engagement", role:"Digital Marketing Specialist", when:"2022–2023", where:"AWS · Seattle",
+  {id:"digital", kind:"work", tint:"mint", name:"Digital Marketing", hook:"Keeping the content calendar full, and worth reading.",
+   stat:"+40% engagement", role:"Digital Marketing Specialist", when:"Apr 2022–Jun 2023", where:"AWS Global Executive Marketing · Seattle",
    tags:["Content strategy","Copywriting","Organic + paid social"],
    setup:"Executive content only works if it ships on time and sounds like the brand. I owned the editorial calendar and the daily social voice for AWS’s executive marketing team.",
-   did:["Managed the editorial calendar and rallied cross-functional teams to launch 3–5 high-impact pieces a quarter","Wrote daily social copy and reviewed agency creative for brand voice","Designed surveys for customers and sales teams that raised response rates and standardized metrics"],
+   did:["Managed the editorial calendar and rallied cross-functional teams to launch 3–5 high-impact pieces a quarter","Promoted each piece across organic social and paid media","Wrote daily social copy and reviewed agency creative for brand voice","Designed surveys for customers and sales teams that raised response rates and standardized metrics"],
    results:[["+40%","engagement"],["3–5","flagship pieces per quarter"]]},
-  {id:"sales", kind:"work", tint:"lilac", name:"AWS Demand Gen Sales", hook:"Where I learned exactly what a lead is worth.",
-   stat:"$615K ARR", role:"Associate Account Executive", when:"2021–2022", where:"AWS · Seattle",
+  {id:"sales", kind:"work", tint:"lilac", name:"Demand Gen Sales", hook:"Where I learned exactly what a lead is worth.",
+   stat:"$615K ARR", role:"Associate Account Executive", when:"Jun 2021–Apr 2022", where:"AWS Demand Generation Sales · Seattle",
    tags:["Sales","Startups to enterprise","Partnerships"],
    setup:"Before I marketed to customers, I sold to them. I matched startups, SMBs and enterprises with the right technical experts, partners and account teams, which is why I still think about marketing in pipeline.",
-   did:["Uncovered customers’ goals, decision makers and blockers, then routed them to the right resources","Built playbooks and pitch decks for the Demand Gen team","Secured 10+ co-sell opportunities through negotiation and partnership"],
+   did:["Generated $615K in ARR in Q4 2021, beating lead generation targets by 140%","Uncovered customers’ goals, decision makers and blockers, then routed them to the right resources","Built playbooks and pitch decks for the Demand Gen team","Secured 10+ co-sell opportunities through negotiation and partnership","As a demand gen sales intern (2019–2020), sourced and engaged 300+ customer prospects"],
    results:[["$615K","ARR in Q4 2021"],["140%","of lead generation target"],["10+","co-sell opportunities"]]},
   {id:"sleeppillow", kind:"project", tint:"lilac", name:"SleepPillow", hook:"How might we improve sleep?",
    stat:"Product Studio", role:"Product Studio team member", when:"Fall 2026", where:"Cornell Tech Product Studio",
@@ -869,7 +885,8 @@ const LANDMARK=[
 const app=document.getElementById("app");
 const VIEWS={work:workView,projects:projectsView,resume:resumeView,pov:povView,about:aboutView};
 function route(){
-  let h=(location.hash||"#about").slice(1); if(h==="now"||h==="home") h="about"; if(h==="interests") h="pov";
+  let h=(location.hash||"#about").slice(1);
+  const OLD={"case-reinvent":"case-executive","case-channels":"case-solutions","case-boostability":"case-growth","case-insights":"case-digital"}; if(OLD[h]) h=OLD[h]; if(h==="now"||h==="home") h="about"; if(h==="interests") h="pov";
   let page;
   if(h==="connect"){ if(!app.innerHTML) {app.innerHTML=aboutView();setNav("about");bindPath()} bindResume(); document.getElementById("connect").scrollIntoView(); return }
   if(VIEWS[h]){app.innerHTML=VIEWS[h]();page=h}
