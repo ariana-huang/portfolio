@@ -293,7 +293,9 @@ button.knob:hover{transform:rotate(40deg)}
 .show-media.shots:hover .window{transform:translateY(-6px) rotate(-.6deg)}
 .show-media.shots:hover .window.mini{transform:translateY(-10px) rotate(5deg)}
 .case-head .cover img{display:block;width:100%;height:100%;object-fit:cover}
-.shotgrid{display:grid;gap:20px}
+.shotgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.shotgrid figure:first-child{grid-column:1/-1}
+@media (max-width:620px){.shotgrid{grid-template-columns:1fr}}
 .shotgrid figure{margin:0;display:grid;gap:8px}
 .shotgrid img{display:block;width:100%;height:auto;border-radius:16px;border:1.5px solid var(--line)}
 .shotgrid figcaption{font-size:14px;color:var(--muted)}
@@ -349,6 +351,8 @@ button.knob:hover{transform:rotate(40deg)}
 .show-media.shots .floater{top:auto;right:auto;bottom:clamp(14px,2.4vw,22px);left:clamp(14px,2.4vw,22px)}
 .window.tablet{border:0;padding:clamp(4px,.6vw,7px);background:#141418;border-radius:clamp(12px,1.4vw,18px);box-shadow:0 0 0 1px rgba(255,255,255,.08) inset,0 30px 46px -18px rgba(20,20,30,.6)}
 .window.tablet img{border-radius:clamp(8px,1vw,12px)}
+.learn-head{font-family:var(--f-accent);font-style:italic;font-size:clamp(26px,3vw,34px);line-height:1.15;color:var(--accent);margin:0}
+.learn-sub{font-size:18px;margin-top:6px}
 /* Home doors */
 .door{text-decoration:none;display:grid;gap:10px;align-content:start}
 .door h3{font-size:22px}
@@ -524,13 +528,16 @@ const CASES = [
   {id:"sleeppillow", kind:"project", tint:"lilac", name:"SleepPillow", hook:"How might we improve sleep?",
    stat:"Product Studio", role:"Product Studio team member", when:"Fall 2026", where:"Cornell Tech Product Studio",
    link:["Try the app prototype","https://sleeppillow.vercel.app/app"], domain:"sleeppillow.vercel.app",
-   shots:[["images/sleeppillow-site.jpg","SleepPillow landing page: From screen time to dream time"],["images/sleeppillow-app.jpg","SleepPillow app: wind-down timer, tonight’s settings and soundscapes"]],
+   shots:[["images/sleeppillow-site.jpg","SleepPillow landing page: From screen time to dream time"],["images/sleeppillow-app.jpg","SleepPillow app: wind-down timer, tonight’s settings and soundscapes"],["images/sleeppillow-problem.jpg","Customer problem: we know how to sleep better, we struggle to do it"],["images/sleeppillow-experiments.jpg","Maker Day 3: three simple tests built on real user actions"],["images/sleeppillow-evidence.jpg","Demo Day evidence: all three experiments hit their targets"]],
    summary:"Students and young professionals know how to sleep better, but screens follow them to bed and a busy mind keeps them up. Today’s fixes, like app blockers, meditation apps and cooling pillows, each solve one piece. SleepPillow turns the whole wind-down into one routine that starts on its own: lie down, and the pillow begins cooling, calming audio and gentle haptics while locking distracting apps.",
    highlights:[["20","interviews with students and young professionals"],["3","steps: set your preferences, rest your head, let your routine begin"]],
    tags:["Health tech"],
    setup:"In Cornell Tech’s Product Studio, my team asked how we might improve sleep. We interviewed 20 students and working professionals and heard the same thing: people know what they should do, but following through is the hard part. Screens follow them into bed, stress keeps their minds active even when they’re tired, and the people who sleep well tend to have consistent routines and comfortable spaces. Existing tools solve one piece at a time, so we designed for the whole transition from scrolling to sleep.",
-   did:["Researched the sleep industry’s players, profits, processes and pain points","Pinned down an unmet moment: the scroll right before bed","Interviewed 20 students and working professionals to find what actually stands between them and better sleep","Shaped the concept into SleepPillow: one pillow with cooling, wave audio, gentle haptics and an app lock, with no wearable required","Designed the routine to start automatically when your head hits the pillow, so winding down doesn’t depend on remembering","Designed the landing page around a simple promise, “From screen time to dream time,” and a three-step routine","Built an interactive prototype of the companion app, with a wind-down timer, tonight’s settings and soundscapes like Ocean, Rain and Night breeze"],
-   results:[]},
+   did:["Researched the sleep industry and interviewed 20 students and working professionals to find what actually stands between them and better sleep","Defined the customer as bedtime scrollers, with a wedge of college students and early-career professionals","Shaped the concept into SleepPillow: one pillow with cooling, wave audio, gentle haptics and an app lock, with no wearable required","Designed the routine to start automatically when your head hits the pillow, so winding down doesn’t depend on remembering","Scored 20 hypotheses and picked the riskiest to test first: will people choose it, pay for it and keep using it","Modeled unit economics from existing components: a $129–$179 price and an estimated $24–$104 contribution per pillow before acquisition","Designed the landing page around a simple promise, “From screen time to dream time,” and built an interactive prototype of the companion app"],
+   results:[["7 of 12","chose the integrated routine over separate tools"],["5 of 20","kept a $149 deposit for 48 hours (3 of 20 at $179)"],["6 of 8","used the routine on 5 of the final 7 nights"]],
+   learned:{head:"People wanted the routine, not the pillow.",
+     body:["All three experiments hit their targets, but what people chose, paid for and kept using was the wind-down routine itself. Non-wearable tracking and wind-down routines already exist, so a pillow on its own adds cost and risk without enough new value.","Our verdict: the problem is real, but SleepPillow isn’t worth building. Before any hardware, we’d run a no-hardware test to prove people pick the pillow over tools they already use."],
+     next:["Plan for the real timeline: hardware that passes compliance checks and is safe to use takes longer than a semester","Choose a solution we can build and test, not one that depends on a physical product","Narrow to one segment with sharper sleep needs, like athletes or travelers"]}},
   {id:"resilus", kind:"project", tint:"sky", name:"Resilus", hook:"From risk to action.",
    stat:"Go-to-market", role:"Go-to-market team member (team of 5)", when:"Fall 2026", where:"Cornell Tech",
    shots:[["images/resilus-campaign.jpg","Launch campaign slide: From risk to action"],["images/resilus-workspace.jpg","Resilus workspace: portfolio overview and financial recovery application"],["images/resilus-journey.jpg","Customer journey: before, during and after a disaster"],["images/resilus-90-day-plan.jpg","90-day launch plan: awareness, consideration, conversion"]],
@@ -648,7 +655,8 @@ function caseView(id){
       <section><h2>The setup</h2><p>${esc(c.setup)}</p></section>
       <section><h2>What I did</h2><ul>${c.did.map(d=>`<li>${esc(d)}</li>`).join("")}</ul></section>
       ${c.shots?`<section><h2>A look at it</h2><div class="shotgrid">${c.shots.map(([src,alt])=>`<figure><img src="${src}" alt="${esc(alt)}" loading="lazy"><figcaption>${esc(alt)}</figcaption></figure>`).join("")}</div></section>`:""}
-      ${c.results.length?`<section><h2>How it went</h2><div class="results">${c.results.map(([n,l])=>`<div class="t-${c.tint}"><span class="n">${esc(n)}</span><span class="l">${esc(l)}</span></div>`).join("")}</div></section>`:""}
+      ${c.results.length?`<section><h2>${c.learned?"What we tested":"How it went"}</h2><div class="results">${c.results.map(([n,l])=>`<div class="t-${c.tint}"><span class="n">${esc(n)}</span><span class="l">${esc(l)}</span></div>`).join("")}</div></section>`:""}
+      ${c.learned?`<section><h2>What we learned</h2><p class="learn-head">${esc(c.learned.head)}</p>${c.learned.body.map(t=>`<p>${esc(t)}</p>`).join("")}<h3 class="learn-sub">What we’d do differently</h3><ul>${c.learned.next.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></section>`:""}
     </div>
     ${list.length>1?`<nav class="pager" aria-label="More">
       ${list.length>2?`<a href="#case-${prev.id}"><span class="label">← Previous</span><b>${esc(prev.name)}</b></a>`:""}
