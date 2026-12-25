@@ -380,6 +380,7 @@ ART.habitat=`<svg viewBox="0 0 320 200" aria-hidden="true"><rect width="320" hei
   <rect x="116" y="104" width="20" height="20" rx="3" fill="#FFF0BF" stroke="#1B1B1F" stroke-width="3"/><rect x="184" y="104" width="20" height="20" rx="3" fill="#FFF0BF" stroke="#1B1B1F" stroke-width="3"/>
   <path d="M232 70c-8-10-24 0-12 12l12 12 12-12c12-12-4-22-12-12z" fill="#FFE1EC" stroke="#1B1B1F" stroke-width="3"/>
   <line x1="70" y1="158" x2="250" y2="158" stroke="#1B1B1F" stroke-width="3" stroke-linecap="round"/></svg>`;
+ART.resilus=ART.habitat;
 const STICKER = `<svg class="sticker" viewBox="0 0 300 300" role="img" aria-label="Ari’s monogram sticker">
   <circle cx="150" cy="150" r="140" fill="#DCE6FF" stroke="#1B1B1F" stroke-width="4"/>
   <circle cx="150" cy="150" r="104" fill="#fff" stroke="#1B1B1F" stroke-width="4"/>
@@ -429,6 +430,15 @@ const CASES = [
    tags:["Health tech"],
    setup:"SleepPillow was my team’s project in Cornell Tech’s Product Studio. The sleep market is crowded with mattresses, wearables and apps, so we asked how we might improve sleep, and focused on the moment none of them own: the hand-off from screen to sleep.",
    did:["Researched the sleep industry’s players, profits, processes and pain points","Pinned down an unmet moment: the scroll right before bed","Shaped the concept into SleepPillow: one pillow with cooling, wave audio, gentle haptics and an app lock that cuts late-night distractions","Designed the landing page around a simple promise, “From screen time to dream time,” and a three-step routine","Built an interactive prototype of the companion app, with a wind-down timer, tonight’s settings and soundscapes like Ocean, Rain and Night breeze"],
+   results:[]},
+  {id:"resilus", kind:"project", tint:"sky", name:"Resilus", hook:"From risk to action.",
+   stat:"Go-to-market", role:"Go-to-market team member (team of 5)", when:"Fall 2026", where:"Cornell Tech",
+   shots:[["images/resilus-campaign.jpg","Launch campaign slide: From risk to action"],["images/resilus-workspace.jpg","Resilus workspace: portfolio overview and financial recovery application"],["images/resilus-journey.jpg","Customer journey: before, during and after a disaster"],["images/resilus-90-day-plan.jpg","90-day launch plan: awareness, consideration, conversion"]],
+   summary:"Resilus is an AI-powered platform that helps property owners protect their buildings before a disaster and fund their recovery after one. On a five-person team, I built its go-to-market strategy: who to sell to first, how to stand out and how to reach them.",
+   highlights:[["5–30","properties per owner: our Tampa Bay launch wedge"],["$6K","annual subscription we priced for up to 5 properties"]],
+   tags:["Climate & disaster recovery tech"],
+   setup:"Billion-dollar weather disasters now hit the U.S. more than ten times a year. Property owners can measure their risk, but acting on it means piecing together risk reports, contractor quotes and funding options across consultants and spreadsheets. Resilus closes that gap, and our job was to plan how it goes to market.",
+   did:["Split the market into three segments (mid-sized multifamily owners, institutional owners and REITs, and small independent landlords) and mapped how each one buys","Picked a narrow launch wedge: professionally managed multifamily owners with 5 to 30 properties in Tampa Bay and Southwest Florida, where Hurricanes Helene and Milton hit in 2024","Mapped the competition, from Jupiter Intelligence and First Street to RockRose Risk and Hagerty Consulting, on a perceptual map","Wrote the positioning statement and brand ladder: turn hurricane and flood exposure into financially informed improvement plans","Planned founder-led channels: local industry events first, then LinkedIn, targeted email and broker and lender referrals","Priced a $3,000 pilot for 3 to 5 properties leading into a $6,000 annual subscription","Built the “From Risk to Action” launch campaign and a 90-day plan: about 50 discovery calls, 6 to 8 qualified opportunities and 1 to 3 paid pilots"],
    results:[]},
   {id:"habitat", kind:"project", tint:"mint", name:"#HabitatChallenge", hook:"A student fundraiser for a very real housing problem.",
    stat:"Co-founder", role:"Co-founder & Marketing Lead", when:"2019", where:"Bloomington, Indiana",
@@ -502,7 +512,7 @@ function homeView(){
   <section class="sh" aria-labelledby="s-h"><span class="label">Start here</span><h2 id="s-h">Pick a <span class="hi">door</span>.</h2></section>
   <div class="nowgrid">
     <a class="panel door t-sky" href="#work"><span class="label">Work</span><h3>Five years of AWS marketing, plus a startup</h3><span class="go">See the roles →</span></a>
-    <a class="panel door t-peach" href="#projects"><span class="label">Projects</span><h3>Side quests: a product concept and a fundraiser</h3><span class="go">See the projects →</span></a>
+    <a class="panel door t-peach" href="#projects"><span class="label">Projects</span><h3>Side quests in health tech, climate tech and fundraising</h3><span class="go">See the projects →</span></a>
     <a class="panel door t-mint" href="#about"><span class="label">About</span><h3>Boston to New York, the scenic route</h3><span class="go">Watch the trip →</span></a>
   </div></div>`;
 }
@@ -521,7 +531,7 @@ function projectsView(){
   return `<div class="view">
   <header class="hero"><span class="label">Projects</span>
     <h1>Side quests, <span class="hi">main lessons</span>.</h1>
-    <p class="lede">Things I’ve built outside a job title, from a student fundraiser to a Cornell Tech Product Studio concept.</p></header>
+    <p class="lede">Things I’ve built outside a job title: a health tech concept, a climate tech go-to-market plan and a student fundraiser.</p></header>
   <div class="showcase">${PROJ.map((c,i)=>`
     <article class="show${i%2?" flip":""}">
       <div class="show-text">
