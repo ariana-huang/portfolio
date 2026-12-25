@@ -353,6 +353,9 @@ button.knob:hover{transform:rotate(40deg)}
 .window.tablet img{border-radius:clamp(8px,1vw,12px)}
 .learn-head{font-family:var(--f-accent);font-style:italic;font-size:clamp(26px,3vw,34px);line-height:1.15;color:var(--accent);margin:0}
 .learn-sub{font-size:18px;margin-top:6px}
+.richpic{margin:8px 0 0;display:grid;gap:8px;width:min(100vw - 32px,1080px)}
+.richpic img{display:block;width:100%;height:auto;border-radius:16px;background:#fff;border:1.5px solid var(--line)}
+.richpic figcaption{font-size:14px;color:var(--muted)}
 /* Home doors */
 .door{text-decoration:none;display:grid;gap:10px;align-content:start}
 .door h3{font-size:22px}
@@ -535,6 +538,8 @@ const CASES = [
    setup:"In Cornell Tech’s Product Studio, my team asked how we might improve sleep. We interviewed 20 students and working professionals and heard the same thing: people know what they should do, but following through is the hard part. Screens follow them into bed, stress keeps their minds active even when they’re tired, and the people who sleep well tend to have consistent routines and comfortable spaces. Existing tools solve one piece at a time, so we designed for the whole transition from scrolling to sleep.",
    did:["Researched the sleep industry and interviewed 20 students and working professionals to find what actually stands between them and better sleep","Defined the customer as bedtime scrollers, with a wedge of college students and early-career professionals","Shaped the concept into SleepPillow: one pillow with cooling, wave audio, gentle haptics and an app lock, with no wearable required","Designed the routine to start automatically when your head hits the pillow, so winding down doesn’t depend on remembering","Scored 20 hypotheses and picked the riskiest to test first: will people choose it, pay for it and keep using it","Modeled unit economics from existing components: a $129–$179 price and an estimated $24–$104 contribution per pillow before acquisition","Designed the landing page around a simple promise, “From screen time to dream time,” and built an interactive prototype of the companion app"],
    results:[["7 of 12","chose the integrated routine over separate tools"],["5 of 20","kept a $149 deposit for 48 hours (3 of 20 at $179)"],["6 of 8","used the routine on 5 of the final 7 nights"]],
+   map:{src:"images/sleeppillow-rich-picture.jpg",alt:"Rich picture: how might we improve sleep? A systems map of what affects sleep before bed, during sleep and after waking",
+     text:"We started broad. Our rich picture mapped everything that shapes a night’s sleep: what happens before bed (doomscrolling, racing thoughts, caffeine, late-night work, irregular schedules), during sleep (noise, light, temperature, a snoring partner) and after waking (early alarms, pressure from school and work, late nights with friends). Around the sleeper sat everyone trying to help, from doctors and therapists to wearables, mattress companies and supplements, each with its own costs and gaps. The pattern that stood out was the hand-off before bed, where screens and a busy mind keep people from switching off."},
    learned:{head:"People wanted the routine, not the pillow.",
      body:["All three experiments hit their targets, but what people chose, paid for and kept using was the wind-down routine itself. Non-wearable tracking and wind-down routines already exist, so a pillow on its own adds cost and risk without enough new value.","Our verdict: the problem is real, but SleepPillow isn’t worth building. Before any hardware, we’d run a no-hardware test to prove people pick the pillow over tools they already use."],
      next:["Plan for the real timeline: hardware that passes compliance checks and is safe to use takes longer than a semester","Choose a solution we can build and test, not one that depends on a physical product","Narrow to one segment with sharper sleep needs, like athletes or travelers"]}},
@@ -653,6 +658,7 @@ function caseView(id){
     ${c.link?`<div class="row"><a class="btn solid" href="${c.link[1]}" target="_blank" rel="noopener">${esc(c.link[0])} ↗</a></div>`:""}
     <div class="prose">
       <section><h2>The setup</h2><p>${esc(c.setup)}</p></section>
+      ${c.map?`<section><h2>Mapping the problem</h2><p>${esc(c.map.text)}</p><figure class="richpic"><img src="${c.map.src}" alt="${esc(c.map.alt)}" loading="lazy"><figcaption>Our rich picture: a broad systems view of sleep for early-stage exploration</figcaption></figure></section>`:""}
       <section><h2>What I did</h2><ul>${c.did.map(d=>`<li>${esc(d)}</li>`).join("")}</ul></section>
       ${c.shots?`<section><h2>A look at it</h2><div class="shotgrid">${c.shots.map(([src,alt])=>`<figure><img src="${src}" alt="${esc(alt)}" loading="lazy"><figcaption>${esc(alt)}</figcaption></figure>`).join("")}</div></section>`:""}
       ${c.results.length?`<section><h2>${c.learned?"What we tested":"How it went"}</h2><div class="results">${c.results.map(([n,l])=>`<div class="t-${c.tint}"><span class="n">${esc(n)}</span><span class="l">${esc(l)}</span></div>`).join("")}</div></section>`:""}
