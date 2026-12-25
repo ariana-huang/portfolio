@@ -356,6 +356,22 @@ button.knob:hover{transform:rotate(40deg)}
 .richpic{margin:8px 0 0;display:grid;gap:8px;width:min(100vw - 32px,1080px)}
 .richpic img{display:block;width:100%;height:auto;border-radius:16px;background:#fff;border:1.5px solid var(--line)}
 .richpic figcaption{font-size:14px;color:var(--muted)}
+/* Carousel */
+.carousel{display:grid;gap:14px;width:min(calc(100vw - 32px),1080px);outline:none}
+.carousel:focus-visible{outline:2px solid var(--accent);outline-offset:6px;border-radius:18px}
+.car-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:18px}
+.car-track::-webkit-scrollbar{display:none}
+.car-slide{flex:0 0 100%;margin:0;scroll-snap-align:start;display:grid;gap:10px}
+.car-slide img{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#fff;border-radius:18px;border:1.5px solid var(--line)}
+.car-slide figcaption{font-size:14px;color:var(--muted);text-align:center}
+.car-ctrl{display:flex;align-items:center;justify-content:center;gap:16px}
+.car-btn{width:42px;height:42px;border-radius:50%;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);font-size:18px;cursor:pointer;transition:background .15s ease,transform .15s ease}
+.car-btn:hover:not(:disabled){background:var(--sky);transform:translateY(-2px)}
+.car-btn:disabled{opacity:.3;cursor:default}
+.car-dots{display:flex;gap:8px}
+.car-dot{width:9px;height:9px;border-radius:50%;border:0;padding:0;background:var(--line);cursor:pointer;transition:width .2s ease,background .2s ease}
+.car-dot[aria-current="true"]{width:24px;border-radius:999px;background:var(--accent)}
+.car-count{font-size:14px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums;min-width:44px;text-align:center}
 /* Home doors */
 .door{text-decoration:none;display:grid;gap:10px;align-content:start}
 .door h3{font-size:22px}
@@ -596,6 +612,20 @@ function stackHTML(){
       <span class="f-front"><b>${esc(name)}</b><small>${n} ${n===1?"tool":"tools"}</small></span>
     </button>`}).join("")}</div>`;
 }
+function bindCarousel(){
+  document.querySelectorAll(".carousel").forEach(car=>{
+    const track=car.querySelector(".car-track"), slides=[...car.querySelectorAll(".car-slide")], dots=[...car.querySelectorAll(".car-dot")], count=car.querySelector(".car-count");
+    const idx=()=>Math.round(track.scrollLeft/track.clientWidth);
+    const go=i=>{i=Math.max(0,Math.min(slides.length-1,i));track.scrollTo({left:i*track.clientWidth,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})};
+    const sync=()=>{const i=idx();dots.forEach((d,k)=>d.setAttribute("aria-current",k===i?"true":"false"));count.textContent=`${i+1} / ${slides.length}`;
+      car.querySelector('[data-dir="-1"]').disabled=i===0;car.querySelector('[data-dir="1"]').disabled=i===slides.length-1};
+    car.querySelectorAll(".car-btn").forEach(b=>b.addEventListener("click",()=>go(idx()+(+b.dataset.dir))));
+    dots.forEach(d=>d.addEventListener("click",()=>go(+d.dataset.i)));
+    car.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){e.preventDefault();go(idx()+1)}if(e.key==="ArrowLeft"){e.preventDefault();go(idx()-1)}});
+    let t;track.addEventListener("scroll",()=>{clearTimeout(t);t=setTimeout(sync,60)},{passive:true});
+    sync();
+  });
+}
 function bindStack(){
   document.querySelectorAll("img[data-logo]").forEach(img=>{
     const ok=()=>img.closest(".tile").classList.add("has-logo"), bad=()=>{if(!img.dataset.png){img.dataset.png=1;img.src=img.src.replace(/\.svg$/,".png")}else img.remove()};
@@ -660,7 +690,16 @@ function caseView(id){
       <section><h2>The setup</h2><p>${esc(c.setup)}</p></section>
       ${c.map?`<section><h2>Mapping the problem</h2><p>${esc(c.map.text)}</p><figure class="richpic"><img src="${c.map.src}" alt="${esc(c.map.alt)}" loading="lazy"><figcaption>Our rich picture: a broad systems view of sleep for early-stage exploration</figcaption></figure></section>`:""}
       <section><h2>What I did</h2><ul>${c.did.map(d=>`<li>${esc(d)}</li>`).join("")}</ul></section>
-      ${c.shots?`<section><h2>A look at it</h2><div class="shotgrid">${c.shots.map(([src,alt])=>`<figure><img src="${src}" alt="${esc(alt)}" loading="lazy"><figcaption>${esc(alt)}</figcaption></figure>`).join("")}</div></section>`:""}
+      ${c.shots?`<section><h2>A look at it</h2>
+        <div class="carousel" tabindex="0" aria-roledescription="carousel" aria-label="${esc(c.name)} slides">
+          <div class="car-track">${c.shots.map(([src,alt],i)=>`<figure class="car-slide" aria-roledescription="slide" aria-label="${i+1} of ${c.shots.length}"><img src="${src}" alt="${esc(alt)}" loading="lazy"><figcaption>${esc(alt)}</figcaption></figure>`).join("")}</div>
+          <div class="car-ctrl">
+            <button class="car-btn" type="button" data-dir="-1" aria-label="Previous slide">←</button>
+            <div class="car-dots">${c.shots.map((_,i)=>`<button type="button" class="car-dot" data-i="${i}" aria-label="Go to slide ${i+1}"></button>`).join("")}</div>
+            <span class="car-count" aria-live="polite">1 / ${c.shots.length}</span>
+            <button class="car-btn" type="button" data-dir="1" aria-label="Next slide">→</button>
+          </div>
+        </div></section>`:""}
       ${c.results.length?`<section><h2>${c.learned?"What we tested":"How it went"}</h2><div class="results">${c.results.map(([n,l])=>`<div class="t-${c.tint}"><span class="n">${esc(n)}</span><span class="l">${esc(l)}</span></div>`).join("")}</div></section>`:""}
       ${c.learned?`<section><h2>What we learned</h2><p class="learn-head">${esc(c.learned.head)}</p>${c.learned.body.map(t=>`<p>${esc(t)}</p>`).join("")}<h3 class="learn-sub">What we’d do differently</h3><ul>${c.learned.next.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></section>`:""}
     </div>
@@ -946,7 +985,7 @@ function route(){
   if(VIEWS[h]){app.innerHTML=VIEWS[h]();page=h}
   else if(h.startsWith("case-")&&CASES.some(c=>"case-"+c.id===h)){const c=CASES.find(x=>"case-"+x.id===h);app.innerHTML=caseView(c.id);page=c.kind==="work"?"work":"projects"}
   else {app.innerHTML=aboutView();page="about"}
-  setNav(page); window.scrollTo(0,0); bindResume(); bindPath(); bindStack();
+  setNav(page); window.scrollTo(0,0); bindResume(); bindPath(); bindStack(); bindCarousel();
 }
 function setNav(page){document.querySelectorAll("[data-nav]").forEach(a=>a.toggleAttribute("aria-current",false));const cur=document.querySelector(`[data-nav="${page}"]`);if(cur)cur.setAttribute("aria-current","page")}
 
