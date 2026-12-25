@@ -527,15 +527,7 @@ const CASES = [
    tags:["Climate & disaster recovery tech"],
    setup:"Billion-dollar weather disasters now hit the U.S. more than ten times a year. Property owners can measure their risk, but acting on it means piecing together risk reports, contractor quotes and funding options across consultants and spreadsheets. Resilus closes that gap, and our job was to plan how it goes to market.",
    did:["Split the market into three segments (mid-sized multifamily owners, institutional owners and REITs, and small independent landlords) and mapped how each one buys","Picked a narrow launch wedge: professionally managed multifamily owners with 5 to 30 properties in Tampa Bay and Southwest Florida, where Hurricanes Helene and Milton hit in 2024","Mapped the competition, from Jupiter Intelligence and First Street to RockRose Risk and Hagerty Consulting, on a perceptual map","Wrote the positioning statement and brand ladder: turn hurricane and flood exposure into financially informed improvement plans","Planned founder-led channels: local industry events first, then LinkedIn, targeted email and broker and lender referrals","Priced a $3,000 pilot for 3 to 5 properties leading into a $6,000 annual subscription","Built the “From Risk to Action” launch campaign and a 90-day plan: about 50 discovery calls, 6 to 8 qualified opportunities and 1 to 3 paid pilots"],
-   results:[]},
-  {id:"habitat", kind:"project", tint:"mint", name:"#HabitatChallenge", hook:"A student fundraiser for a very real housing problem.",
-   stat:"Co-founder", role:"Co-founder & Marketing Lead", when:"2019", where:"Bloomington, Indiana",
-   summary:"Housing costs in Bloomington were climbing faster than wages. I co-founded a student fundraiser for Habitat for Humanity of Monroe County and led its marketing and website.",
-   highlights:[["$1,500","budget managed across web, content and events"],["3","audiences: students, donors, sponsors"]],
-   tags:["Nonprofit","Fundraising","Web & content"],
-   setup:"Housing costs in Monroe County and Bloomington were climbing faster than wages, and affordable homes were scarce. A few of us started #HabitatChallenge to raise money and awareness for Habitat for Humanity of Monroe County.",
-   did:["Led marketing and the website: what content each audience saw, where, and how, for students, donors and sponsors","Ran weekly board meetings on fundraising goals, milestones, issues and next steps","Managed a $1,500 budget across the website, marketing content, club events and swag"],
-   results:[["$1,500","budget managed"],["3","audiences served: students, donors, sponsors"]]}
+   results:[]}
 ];
 
 /* ---------- Views ---------- */
@@ -647,8 +639,8 @@ function caseView(id){
       ${c.results.length?`<section><h2>How it went</h2><div class="results">${c.results.map(([n,l])=>`<div class="t-${c.tint}"><span class="n">${esc(n)}</span><span class="l">${esc(l)}</span></div>`).join("")}</div></section>`:""}
     </div>
     ${list.length>1?`<nav class="pager" aria-label="More">
-      <a href="#case-${prev.id}"><span class="label">← Previous</span><b>${esc(prev.name)}</b></a>
-      <a href="#case-${next.id}"><span class="label">Next →</span><b>${esc(next.name)}</b></a></nav>`:""}
+      ${list.length>2?`<a href="#case-${prev.id}"><span class="label">← Previous</span><b>${esc(prev.name)}</b></a>`:""}
+      <a href="#case-${next.id}"><span class="label">${list.length>2?"Next →":"Also see →"}</span><b>${esc(next.name)}</b></a></nav>`:""}
   </article>`;
 }
 const RESUME=[
@@ -765,7 +757,7 @@ const PATH=[
   {city:"Boston",when:"Hometown",x:316.5,y:215.2,dx:12,dy:-8,anchor:"start",
    title:"Where it all started",items:["Where I grew up, and where the story starts."]},
   {city:"Bloomington",when:"Class of 2021",x:241.4,y:233.3,dx:-12,dy:16,anchor:"end",
-   title:"Indiana University, Kelley School of Business",items:["BS in Business: Marketing and Business Analytics","Co-founded #HabitatChallenge, a student fundraiser for Habitat for Humanity of Monroe County"]},
+   title:"Indiana University, Kelley School of Business",items:["BS in Business: Marketing and Business Analytics"]},
   {city:"Chicago",when:"2019",x:241.2,y:217.9,dx:-12,dy:-8,anchor:"end",
    title:"Marketing intern, SAP",items:["Organized 150+ content assets into one shared platform","Helped plan SAP Fieldglass’s biggest tradeshow"]},
   {city:"Berlin",when:"Study abroad",x:692.6,y:158.7,dx:0,dy:-16,anchor:"middle",
