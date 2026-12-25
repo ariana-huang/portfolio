@@ -249,6 +249,26 @@ button.knob:hover{transform:rotate(40deg)}
 .show-media:hover .window{transform:translateY(-6px) rotate(-.6deg)}
 .floater{position:absolute;top:18px;right:18px;background:var(--bg);border:1.5px solid var(--ink);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600;transition:transform .3s ease}
 .show-media:hover .floater{transform:rotate(3deg)}
+/* Toolkit folders */
+.stack{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 24px;padding-top:120px}
+@media (max-width:900px){.stack{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:140px}}
+@media (max-width:420px){.stack{gap:130px 14px}}
+.folder{--f1:var(--sky);--f2:#9FB4FF;position:relative;display:block;width:100%;aspect-ratio:1/.86;border:0;background:none;padding:0;cursor:pointer;font:inherit;color:var(--ink);text-align:left}
+.f-sky{--f1:#DCE6FF;--f2:#8FA6FF}.f-mint{--f1:#D6F4E4;--f2:#79CFA0}.f-pink{--f1:#FFE1EC;--f2:#FF96BA}.f-lilac{--f1:#ECE3FF;--f2:#A98CFF}
+.f-back{position:absolute;inset:8% 4% 0 4%;border-radius:22px;background:var(--f2);z-index:1}
+.f-back::before{content:"";position:absolute;left:0;top:-14px;width:42%;height:30px;border-radius:14px 14px 0 0;background:var(--f2)}
+.f-tiles{position:absolute;inset:0;z-index:2;pointer-events:none}
+.tile{position:absolute;left:50%;top:34%;width:clamp(58px,6vw,74px);aspect-ratio:1;margin-left:calc(clamp(58px,6vw,74px)/-2);border-radius:18px;background:#fff;border:2px solid var(--ink);display:grid;place-items:center;align-content:center;gap:1px;box-shadow:0 10px 18px -10px rgba(27,27,31,.5);
+  transform:translate(calc(var(--x)*.25),24px) rotate(calc(var(--r)*.3)) scale(.82);transition:transform .45s cubic-bezier(.2,1.4,.4,1) var(--d)}
+.tile b{font-size:clamp(17px,1.8vw,22px);font-weight:700;color:var(--c);letter-spacing:-.02em;line-height:1}
+.tile small{font-size:8.5px;font-weight:600;color:var(--muted);max-width:92%;text-align:center;line-height:1.1;overflow-wrap:anywhere}
+.f-front{position:absolute;inset:26% 0 0 0;z-index:3;border-radius:22px;background:linear-gradient(180deg,var(--f1),var(--f2));border:1.5px solid rgba(255,255,255,.7);display:grid;align-content:end;gap:2px;padding:18px 20px;box-shadow:0 18px 30px -22px rgba(27,27,31,.5);transition:transform .35s ease}
+.f-front b{font-size:clamp(16px,1.7vw,20px);font-weight:600;letter-spacing:-.02em}
+.f-front small{font-size:14px;color:var(--ink);opacity:.7}
+.folder:hover .tile,.folder:focus-visible .tile,.folder[aria-expanded="true"] .tile{transform:translate(calc(var(--x)*var(--k,1)),var(--y)) rotate(var(--r)) scale(1)}
+@media (max-width:520px){.tile{--k:.62}}
+.folder:hover .f-front,.folder:focus-visible .f-front,.folder[aria-expanded="true"] .f-front{transform:perspective(600px) rotateX(-8deg)}
+.folder:focus-visible{outline:2px solid var(--accent);outline-offset:6px;border-radius:22px}
 /* Home doors */
 .door{text-decoration:none;display:grid;gap:10px;align-content:start}
 .door h3{font-size:22px}
@@ -412,6 +432,30 @@ const TOOLKIT=`<div class="kit">
   <div><span class="label">Design &amp; ops</span><div class="chips"><span class="chip">Figma</span><span class="chip">Photoshop</span><span class="chip">Illustrator</span><span class="chip">Asana</span><span class="chip">Airtable</span></div></div>
   <div><span class="label">Certified</span><div class="chips"><span class="chip">AWS Cloud Practitioner</span><span class="chip">AWS Solutions Architect – Associate</span></div></div></div>`;
 
+const STACK=[
+  ["Marketing & CRM","sky",[["Sf","Salesforce","#2F7BF5"],["Mk","Marketo","#6B4FD8"],["Sp","Sprinklr","#E8590C"],["Qx","Qualtrics","#1E9E5A"]]],
+  ["Data","mint",[["SQL","SQL","#3A5BFF"],["Tb","Tableau","#E8590C"],["Xl","Excel","#1E9E5A"]]],
+  ["Design & ops","pink",[["Fg","Figma","#D6336C"],["Ps","Photoshop","#2F7BF5"],["Ai","Illustrator","#E8590C"],["As","Asana","#D6336C"],["At","Airtable","#6B4FD8"]]],
+  ["Certified","lilac",[["CP","AWS Cloud Practitioner","#E8590C"],["SA","AWS Solutions Architect","#3A5BFF"]]]
+];
+function stackHTML(){
+  return `<div class="stack">${STACK.map(([name,tint,tools],k)=>{
+    const n=tools.length;
+    return `<button class="folder f-${tint}" type="button" aria-expanded="false" aria-label="${esc(name)}: ${tools.map(t=>esc(t[1])).join(", ")}">
+      <span class="f-back" aria-hidden="true"></span>
+      <span class="f-tiles" aria-hidden="true">${tools.map(([m,full,c],i)=>{
+        const t=n===1?0:i/(n-1)-.5, x=(t*(n-1)*68).toFixed(0), y=(-100-(1-Math.abs(t)*2)*24).toFixed(0), r=(t*(n>2?34:22)).toFixed(0);
+        return `<span class="tile" style="--x:${x}%;--y:${y}px;--r:${r}deg;--d:${i*45}ms;--c:${c}"><b>${esc(m)}</b><small>${esc(full)}</small></span>`}).join("")}</span>
+      <span class="f-front"><b>${esc(name)}</b><small>${n} ${n===1?"tool":"tools"}</small></span>
+    </button>`}).join("")}</div>`;
+}
+function bindStack(){
+  document.querySelectorAll(".folder").forEach(f=>f.addEventListener("click",()=>{
+    const open=f.getAttribute("aria-expanded")!=="true";
+    document.querySelectorAll(".folder").forEach(o=>o.setAttribute("aria-expanded","false"));
+    f.setAttribute("aria-expanded",String(open));
+  }));
+}
 function homeView(){
   return `<div class="view">
   <header class="intro">
@@ -441,7 +485,9 @@ function workView(){
     <h1>Where I’ve put in <span class="hi">the reps</span>.</h1>
     <p class="lede">Five roles across sales, executive marketing, content, lifecycle and growth. Each card opens the full story.</p></header>
   <div class="gallery">${WORK.map(card).join("")}</div>
-  <section class="panel t-lilac" aria-labelledby="k-h"><h2 id="k-h" style="font-size:26px">Toolkit</h2>${TOOLKIT}</section>
+  <section class="sh" aria-labelledby="k-h"><span class="label">Toolkit</span><h2 id="k-h">What’s in my <span class="hi">stack</span>.</h2>
+    <p class="note">Hover a folder to see what’s inside, or tap it on your phone.</p></section>
+  ${stackHTML()}
   </div>`;
 }
 function projectsView(){
@@ -751,7 +797,7 @@ function route(){
   if(VIEWS[h]){app.innerHTML=VIEWS[h]();page=h}
   else if(h.startsWith("case-")&&CASES.some(c=>"case-"+c.id===h)){const c=CASES.find(x=>"case-"+x.id===h);app.innerHTML=caseView(c.id);page=c.kind==="work"?"work":"projects"}
   else {app.innerHTML=homeView();page="home"}
-  setNav(page); window.scrollTo(0,0); bindResume(); bindPath();
+  setNav(page); window.scrollTo(0,0); bindResume(); bindPath(); bindStack();
 }
 function setNav(page){document.querySelectorAll("[data-nav]").forEach(a=>a.toggleAttribute("aria-current",false));const cur=document.querySelector(`[data-nav="${page}"]`);if(cur)cur.setAttribute("aria-current","page")}
 
