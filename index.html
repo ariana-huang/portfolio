@@ -378,6 +378,10 @@ button.knob:hover{transform:rotate(40deg)}
 .car-count{font-size:14px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums;min-width:44px;text-align:center}
 .case-head.solo{grid-template-columns:1fr}
 .case-head.solo h1{max-width:18ch}
+.org-link{color:var(--accent);font-weight:600;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px}
+.org-link:hover{color:var(--ink)}
+.cover-img{display:block;width:100%;height:100%;object-fit:contain;padding:7%;filter:drop-shadow(0 12px 18px rgba(30,43,22,.22));transition:transform .3s ease}
+.card:hover .cover-img{transform:scale(1.04)}
 /* Home doors */
 .door{text-decoration:none;display:grid;gap:10px;align-content:start}
 .door h3{font-size:22px}
@@ -534,6 +538,7 @@ const CASES = [
    results:[["15,000+","unique customer interactions"],["EMEA","multi-language, multi-product launches"],["150+","solution marketing assets organized at SAP"]]},
   {id:"growth", kind:"work", tint:"sun", name:"Growth Marketing", hook:"Growing a startup with an ad budget of exactly $0.",
    stat:"4× engagement", role:"Growth Marketing Intern", when:"Sept–Nov 2026", where:"Boostability · Remote",
+   org:{name:"Boostability",url:"https://www.boostability.live/"}, img:["images/boostability-dashboard.jpg","Boostability’s student dashboard: today’s tasks and progress"],
    tags:["EdTech / AI","Student success","Organic growth","Events","Go-to-market"],
    setup:"Boostability is an AI copilot that helps college students break big assignments into daily progress, and helps institutions spot students who are falling behind. The students it serves often feel overwhelmed: stress, procrastination spirals, missed deadlines and no early warning when they slip. Boostability turns that overwhelm into daily steps, with nudges before deadlines and early visibility for the faculty and student success teams behind them. The company is bootstrapped, so every post and every event had to earn its own attention.",
    did:["Positioned Boostability for two audiences: students who need help turning big assignments into daily wins, and the faculty and student success teams who need early warning when someone falls behind","Set the organic LinkedIn strategy and brand voice, built around the founder and the AI-and-edtech conversation","Ran outreach for events on AI and student success, including EdTech Week NYC, a Boostability Breakfast and LSA @ Pace, through targeted messaging, email and partnerships","Built marketing and sales plans from scratch: target audiences from students to provost offices, outreach channels and performance tracking"],
@@ -578,8 +583,10 @@ const CASES = [
 
 /* ---------- Views ---------- */
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const orgLink=(c,html)=>c.org?html.replace(esc(c.org.name),`<a class="org-link" href="${c.org.url}" target="_blank" rel="noopener">${esc(c.org.name)}</a>`):html;
+const coverHTML=c=>c.img?`<img class="cover-img" src="${c.img[0]}" alt="${esc(c.img[1])}" loading="lazy">`:ART[c.id];
 const card=c=>`<a class="card t-${c.tint}" href="#case-${c.id}">
-  <div class="cover">${ART[c.id]}</div>
+  <div class="cover">${coverHTML(c)}</div>
   <div class="meta"><span class="label">${esc(c.name)}</span><h3>${esc(c.hook)}</h3>
   <div class="stat"><span>${esc(c.stat)}</span><span class="go">Read →</span></div></div></a>`;
 const WORK=CASES.filter(c=>c.kind==="work"), PROJ=CASES.filter(c=>c.kind==="project");
@@ -688,12 +695,12 @@ function caseView(id){
     <header class="case-head${c.noCover?" solo":""}">
       <div style="display:grid;gap:16px"><span class="label">${esc(c.name)}</span><h1>${esc(c.hook)}</h1>
         <div class="tags">${c.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div></div>
-      ${c.noCover?"":`<div class="cover t-${c.tint}">${c.shots?`<img src="${c.shots[1]?c.shots[1][0]:c.shots[0][0]}" alt="${esc((c.shots[1]||c.shots[0])[1])}">`:ART[c.id]}</div>`}
+      ${c.noCover?"":`<div class="cover t-${c.tint}">${c.shots?`<img src="${c.shots[1]?c.shots[1][0]:c.shots[0][0]}" alt="${esc((c.shots[1]||c.shots[0])[1])}">`:coverHTML(c)}</div>`}
     </header>
-    <div class="facts"><div><span class="label">Role</span><b>${esc(c.role)}</b></div><div><span class="label">When</span><b>${esc(c.when)}</b></div><div><span class="label">Where</span><b>${esc(c.where)}</b></div></div>
+    <div class="facts"><div><span class="label">Role</span><b>${esc(c.role)}</b></div><div><span class="label">When</span><b>${esc(c.when)}</b></div><div><span class="label">Where</span><b>${orgLink(c,esc(c.where))}</b></div></div>
     ${c.link?`<div class="row"><a class="btn solid" href="${c.link[1]}" target="_blank" rel="noopener">${esc(c.link[0])} ↗</a></div>`:""}
     <div class="prose">
-      <section><h2>The setup</h2><p>${esc(c.setup)}</p></section>
+      <section><h2>The setup</h2><p>${orgLink(c,esc(c.setup))}</p></section>
       ${c.map?`<section><h2>Mapping the problem</h2><p>${esc(c.map.text)}</p><figure class="richpic"><img src="${c.map.src}" alt="${esc(c.map.alt)}" loading="lazy"><figcaption>Our rich picture: a broad systems view of sleep for early-stage exploration</figcaption></figure></section>`:""}
       <section><h2>What I did</h2><ul>${c.did.map(d=>`<li>${esc(d)}</li>`).join("")}</ul></section>
       ${c.shots?`<section><h2>A look at it</h2>
@@ -741,7 +748,7 @@ function resumeView(){
   <div class="cv">
     <section class="cv-block"><h2>Experience</h2>
       ${RESUME.map(([co,title,where,when,bul])=>`<div class="cv-item">
-        <div class="cv-top"><div><b>${esc(title)}</b><span class="cv-co">${esc(co)} · ${esc(where)}</span></div><span class="cv-when">${esc(when)}</span></div>
+        <div class="cv-top"><div><b>${esc(title)}</b><span class="cv-co">${co==="Boostability"?`<a class="org-link" href="https://www.boostability.live/" target="_blank" rel="noopener">Boostability</a>`:esc(co)} · ${esc(where)}</span></div><span class="cv-when">${esc(when)}</span></div>
         <ul>${bul.map(b=>`<li>${esc(b)}</li>`).join("")}</ul></div>`).join("")}
     </section>
     <aside class="cv-side">
