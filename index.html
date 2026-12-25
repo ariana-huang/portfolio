@@ -738,7 +738,7 @@ function aboutView(){
     <div class="about-copy">
       <h2 class="serif-h">Marketer. Strategist.<span>Customer champion.</span></h2>
       <p>Hey! I’m Ari, a marketer from Boston, Massachusetts, focused on creating exceptional experiences for customers. My career started in tech sales and grew into digital marketing and channels marketing roles.</p>
-      <p>I find meaning in understanding what matters to customers, and in how we communicate our values and the ways we deliver. Today I’m a Tech MBA student at Cornell Tech in New York. Off the clock, you’ll find me playing volleyball around the city, hunting for cafes, traveling, or deep in a new TV show.</p>
+      <p>I find meaning in understanding what matters to customers, and in how we communicate our values and the ways we deliver. Today I’m a Tech MBA student at Cornell Tech in New York.</p>
     </div>
     <div class="photostack" aria-label="Seattle, Boston and New York">${[[4,"Seattle","xMaxYMid","l"],[5,"New York","xMidYMid","r"],[0,"Boston","xMidYMid","c"]].map(([i,city,al,pos])=>`<figure class="pcard p-${pos}">${LANDMARK[i][1].replace(/<text[\s\S]*?<\/text>/g,"").replace('<svg viewBox="0 0 800 420"',`<svg viewBox="0 0 800 420" preserveAspectRatio="${al} slice"`)}<figcaption>${city}</figcaption></figure>`).join("")}</div>
   </section>
