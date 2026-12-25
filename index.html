@@ -254,21 +254,29 @@ button.knob:hover{transform:rotate(40deg)}
 .stack{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 24px;padding-top:120px}
 @media (max-width:900px){.stack{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:140px}}
 @media (max-width:420px){.stack{gap:130px 14px}}
-.folder{--f1:var(--sky);--f2:#9DBB72;position:relative;display:block;width:100%;aspect-ratio:1/.86;border:0;background:none;padding:0;cursor:pointer;font:inherit;color:var(--ink);text-align:left}
-.f-sky{--f1:#DCE8C4;--f2:#9DBB72}.f-mint{--f1:#C9DCAA;--f2:#86B85E}.f-pink{--f1:#D2E2B6;--f2:#B5C98A}.f-lilac{--f1:#D7E4BD;--f2:#7FA556}
-.f-back{position:absolute;inset:8% 4% 0 4%;border-radius:22px;background:var(--f2);z-index:1}
-.f-back::before{content:"";position:absolute;left:0;top:-14px;width:42%;height:30px;border-radius:14px 14px 0 0;background:var(--f2)}
+.folder{--f1:#E9EFD9;--f2:#C9DCAA;position:relative;display:block;width:100%;aspect-ratio:1/.85;border:0;background:none;padding:0;cursor:pointer;font:inherit;color:var(--ink);text-align:center}
+.f-sky{--f1:#F3F6EA;--f2:#C9DCAA}.f-mint{--f1:#EEF3E2;--f2:#A9C77F}.f-pink{--f1:#F6F3E6;--f2:#D7D9B4}.f-lilac{--f1:#E7EEDB;--f2:#8FB065}
+.bowl-back,.bowl-front{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.bowl-back{z-index:1}
+.bowl-front{z-index:3;filter:drop-shadow(0 14px 14px rgba(30,43,22,.18));transition:transform .35s ease}
+.bowl-inner{fill:var(--f2);stroke:var(--ink);stroke-width:2.5}
+.bowl-body{stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round}
+.bowl-foot{fill:var(--f2);stroke:var(--ink);stroke-width:2.5}
+.bowl-band{stroke:var(--ink);stroke-width:1.5;opacity:.25}
+.g1{stop-color:var(--f1)}.g2{stop-color:var(--f2)}
 .f-tiles{position:absolute;inset:0;z-index:2;pointer-events:none}
-.tile{position:absolute;left:50%;top:34%;width:clamp(58px,6vw,74px);aspect-ratio:1;margin-left:calc(clamp(58px,6vw,74px)/-2);border-radius:18px;background:#fff;border:2px solid var(--ink);display:grid;place-items:center;align-content:center;gap:1px;box-shadow:0 10px 18px -10px rgba(30,43,22,.5);
-  transform:translate(calc(var(--x)*.25),24px) rotate(calc(var(--r)*.3)) scale(.82);transition:transform .45s cubic-bezier(.2,1.4,.4,1) var(--d)}
+.tile{position:absolute;left:50%;top:30%;width:clamp(54px,5.6vw,70px);aspect-ratio:1;margin-left:calc(clamp(54px,5.6vw,70px)/-2);border-radius:18px;background:#fff;border:2px solid var(--ink);display:grid;place-items:center;align-content:center;gap:1px;box-shadow:0 10px 18px -10px rgba(30,43,22,.5);
+  transform:translate(calc(var(--x)*.15),46px) rotate(calc(var(--r)*.3)) scale(.8);transition:transform .45s cubic-bezier(.2,1.4,.4,1) var(--d)}
 .tile b{font-size:clamp(17px,1.8vw,22px);font-weight:700;color:var(--c);letter-spacing:-.02em;line-height:1}
 .tile small{font-size:8.5px;font-weight:600;color:var(--muted);max-width:92%;text-align:center;line-height:1.1;overflow-wrap:anywhere}
-.f-front{position:absolute;inset:26% 0 0 0;z-index:3;border-radius:22px;background:linear-gradient(180deg,var(--f1),var(--f2));border:1.5px solid rgba(255,255,255,.7);display:grid;align-content:end;gap:2px;padding:18px 20px;box-shadow:0 18px 30px -22px rgba(30,43,22,.5);transition:transform .35s ease}
-.f-front b{font-size:clamp(16px,1.7vw,20px);font-weight:600;letter-spacing:-.02em}
-.f-front small{font-size:14px;color:var(--ink);opacity:.7}
+.f-front{position:absolute;left:0;right:0;top:59%;z-index:4;display:grid;justify-items:center;gap:0;pointer-events:none}
+.f-front b{font-size:clamp(14px,1.45vw,17px);font-weight:600;letter-spacing:-.02em;line-height:1.2;max-width:80%}
+.f-front small{font-size:13px;color:var(--muted)}
 .folder:hover .tile,.folder:focus-visible .tile,.folder[aria-expanded="true"] .tile{transform:translate(calc(var(--x)*var(--k,1)),var(--y)) rotate(var(--r)) scale(1)}
 @media (max-width:520px){.tile{--k:.62}}
-.folder:hover .f-front,.folder:focus-visible .f-front,.folder[aria-expanded="true"] .f-front{transform:perspective(600px) rotateX(-8deg)}
+.bowl-back{transition:transform .35s ease}
+.bowl-back,.bowl-front{transform-origin:50% 80%}
+.folder:hover .bowl-back,.folder:hover .bowl-front,.folder:focus-visible .bowl-back,.folder:focus-visible .bowl-front,.folder[aria-expanded="true"] .bowl-back,.folder[aria-expanded="true"] .bowl-front{transform:rotate(-3deg)}
 .folder:focus-visible{outline:2px solid var(--accent);outline-offset:6px;border-radius:22px}
 .tile img{display:none;width:58%;height:auto;max-height:52%;object-fit:contain}
 .tile.has-logo img{display:block}
@@ -519,11 +527,22 @@ function stackHTML(){
   return `<div class="stack">${STACK.map(([name,tint,tools],k)=>{
     const n=tools.length;
     return `<button class="folder f-${tint}" type="button" aria-expanded="false" aria-label="${esc(name)}: ${tools.map(t=>esc(t[1])).join(", ")}">
-      <span class="f-back" aria-hidden="true"></span>
+      <svg class="bowl-back" viewBox="0 0 200 170" aria-hidden="true">
+        <defs><radialGradient id="tea${k}" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#B7D08A"/><stop offset=".55" stop-color="#86AC52"/><stop offset="1" stop-color="#5E8A33"/></radialGradient></defs>
+        <ellipse cx="100" cy="70" rx="88" ry="22" class="bowl-inner"/>
+        <ellipse cx="100" cy="74" rx="76" ry="15" fill="url(#tea${k})"/>
+        <g fill="#D7E6B8" opacity=".85"><circle cx="78" cy="72" r="2.2"/><circle cx="96" cy="77" r="1.6"/><circle cx="118" cy="71" r="2"/><circle cx="132" cy="77" r="1.4"/><circle cx="88" cy="68" r="1.2"/></g>
+      </svg>
       <span class="f-tiles" aria-hidden="true">${tools.map(([m,full,c],i)=>{
         const t=n===1?0:i/(n-1)-.5, x=(t*(n-1)*68).toFixed(0), y=(-100-(1-Math.abs(t)*2)*24).toFixed(0), r=(t*(n>2?34:22)).toFixed(0);
         const slug=full.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
         return `<span class="tile" style="--x:${x}%;--y:${y}px;--r:${r}deg;--d:${i*45}ms;--c:${c}"><img data-logo src="logos/${slug}.svg" alt=""><b>${esc(m)}</b><small>${esc(full)}</small></span>`}).join("")}</span>
+      <svg class="bowl-front" viewBox="0 0 200 170" aria-hidden="true">
+        <defs><linearGradient id="glaze${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="g1"/><stop offset="1" class="g2"/></linearGradient></defs>
+        <rect x="68" y="146" width="64" height="14" rx="5" class="bowl-foot"/>
+        <path d="M12 70 A88 22 0 0 0 188 70 C188 128 150 152 100 152 C50 152 12 128 12 70 Z" fill="url(#glaze${k})" class="bowl-body"/>
+        <path d="M40 132 C72 142 128 142 160 132" fill="none" class="bowl-band"/>
+      </svg>
       <span class="f-front"><b>${esc(name)}</b><small>${n} ${n===1?"tool":"tools"}</small></span>
     </button>`}).join("")}</div>`;
 }
@@ -545,7 +564,7 @@ function workView(){
     <h1>Where I’ve put in <span class="hi">the reps</span>.</h1></header>
   <div class="gallery">${WORK.map(card).join("")}</div>
   <section class="sh" aria-labelledby="k-h"><span class="label">Toolkit</span><h2 id="k-h">What’s in my <span class="hi">stack</span>.</h2>
-    <p class="note">Hover a folder to see what’s inside, or tap it on your phone.</p></section>
+    <p class="note">Hover a bowl to see what’s inside, or tap it on your phone.</p></section>
   ${stackHTML()}
   </div>`;
 }
