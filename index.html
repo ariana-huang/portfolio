@@ -340,14 +340,13 @@ button.knob:hover{transform:rotate(40deg)}
 <body>
 
 <nav><div class="wrap">
-  <a class="logo" href="#home">Ari Huang<span>.</span></a>
+  <a class="logo" href="#about">Ari Huang<span>.</span></a>
   <div class="links">
-    <a class="navlink" href="#home" data-nav="home">Home</a>
+    <a class="navlink" href="#about" data-nav="about">About</a>
     <a class="navlink" href="#work" data-nav="work">Work</a>
     <a class="navlink" href="#projects" data-nav="projects">Projects</a>
     <a class="navlink" href="#resume" data-nav="resume">Resume</a>
     <a class="navlink" href="#interests" data-nav="interests">Interests</a>
-    <a class="navlink" href="#about" data-nav="about">About</a>
   </div>
 </div></nav>
 
@@ -515,29 +514,6 @@ function bindStack(){
     f.setAttribute("aria-expanded",String(open));
   }));
 }
-function homeView(){
-  return `<div class="view">
-  <header class="intro">
-    <span class="eyebrow"><i></i>Open to work · Product marketing &amp; growth</span>
-    <h1>A marketer who gets people to <span class="hi" style="color:#2E6B1F">click.</span></h1>
-    <p class="lede">Hi, I’m Ari. <b>5 years at AWS</b> across sales, events, lifecycle and channel marketing, now a <b>Tech MBA at Cornell</b>.</p>
-    <span class="eyebrow plain">Marketed across</span>
-    <div class="chips center">${["Email","LinkedIn","Paid social","Paid search","Events","ABM"].map(c=>`<span class="chip">${c}</span>`).join("")}</div>
-    <div class="row center"><a class="btn solid" href="#work">See my work</a><button class="btn resume-btn" type="button">Download résumé</button></div>
-  </header>
-  <div class="hl" aria-label="Career highlights">
-    <div class="t-sky"><span class="n">$10B+</span><span class="l">marketing pipeline contributed</span></div>
-    <div class="t-pink"><span class="n">+10%</span><span class="l">re:Invent invite-to-attended</span></div>
-    <div class="t-lilac"><span class="n">$615K</span><span class="l">ARR closed in one quarter</span></div>
-    <div class="t-sun"><span class="n">4×</span><span class="l">startup post engagement</span></div>
-  </div>
-  <section class="sh" aria-labelledby="s-h"><span class="label">Start here</span><h2 id="s-h">Pick a <span class="hi">door</span>.</h2></section>
-  <div class="nowgrid">
-    <a class="panel door t-sky" href="#work"><span class="label">Work</span><h3>Five years of AWS marketing, plus a startup</h3><span class="go">See the roles →</span></a>
-    <a class="panel door t-peach" href="#projects"><span class="label">Projects</span><h3>Side quests in health tech, climate tech and fundraising</h3><span class="go">See the projects →</span></a>
-    <a class="panel door t-mint" href="#about"><span class="label">About</span><h3>Boston to New York, the scenic route</h3><span class="go">Watch the trip →</span></a>
-  </div></div>`;
-}
 function workView(){
   return `<div class="view">
   <header class="hero"><span class="label">Work experience</span>
@@ -665,14 +641,28 @@ function interestsView(){
 }
 function aboutView(){
   return `<div class="view">
-  <header class="about-intro">
+  <header class="intro">
+    <span class="eyebrow"><i></i>Open to work · Product marketing &amp; growth</span>
+    <h1>A marketer who gets people to <span class="hi" style="color:#2E6B1F">click.</span></h1>
+    <p class="lede">Hi, I’m Ari. <b>5 years at AWS</b> across sales, events, lifecycle and channel marketing, now a <b>Tech MBA at Cornell</b>.</p>
+    <span class="eyebrow plain">Marketed across</span>
+    <div class="chips center">${["Email","LinkedIn","Paid social","Paid search","Events","ABM"].map(c=>`<span class="chip">${c}</span>`).join("")}</div>
+    <div class="row center"><a class="btn solid" href="#work">See my work</a><button class="btn resume-btn" type="button">Download résumé</button></div>
+  </header>
+  <div class="hl" aria-label="Career highlights">
+    <div class="t-sky"><span class="n">$10B+</span><span class="l">marketing pipeline contributed</span></div>
+    <div class="t-pink"><span class="n">+10%</span><span class="l">re:Invent invite-to-attended</span></div>
+    <div class="t-lilac"><span class="n">$615K</span><span class="l">ARR closed in one quarter</span></div>
+    <div class="t-sun"><span class="n">4×</span><span class="l">startup post engagement</span></div>
+  </div>
+  <section class="about-intro" aria-label="About me">
     <div class="about-copy">
-      <h1 class="serif-h">Marketer. Strategist.<span>Customer champion.</span></h1>
+      <h2 class="serif-h">Marketer. Strategist.<span>Customer champion.</span></h2>
       <p>Hey! I’m Ari, a marketer from Boston, Massachusetts, focused on creating exceptional experiences for customers. My career started in tech sales and grew into digital marketing and channels marketing roles.</p>
       <p>I find meaning in understanding what matters to customers, and in how we communicate our values and the ways we deliver. Today I’m a Tech MBA student at Cornell Tech in New York. Off the clock, you’ll find me playing volleyball around the city, hunting for cafes, traveling, or deep in a new TV show.</p>
     </div>
     <div class="photostack" aria-label="Seattle, Boston and New York">${[[4,"Seattle","xMaxYMid","l"],[5,"New York","xMidYMid","r"],[0,"Boston","xMidYMid","c"]].map(([i,city,al,pos])=>`<figure class="pcard p-${pos}">${LANDMARK[i][1].replace(/<text[\s\S]*?<\/text>/g,"").replace('<svg viewBox="0 0 800 420"',`<svg viewBox="0 0 800 420" preserveAspectRatio="${al} slice"`)}<figcaption>${city}</figcaption></figure>`).join("")}</div>
-  </header>
+  </section>
   <section class="journey" aria-labelledby="p-h">
     <div class="sh"><span class="label">The path so far</span><h2 id="p-h">Boston to New York, <span class="hi">the scenic route</span>.</h2>
       <p class="note">Press play for the full trip, or tap any stop to jump there.</p></div>
@@ -854,14 +844,14 @@ const LANDMARK=[
 
 /* ---------- Router ---------- */
 const app=document.getElementById("app");
-const VIEWS={home:homeView,work:workView,projects:projectsView,resume:resumeView,interests:interestsView,about:aboutView};
+const VIEWS={work:workView,projects:projectsView,resume:resumeView,interests:interestsView,about:aboutView};
 function route(){
-  let h=(location.hash||"#home").slice(1); if(h==="now") h="about";
+  let h=(location.hash||"#about").slice(1); if(h==="now"||h==="home") h="about";
   let page;
-  if(h==="connect"){ if(!app.innerHTML) {app.innerHTML=homeView();setNav("home")} bindResume(); document.getElementById("connect").scrollIntoView(); return }
+  if(h==="connect"){ if(!app.innerHTML) {app.innerHTML=aboutView();setNav("about");bindPath()} bindResume(); document.getElementById("connect").scrollIntoView(); return }
   if(VIEWS[h]){app.innerHTML=VIEWS[h]();page=h}
   else if(h.startsWith("case-")&&CASES.some(c=>"case-"+c.id===h)){const c=CASES.find(x=>"case-"+x.id===h);app.innerHTML=caseView(c.id);page=c.kind==="work"?"work":"projects"}
-  else {app.innerHTML=homeView();page="home"}
+  else {app.innerHTML=aboutView();page="about"}
   setNav(page); window.scrollTo(0,0); bindResume(); bindPath(); bindStack();
 }
 function setNav(page){document.querySelectorAll("[data-nav]").forEach(a=>a.toggleAttribute("aria-current",false));const cur=document.querySelector(`[data-nav="${page}"]`);if(cur)cur.setAttribute("aria-current","page")}
