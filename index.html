@@ -517,8 +517,7 @@ function bindStack(){
 function workView(){
   return `<div class="view">
   <header class="hero"><span class="label">Work experience</span>
-    <h1>Where I’ve put in <span class="hi">the reps</span>.</h1>
-    <p class="lede">Five roles across sales, executive marketing, content, lifecycle and growth. Each card opens the full story.</p></header>
+    <h1>Where I’ve put in <span class="hi">the reps</span>.</h1></header>
   <div class="gallery">${WORK.map(card).join("")}</div>
   <section class="sh" aria-labelledby="k-h"><span class="label">Toolkit</span><h2 id="k-h">What’s in my <span class="hi">stack</span>.</h2>
     <p class="note">Hover a folder to see what’s inside, or tap it on your phone.</p></section>
@@ -528,8 +527,7 @@ function workView(){
 function projectsView(){
   return `<div class="view">
   <header class="hero"><span class="label">Projects</span>
-    <h1>Side quests, <span class="hi">main lessons</span>.</h1>
-    <p class="lede">Things I’ve built outside a job title: a health tech concept, a climate tech go-to-market plan and a student fundraiser.</p></header>
+    <h1>Side quests, <span class="hi">main lessons</span>.</h1></header>
   <div class="showcase">${PROJ.map((c,i)=>`
     <article class="show${i%2?" flip":""}">
       <div class="show-text">
@@ -598,7 +596,6 @@ function resumeView(){
   return `<div class="view">
   <header class="hero"><span class="label">Résumé</span>
     <h1>The one-page version, <span class="hi">on one screen</span>.</h1>
-    <p class="lede">Everything on my résumé, readable right here. Want the PDF for your files?</p>
     <div class="row"><button class="btn solid resume-btn" type="button">Download PDF</button><a class="btn" href="https://www.linkedin.com/in/arianahuang/" target="_blank" rel="noopener">LinkedIn ↗</a></div></header>
   <div class="cv">
     <section class="cv-block"><h2>Experience</h2>
@@ -631,8 +628,7 @@ function interestsView(){
   ];
   return `<div class="view">
   <header class="hero"><span class="label">Hobbies &amp; interests</span>
-    <h1>Off the clock, <span class="hi">still curious</span>.</h1>
-    <p class="lede">The industries I can’t stop reading about, and what I’m doing when I’m not working.</p></header>
+    <h1>Off the clock, <span class="hi">still curious</span>.</h1></header>
   <section class="sh" aria-labelledby="i-h"><span class="label">Interests</span><h2 id="i-h">Industries I follow closely</h2></section>
   <div class="nowgrid four">${interests.map(([t,h,p])=>`<section class="panel t-${t}"><h3 style="font-size:22px">${h}</h3><p style="margin:0">${p}</p></section>`).join("")}</div>
   <section class="sh" aria-labelledby="h-h"><span class="label">Hobbies</span><h2 id="h-h">Off the clock</h2></section>
