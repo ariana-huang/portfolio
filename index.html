@@ -289,6 +289,24 @@ button.knob:hover{transform:rotate(40deg)}
 .shotgrid figure{margin:0;display:grid;gap:8px}
 .shotgrid img{display:block;width:100%;height:auto;border-radius:16px;border:1.5px solid var(--line)}
 .shotgrid figcaption{font-size:14px;color:var(--muted)}
+/* About intro */
+.about-intro{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center;padding-block:16px}
+@media (max-width:880px){.about-intro{grid-template-columns:1fr}}
+.about-copy{display:grid;gap:22px;min-width:0}
+.serif-h{font-family:var(--f-accent);font-weight:400;font-size:clamp(36px,4.3vw,62px);line-height:1.02;letter-spacing:-.02em;margin-bottom:12px}
+.serif-h span{display:block;color:var(--muted)}
+.about-copy p{margin:0;font-size:clamp(17px,1.5vw,20px);line-height:1.65;color:var(--muted);max-width:56ch}
+.photostack{position:relative;height:clamp(300px,32vw,420px);min-width:0}
+.pcard{position:absolute;top:50%;left:50%;width:46%;aspect-ratio:3/4;margin:0;border-radius:22px;overflow:hidden;background:var(--bg);box-shadow:0 22px 36px -22px rgba(30,43,22,.55);
+  transform:translate(-50%,-50%) translateX(var(--x)) rotate(var(--r)) scale(var(--s,1));transition:transform .45s cubic-bezier(.2,1.2,.4,1)}
+.pcard svg{display:block;width:100%;height:100%}
+.pcard figcaption{position:absolute;left:12px;bottom:12px;background:var(--bg);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600}
+.p-l{--x:-60%;--r:-7deg;z-index:1}
+.p-r{--x:60%;--r:6deg;z-index:1}
+.p-c{--x:0%;--r:-2deg;--s:1.06;z-index:2}
+.photostack:hover .p-l{--x:-74%;--r:-10deg}
+.photostack:hover .p-r{--x:74%;--r:9deg}
+.photostack:hover .p-c{--r:1deg;--s:1.1}
 /* Home doors */
 .door{text-decoration:none;display:grid;gap:10px;align-content:start}
 .door h3{font-size:22px}
@@ -644,13 +662,13 @@ function interestsView(){
 }
 function aboutView(){
   return `<div class="view">
-  <header class="about-head">
-    <div style="display:grid;gap:18px">
-      <span class="label">About</span>
-      <h1>Professionally curious about <span class="hi">why people click</span>.</h1>
-      <p class="lede">I’ve built my career around one question: what makes people pay attention, and what makes them act? I chased it for five years at AWS, through sales, executive marketing, sports marketing, email and social. Now I’m at Cornell Tech for my MBA, moving from running campaigns to shaping products and growth from the inside.</p>
+  <header class="about-intro">
+    <div class="about-copy">
+      <h1 class="serif-h">Marketer. Strategist.<span>Customer champion.</span></h1>
+      <p>Hey! I’m Ari, a marketer from Boston, Massachusetts, focused on creating exceptional experiences for customers. My career started in tech sales and grew into digital marketing and channels marketing roles.</p>
+      <p>I find meaning in understanding what matters to customers, and in how we communicate our values and the ways we deliver. Today I’m a Tech MBA student at Cornell Tech in New York. Off the clock, you’ll find me playing volleyball around the city, hunting for cafes, traveling, or deep in a new TV show.</p>
     </div>
-    ${STICKER}
+    <div class="photostack" aria-label="Seattle, Boston and New York">${[[4,"Seattle","xMaxYMid","l"],[5,"New York","xMidYMid","r"],[0,"Boston","xMidYMid","c"]].map(([i,city,al,pos])=>`<figure class="pcard p-${pos}">${LANDMARK[i][1].replace(/<text[\s\S]*?<\/text>/g,"").replace('<svg viewBox="0 0 800 420"',`<svg viewBox="0 0 800 420" preserveAspectRatio="${al} slice"`)}<figcaption>${city}</figcaption></figure>`).join("")}</div>
   </header>
   <section class="journey" aria-labelledby="p-h">
     <div class="sh"><span class="label">The path so far</span><h2 id="p-h">Boston to New York, <span class="hi">the scenic route</span>.</h2>
