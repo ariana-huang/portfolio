@@ -269,6 +269,15 @@ button.knob:hover{transform:rotate(40deg)}
 @media (max-width:520px){.tile{--k:.62}}
 .folder:hover .f-front,.folder:focus-visible .f-front,.folder[aria-expanded="true"] .f-front{transform:perspective(600px) rotateX(-8deg)}
 .folder:focus-visible{outline:2px solid var(--accent);outline-offset:6px;border-radius:22px}
+.tile img{display:none;width:58%;height:auto;max-height:52%;object-fit:contain}
+.tile.has-logo img{display:block}
+.tile.has-logo b{display:none}
+.phone{position:relative;display:block;width:min(62%,250px);aspect-ratio:9/18.5;border-radius:36px;background:var(--ink);padding:10px;box-shadow:0 26px 40px -22px rgba(27,27,31,.55);transition:transform .3s ease}
+.notch{position:absolute;top:16px;left:50%;width:34%;height:16px;margin-left:-17%;border-radius:10px;background:var(--ink);z-index:2}
+.phone-screen{position:relative;display:grid;place-items:center;height:100%;border-radius:28px;background:#FFE5D3;overflow:hidden}
+.phone-screen svg{width:150%;max-width:none;height:auto}
+.phone-cta{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);white-space:nowrap;background:var(--ink);color:var(--bg);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:600}
+.show-media:hover .phone{transform:translateY(-6px) rotate(-1.5deg)}
 /* Home doors */
 .door{text-decoration:none;display:grid;gap:10px;align-content:start}
 .door h3{font-size:22px}
@@ -403,11 +412,12 @@ const CASES = [
    results:[["$615K","ARR in Q4 2021"],["140%","of lead generation target"],["10+","co-sell opportunities"]]},
   {id:"sleeppillow", kind:"project", tint:"peach", name:"SleepPillow", hook:"What if your pillow helped you put the phone down?",
    stat:"Product Studio", role:"Product Studio team member", when:"Fall 2026", where:"Cornell Tech Product Studio",
+   link:["Try the app prototype","https://sleeppillow.vercel.app/app"],
    summary:"The sleep market is crowded with mattresses, wearables and apps. In Cornell Tech’s Product Studio, my team went looking for the moment none of them own, and landed on the hand-off from screen to sleep.",
    highlights:[["4","lenses: players, profits, processes, pain points"],["1","unmet moment: the scroll before bed"]],
    tags:["Product Studio","Consumer","Wellness","Market research"],
    setup:"SleepPillow was my team’s project in Cornell Tech’s Product Studio. The sleep market is crowded with mattresses, wearables and apps, so we went looking for the moment none of them own, and landed on the hand-off from screen to sleep.",
-   did:["Researched the sleep industry’s players, profits, processes and pain points","Pinned down an unmet moment: the scroll right before bed","Shaped the concept into SleepPillow, a non-wearable smart pillow, and a pitch deck"],
+   did:["Researched the sleep industry’s players, profits, processes and pain points","Pinned down an unmet moment: the scroll right before bed","Shaped the concept into SleepPillow, a non-wearable smart pillow, and a pitch deck","Built an interactive prototype of the SleepPillow companion app"],
    results:[]},
   {id:"habitat", kind:"project", tint:"mint", name:"#HabitatChallenge", hook:"A student fundraiser for a very real housing problem.",
    stat:"Co-founder", role:"Co-founder & Marketing Lead", when:"2019", where:"Bloomington, Indiana",
@@ -445,11 +455,17 @@ function stackHTML(){
       <span class="f-back" aria-hidden="true"></span>
       <span class="f-tiles" aria-hidden="true">${tools.map(([m,full,c],i)=>{
         const t=n===1?0:i/(n-1)-.5, x=(t*(n-1)*68).toFixed(0), y=(-100-(1-Math.abs(t)*2)*24).toFixed(0), r=(t*(n>2?34:22)).toFixed(0);
-        return `<span class="tile" style="--x:${x}%;--y:${y}px;--r:${r}deg;--d:${i*45}ms;--c:${c}"><b>${esc(m)}</b><small>${esc(full)}</small></span>`}).join("")}</span>
+        const slug=full.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+        return `<span class="tile" style="--x:${x}%;--y:${y}px;--r:${r}deg;--d:${i*45}ms;--c:${c}"><img data-logo src="logos/${slug}.svg" alt=""><b>${esc(m)}</b><small>${esc(full)}</small></span>`}).join("")}</span>
       <span class="f-front"><b>${esc(name)}</b><small>${n} ${n===1?"tool":"tools"}</small></span>
     </button>`}).join("")}</div>`;
 }
 function bindStack(){
+  document.querySelectorAll("img[data-logo]").forEach(img=>{
+    const ok=()=>img.closest(".tile").classList.add("has-logo"), bad=()=>{if(!img.dataset.png){img.dataset.png=1;img.src=img.src.replace(/\.svg$/,".png")}else img.remove()};
+    if(img.complete){img.naturalWidth?ok():bad()}
+    img.addEventListener("load",ok);img.addEventListener("error",bad);
+  });
   document.querySelectorAll(".folder").forEach(f=>f.addEventListener("click",()=>{
     const open=f.getAttribute("aria-expanded")!=="true";
     document.querySelectorAll(".folder").forEach(o=>o.setAttribute("aria-expanded","false"));
@@ -503,12 +519,15 @@ function projectsView(){
         <h2>${esc(c.hook)}</h2>
         <p class="lede">${esc(c.summary)}</p>
         <div class="stats">${c.highlights.map(([n,l])=>`<div><span class="n">${esc(n)}</span><span class="l">${esc(l)}</span></div>`).join("")}</div>
-        <div class="row"><a class="btn solid" href="#case-${c.id}">Read the case study ↗</a><a class="btn" href="#connect">Ask me about it</a></div>
+        <div class="row"><a class="btn solid" href="#case-${c.id}">Read the case study ↗</a>${c.link?`<a class="btn" href="${c.link[1]}" target="_blank" rel="noopener">${esc(c.link[0])} ↗</a>`:`<a class="btn" href="#connect">Ask me about it</a>`}</div>
       </div>
-      <a class="show-media t-${c.tint}" href="#case-${c.id}" aria-label="Open the ${esc(c.name)} case study">
+      ${c.link?`<a class="show-media t-${c.tint}" href="${c.link[1]}" target="_blank" rel="noopener" aria-label="${esc(c.link[0])} (opens in a new tab)">
+        <span class="phone"><span class="notch"></span><span class="phone-screen">${ART[c.id]}<span class="phone-cta">Tap to try it ↗</span></span></span>
+        <span class="floater">Live prototype ↗</span>
+      </a>`:`<a class="show-media t-${c.tint}" href="#case-${c.id}" aria-label="Open the ${esc(c.name)} case study">
         <span class="window"><span class="dots"><i></i><i></i><i></i></span>${ART[c.id]}</span>
         <span class="floater">${esc(c.where)} · ${esc(c.when)}</span>
-      </a>
+      </a>`}
     </article>`).join("")}
   </div></div>`;
 }
@@ -524,6 +543,7 @@ function caseView(id){
       <div class="cover t-${c.tint}">${ART[c.id]}</div>
     </header>
     <div class="facts"><div><span class="label">Role</span><b>${esc(c.role)}</b></div><div><span class="label">When</span><b>${esc(c.when)}</b></div><div><span class="label">Where</span><b>${esc(c.where)}</b></div></div>
+    ${c.link?`<div class="row"><a class="btn solid" href="${c.link[1]}" target="_blank" rel="noopener">${esc(c.link[0])} ↗</a></div>`:""}
     <div class="prose">
       <section><h2>The setup</h2><p>${esc(c.setup)}</p></section>
       <section><h2>What I did</h2><ul>${c.did.map(d=>`<li>${esc(d)}</li>`).join("")}</ul></section>
