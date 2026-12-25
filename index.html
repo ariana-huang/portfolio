@@ -232,9 +232,10 @@ button.knob:hover{transform:rotate(40deg)}
 .show.flip .show-text{order:2}
 @media (max-width:880px){.show{grid-template-columns:1fr;gap:28px}.show.flip .show-text{order:0}}
 .show-text{display:grid;gap:22px;align-content:start;min-width:0}
-.wordmark{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:19px;letter-spacing:-.02em}
+.wordmark{display:block;font-weight:700;font-size:clamp(24px,2.4vw,30px);line-height:1.1;letter-spacing:-.03em}
 .wordmark i{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:700;border:2px solid var(--ink)}
-.show .tag{padding:7px 16px;font-size:15px}
+.show .tag{padding:5px 14px;font-size:14px}
+.show-text .tags{margin-top:-10px}
 .show h2{font-size:clamp(32px,4.2vw,52px);line-height:1.04}
 .show .lede{font-size:clamp(17px,1.6vw,19px)}
 .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 40px}
@@ -535,7 +536,7 @@ function projectsView(){
   <div class="showcase">${PROJ.map((c,i)=>`
     <article class="show${i%2?" flip":""}">
       <div class="show-text">
-        <span class="wordmark"><i class="t-${c.tint}">${esc(c.name.replace("#","").charAt(0))}</i>${esc(c.name)}</span>
+        <span class="wordmark">${esc(c.name)}</span>
         <div class="tags">${c.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>
         <h2>${esc(c.hook)}</h2>
         <p class="lede">${esc(c.summary)}</p>
