@@ -226,20 +226,64 @@ button.knob:hover{transform:rotate(40deg)}
 .stopbtn:hover{background:var(--sky)}
 .stopbtn[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .stopbtn[aria-selected="true"] span{background:var(--accent);color:#fff}
+/* Projects showcase */
+.showcase{display:grid;gap:88px}
+.show{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:56px;align-items:center}
+.show.flip .show-text{order:2}
+@media (max-width:880px){.show{grid-template-columns:1fr;gap:28px}.show.flip .show-text{order:0}}
+.show-text{display:grid;gap:22px;align-content:start;min-width:0}
+.wordmark{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:19px;letter-spacing:-.02em}
+.wordmark i{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:700;border:2px solid var(--ink)}
+.show .tag{padding:7px 16px;font-size:15px}
+.show h2{font-size:clamp(32px,4.2vw,52px);line-height:1.04}
+.show .lede{font-size:clamp(17px,1.6vw,19px)}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 40px}
+.stats div{display:grid;gap:6px;align-content:start;min-width:0}
+.stats .n{font-family:var(--f-accent);font-style:italic;font-size:clamp(52px,6vw,72px);line-height:.9;letter-spacing:-.02em}
+.stats .l{color:var(--muted);font-size:16px}
+.show-media{position:relative;border-radius:32px;padding:clamp(28px,5vw,56px) clamp(20px,4vw,44px);display:grid;place-items:center;text-decoration:none;overflow:hidden;min-width:0}
+.window{display:block;width:100%;border-radius:16px;background:var(--bg);border:2px solid var(--ink);overflow:hidden;box-shadow:0 26px 40px -26px rgba(27,27,31,.45);transition:transform .3s ease}
+.window .dots{display:flex;gap:7px;padding:10px 14px;border-bottom:2px solid var(--ink);background:var(--bg)}
+.window .dots i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.window svg{display:block;width:100%;height:auto}
+.show-media:hover .window{transform:translateY(-6px) rotate(-.6deg)}
+.floater{position:absolute;top:18px;right:18px;background:var(--bg);border:1.5px solid var(--ink);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600;transition:transform .3s ease}
+.show-media:hover .floater{transform:rotate(3deg)}
+/* Home doors */
+.door{text-decoration:none;display:grid;gap:10px;align-content:start}
+.door h3{font-size:22px}
+.door .go{color:var(--accent);font-weight:600;font-size:15px}
+/* Resume */
+.cv{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:40px;align-items:start}
+@media (max-width:880px){.cv{grid-template-columns:1fr}}
+.cv h2{font-size:28px}
+.cv-block{display:grid;gap:28px}
+.cv-item{display:grid;gap:10px;padding-bottom:24px;border-bottom:1px solid var(--line)}
+.cv-item:last-child{border-bottom:0}
+.cv-top{display:flex;justify-content:space-between;gap:8px 16px;flex-wrap:wrap}
+.cv-top b{display:block;font-size:18px}
+.cv-co{color:var(--muted);font-size:15px}
+.cv-when{font-size:14px;font-weight:600;color:var(--accent);font-variant-numeric:tabular-nums;white-space:nowrap}
+.cv ul{margin:0;padding-left:20px;display:grid;gap:6px}
+.cv-side{display:grid;gap:20px}
+.cv-side .panel h2{font-size:24px}
+.cv-ed{display:grid;gap:2px}
+.cv-ed span{font-size:15px;color:var(--muted)}
+.cv-ed .cv-when{color:var(--accent)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 
 <nav><div class="wrap">
-  <a class="logo" href="#work">Ari Huang<span>.</span></a>
+  <a class="logo" href="#home">Ari Huang<span>.</span></a>
   <div class="links">
+    <a class="navlink" href="#home" data-nav="home">Home</a>
     <a class="navlink" href="#work" data-nav="work">Work</a>
     <a class="navlink" href="#projects" data-nav="projects">Projects</a>
-    <a class="navlink" href="#now" data-nav="now">Now</a>
+    <a class="navlink" href="#resume" data-nav="resume">Resume</a>
     <a class="navlink" href="#interests" data-nav="interests">Interests</a>
-    <a class="navlink" href="#connect" data-nav="connect">Connect</a>
-    <button class="btn resume-btn" type="button">Résumé</button>
+    <a class="navlink" href="#about" data-nav="about">About</a>
   </div>
 </div></nav>
 
@@ -320,9 +364,9 @@ const CASES = [
    did:["Led localization for multi-language launches, using email and A/B tests to sharpen messaging","Lined up launch and activation campaigns across email, organic social, paid media and paid search for developer tools and European Sovereign Cloud","Directed lifecycle email for startups: launches, nurture streams and newsletters","Built B2B targeting and messaging with product marketing, creative, sales and analytics"],
    results:[["15,000+","unique customer interactions"],["EMEA","multi-language, multi-product launches"]]},
   {id:"boostability", kind:"work", tint:"sun", name:"Boostability", hook:"Growing a startup with an ad budget of exactly $0.",
-   stat:"4× engagement", role:"Growth Marketing Intern", when:"Sept 2026–now", where:"Remote · EdTech",
+   stat:"4× engagement", role:"Growth Marketing Intern", when:"Sept–Nov 2026", where:"Remote · EdTech",
    tags:["Organic growth","Events","Go-to-market","EdTech / AI"],
-   setup:"Boostability is a bootstrapped student assignment management platform. No paid budget means every post and every event has to earn its own attention. I lead organic LinkedIn and brand messaging, run event outreach, and wrote the go-to-market plan from a blank page.",
+   setup:"Boostability is a bootstrapped student assignment management platform. No paid budget means every post and every event has to earn its own attention. I led organic LinkedIn and brand messaging, ran event outreach, and wrote the go-to-market plan from a blank page.",
    did:["Set the organic LinkedIn strategy and brand voice","Ran outreach for workshops and events through targeted messaging, email and partnerships","Built marketing and sales plans from scratch: target audiences, outreach channels and performance tracking"],
    results:[["4×","average post engagement"],["75","event registrations"],["47%","attendance rate"]]},
   {id:"insights", kind:"work", tint:"mint", name:"Executive Insights Content", hook:"Keeping the content calendar full, and worth reading.",
@@ -338,13 +382,17 @@ const CASES = [
    did:["Uncovered customers’ goals, decision makers and blockers, then routed them to the right resources","Built playbooks and pitch decks for the Demand Gen team","Secured 10+ co-sell opportunities through negotiation and partnership"],
    results:[["$615K","ARR in Q4 2021"],["140%","of lead generation target"],["10+","co-sell opportunities"]]},
   {id:"sleeppillow", kind:"project", tint:"peach", name:"SleepPillow", hook:"What if your pillow helped you put the phone down?",
-   stat:"Product Studio", role:"Product Studio team member", when:"2026", where:"Cornell Tech Product Studio",
+   stat:"Product Studio", role:"Product Studio team member", when:"Fall 2026", where:"Cornell Tech Product Studio",
+   summary:"The sleep market is crowded with mattresses, wearables and apps. In Cornell Tech’s Product Studio, my team went looking for the moment none of them own, and landed on the hand-off from screen to sleep.",
+   highlights:[["4","lenses: players, profits, processes, pain points"],["1","unmet moment: the scroll before bed"]],
    tags:["Product Studio","Consumer","Wellness","Market research"],
-   setup:"SleepPillow is my team’s project in Cornell Tech’s Product Studio. The sleep market is crowded with mattresses, wearables and apps, so we went looking for the moment none of them own, and landed on the hand-off from screen to sleep.",
+   setup:"SleepPillow was my team’s project in Cornell Tech’s Product Studio. The sleep market is crowded with mattresses, wearables and apps, so we went looking for the moment none of them own, and landed on the hand-off from screen to sleep.",
    did:["Researched the sleep industry’s players, profits, processes and pain points","Pinned down an unmet moment: the scroll right before bed","Shaped the concept into SleepPillow, a non-wearable smart pillow, and a pitch deck"],
    results:[]},
   {id:"habitat", kind:"project", tint:"mint", name:"#HabitatChallenge", hook:"A student fundraiser for a very real housing problem.",
-   stat:"Co-founder", role:"Co-founder & Marketing Lead", when:"Mar–Sept 2019", where:"Bloomington, Indiana",
+   stat:"Co-founder", role:"Co-founder & Marketing Lead", when:"2019", where:"Bloomington, Indiana",
+   summary:"Housing costs in Bloomington were climbing faster than wages. I co-founded a student fundraiser for Habitat for Humanity of Monroe County and led its marketing and website.",
+   highlights:[["$1,500","budget managed across web, content and events"],["3","audiences: students, donors, sponsors"]],
    tags:["Nonprofit","Fundraising","Web & content"],
    setup:"Housing costs in Monroe County and Bloomington were climbing faster than wages, and affordable homes were scarce. A few of us started #HabitatChallenge to raise money and awareness for Habitat for Humanity of Monroe County.",
    did:["Led marketing and the website: what content each audience saw, where, and how, for students, donors and sponsors","Ran weekly board meetings on fundraising goals, milestones, issues and next steps","Managed a $1,500 budget across the website, marketing content, club events and swag"],
@@ -358,7 +406,13 @@ const card=c=>`<a class="card t-${c.tint}" href="#case-${c.id}">
   <div class="meta"><span class="label">${esc(c.name)}</span><h3>${esc(c.hook)}</h3>
   <div class="stat"><span>${esc(c.stat)}</span><span class="go">Read →</span></div></div></a>`;
 const WORK=CASES.filter(c=>c.kind==="work"), PROJ=CASES.filter(c=>c.kind==="project");
-function workView(){
+const TOOLKIT=`<div class="kit">
+  <div><span class="label">Marketing &amp; CRM</span><div class="chips"><span class="chip">Salesforce</span><span class="chip">Marketo</span><span class="chip">Sprinklr</span><span class="chip">Qualtrics</span></div></div>
+  <div><span class="label">Data</span><div class="chips"><span class="chip">SQL</span><span class="chip">Tableau</span><span class="chip">Excel</span></div></div>
+  <div><span class="label">Design &amp; ops</span><div class="chips"><span class="chip">Figma</span><span class="chip">Photoshop</span><span class="chip">Illustrator</span><span class="chip">Asana</span><span class="chip">Airtable</span></div></div>
+  <div><span class="label">Certified</span><div class="chips"><span class="chip">AWS Cloud Practitioner</span><span class="chip">AWS Solutions Architect – Associate</span></div></div></div>`;
+
+function homeView(){
   return `<div class="view">
   <header class="intro">
     <span class="eyebrow"><i></i>Open to work · Product marketing &amp; growth</span>
@@ -366,7 +420,7 @@ function workView(){
     <p class="lede">Hi, I’m Ari. <b>5 years at AWS</b> across sales, events, lifecycle and channel marketing, now a <b>Tech MBA at Cornell</b>.</p>
     <span class="eyebrow plain">Marketed across</span>
     <div class="chips center">${["Email","LinkedIn","Paid social","Paid search","Events","ABM"].map(c=>`<span class="chip">${c}</span>`).join("")}</div>
-    <div class="row center"><button class="btn solid resume-btn" type="button">Download résumé</button><a class="btn" href="#connect">Connect</a></div>
+    <div class="row center"><a class="btn solid" href="#work">See my work</a><button class="btn resume-btn" type="button">Download résumé</button></div>
   </header>
   <div class="hl" aria-label="Career highlights">
     <div class="t-sky"><span class="n">$10B+</span><span class="l">marketing pipeline contributed</span></div>
@@ -374,40 +428,43 @@ function workView(){
     <div class="t-lilac"><span class="n">$615K</span><span class="l">ARR closed in one quarter</span></div>
     <div class="t-sun"><span class="n">4×</span><span class="l">startup post engagement</span></div>
   </div>
-  <section class="sh" aria-labelledby="g-h">
-    <span class="label">Work experience</span>
-    <h2 id="g-h">Where I’ve put in <span class="hi">the reps</span>.</h2>
-  </section>
-  <div class="gallery">${WORK.map(card).join("")}</div>
-  <section class="journey" aria-labelledby="p-h">
-    <div class="sh"><span class="label">The path so far</span><h2 id="p-h">Boston to New York, <span class="hi">the scenic route</span>.</h2>
-      <p class="note">Press play for the full trip, or tap any stop to jump there.</p></div>
-    <div class="jgrid">
-      <div class="cinema">
-        <div class="bar top"><span class="t">Boston → New York <i>the scenic route</i></span><span id="reel">Scene 1 / 6</span></div>
-        <div class="map t-sky">${mapSVG()}<div class="lm" id="lm" aria-hidden="true"></div></div>
-        <div class="bar bot"><p class="sub" id="sub">Boston · Hometown</p><button class="playbtn" id="playtrip" type="button">▶ Play the trip</button></div>
-      </div>
-      <div class="stop" id="stop" aria-live="polite"></div>
-    </div>
-    <div class="stops" role="tablist" aria-label="Stops">${PATH.map((p,i)=>`<button class="stopbtn" type="button" role="tab" data-i="${i}"><span>${i+1}</span>${p.city}</button>`).join("")}</div>
-  </section>
-  <div>
-    <section class="panel t-lilac kit" aria-labelledby="k-h">
-      <h2 id="k-h" style="font-size:26px">Toolkit</h2>
-      <div><span class="label">Marketing &amp; CRM</span><div class="chips"><span class="chip">Salesforce</span><span class="chip">Marketo</span><span class="chip">Sprinklr</span><span class="chip">Qualtrics</span></div></div>
-      <div><span class="label">Data</span><div class="chips"><span class="chip">SQL</span><span class="chip">Tableau</span><span class="chip">Excel</span></div></div>
-      <div><span class="label">Design &amp; ops</span><div class="chips"><span class="chip">Figma</span><span class="chip">Photoshop</span><span class="chip">Illustrator</span><span class="chip">Asana</span><span class="chip">Airtable</span></div></div>
-      <div><span class="label">Certified</span><div class="chips"><span class="chip">AWS Cloud Practitioner</span><span class="chip">AWS Solutions Architect – Associate</span></div></div>
-    </section>
+  <section class="sh" aria-labelledby="s-h"><span class="label">Start here</span><h2 id="s-h">Pick a <span class="hi">door</span>.</h2></section>
+  <div class="nowgrid">
+    <a class="panel door t-sky" href="#work"><span class="label">Work</span><h3>Five years of AWS marketing, plus a startup</h3><span class="go">See the roles →</span></a>
+    <a class="panel door t-peach" href="#projects"><span class="label">Projects</span><h3>Side quests: a product concept and a fundraiser</h3><span class="go">See the projects →</span></a>
+    <a class="panel door t-mint" href="#about"><span class="label">About</span><h3>Boston to New York, the scenic route</h3><span class="go">Watch the trip →</span></a>
   </div></div>`;
+}
+function workView(){
+  return `<div class="view">
+  <header class="hero"><span class="label">Work experience</span>
+    <h1>Where I’ve put in <span class="hi">the reps</span>.</h1>
+    <p class="lede">Five roles across sales, executive marketing, content, lifecycle and growth. Each card opens the full story.</p></header>
+  <div class="gallery">${WORK.map(card).join("")}</div>
+  <section class="panel t-lilac" aria-labelledby="k-h"><h2 id="k-h" style="font-size:26px">Toolkit</h2>${TOOLKIT}</section>
+  </div>`;
 }
 function projectsView(){
   return `<div class="view">
   <header class="hero"><span class="label">Projects</span>
     <h1>Side quests, <span class="hi">main lessons</span>.</h1>
-    <p class="lede">Things I’ve built outside a job title, from a student fundraiser to the product my Cornell Tech Product Studio team is developing now.</p></header>
-  <div class="gallery">${PROJ.map(card).join("")}</div></div>`;
+    <p class="lede">Things I’ve built outside a job title, from a student fundraiser to a Cornell Tech Product Studio concept.</p></header>
+  <div class="showcase">${PROJ.map((c,i)=>`
+    <article class="show${i%2?" flip":""}">
+      <div class="show-text">
+        <span class="wordmark"><i class="t-${c.tint}">${esc(c.name.replace("#","").charAt(0))}</i>${esc(c.name)}</span>
+        <div class="tags">${c.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>
+        <h2>${esc(c.hook)}</h2>
+        <p class="lede">${esc(c.summary)}</p>
+        <div class="stats">${c.highlights.map(([n,l])=>`<div><span class="n">${esc(n)}</span><span class="l">${esc(l)}</span></div>`).join("")}</div>
+        <div class="row"><a class="btn solid" href="#case-${c.id}">Read the case study ↗</a><a class="btn" href="#connect">Ask me about it</a></div>
+      </div>
+      <a class="show-media t-${c.tint}" href="#case-${c.id}" aria-label="Open the ${esc(c.name)} case study">
+        <span class="window"><span class="dots"><i></i><i></i><i></i></span>${ART[c.id]}</span>
+        <span class="floater">${esc(c.where)} · ${esc(c.when)}</span>
+      </a>
+    </article>`).join("")}
+  </div></div>`;
 }
 function caseView(id){
   const c=CASES.find(x=>x.id===id), list=c.kind==="work"?WORK:PROJ, i=list.indexOf(c);
@@ -431,25 +488,45 @@ function caseView(id){
       <a href="#case-${next.id}"><span class="label">Next →</span><b>${esc(next.name)}</b></a></nav>`:""}
   </article>`;
 }
-function nowView(){
+const RESUME=[
+  ["Boostability","Growth Marketing Intern","Remote","Sept–Nov 2026",[
+    "Led organic LinkedIn strategy and brand messaging for an edtech startup, achieving a 4× increase in average post engagement",
+    "Ran outreach for workshops and events, generating 75 registrations at a 47% attendance rate through targeted messaging, email and partnerships",
+    "Built marketing and sales plans from scratch, defining target audiences, outreach channels and performance tracking"]],
+  ["Amazon Web Services","Channels Marketing Manager, Integrated Demand Center","New York","Aug 2025–Jun 2026",[
+    "Led localization for multi-language launches across product lines and global audiences, using email and A/B testing to optimize messaging",
+    "Aligned launch and activation campaigns across email, organic social, paid media and paid search for developer tools and European Sovereign Cloud in EMEA",
+    "Directed email strategy for pre-Series A and scaled startups, driving sign-ups to the AWS Activate credit program",
+    "Partnered with product marketing, creative, sales and analytics on B2B targeting and messaging, facilitating 15,000+ unique customer interactions"]],
+  ["Amazon Web Services","Digital Marketing Program Manager, Global Executive Marketing","New York","Jul 2023–Aug 2025",[
+    "Managed end-to-end digital campaigns for executive and pan-Amazon engagements, ABM and sports marketing, contributing to $10B+ in marketing pipeline revenue",
+    "Led AWS re:Invent demand generation in Marketo, targeting 5,000+ executives and increasing invite-to-attended conversion by 10%",
+    "Analyzed campaign performance in Salesforce and AI-enabled tools to optimize deliverability, open rate, CTR, unsubscribes and impressions"]],
+  ["Amazon Web Services","Digital Marketing Specialist, Global Executive Marketing","Seattle","Apr 2022–Jun 2023",[
+    "Coordinated cross-functional teams to launch 3–5 high-impact content pieces per quarter with organic social and paid promotion, increasing engagement by 40%"]],
+  ["Amazon Web Services","Associate Account Executive, AWS Demand Generation Sales","Seattle","Jun 2021–Apr 2022",[
+    "Generated $615K in ARR in Q4 2021, exceeding lead generation targets by 140% and securing 10+ co-sell opportunities"]]
+];
+function resumeView(){
   return `<div class="view">
-  <header class="hero"><span class="label">Now · October 2026</span>
-    <h1>What’s on my plate <span class="hi">this month</span>.</h1>
-    <p class="lede">A snapshot, updated monthly. Two things have my attention right now.</p></header>
-  <div class="two">
-    <section class="panel t-sun"><span class="label">Interning · Boostability</span>
-      <h2 style="font-size:26px">Event season at an edtech startup</h2>
-      <p style="margin:0">As Boostability’s growth marketing intern, I’m supporting three October events:</p>
-      <ul class="evlist">
-        <li><b>EdTech Week NYC</b><span>Oct 13–15</span></li>
-        <li><b>Boostability Breakfast</b><span>Oct 14 · bagels, coffee, AI talk</span></li>
-        <li><b>LSA @ Pace</b><span>Oct 22</span></li>
-      </ul>
-      <a class="btn" href="#case-boostability" style="width:fit-content">More on Boostability →</a></section>
-    <section class="panel t-peach"><span class="label">Building · Product Studio</span>
-      <h2 style="font-size:26px">SleepPillow</h2>
-      <p style="margin:0">My Cornell Tech Product Studio team is developing a non-wearable smart pillow for the hand-off from screen to sleep. This month: research and the pitch.</p>
-      <a class="btn" href="#case-sleeppillow" style="width:fit-content">See the project →</a></section>
+  <header class="hero"><span class="label">Résumé</span>
+    <h1>The one-page version, <span class="hi">on one screen</span>.</h1>
+    <p class="lede">Everything on my résumé, readable right here. Want the PDF for your files?</p>
+    <div class="row"><button class="btn solid resume-btn" type="button">Download PDF</button><a class="btn" href="https://www.linkedin.com/in/arianahuang/" target="_blank" rel="noopener">LinkedIn ↗</a></div></header>
+  <div class="cv">
+    <section class="cv-block"><h2>Experience</h2>
+      ${RESUME.map(([co,title,where,when,bul])=>`<div class="cv-item">
+        <div class="cv-top"><div><b>${esc(title)}</b><span class="cv-co">${esc(co)} · ${esc(where)}</span></div><span class="cv-when">${esc(when)}</span></div>
+        <ul>${bul.map(b=>`<li>${esc(b)}</li>`).join("")}</ul></div>`).join("")}
+    </section>
+    <aside class="cv-side">
+      <section class="panel t-sky"><h2>Education</h2>
+        <div class="cv-ed"><b>Cornell SC Johnson College of Business</b><span>MBA, STEM-designated · Cornell Tech, New York</span><span class="cv-when">Expected May 2027</span></div>
+        <div class="cv-ed"><b>Indiana University, Kelley School of Business</b><span>BS in Business: Marketing and Business Analytics</span><span class="cv-when">May 2021</span></div>
+        <div class="cv-ed"><b>WHU – Otto Beisheim School of Management</b><span>Study abroad, business administration</span></div>
+      </section>
+      <section class="panel t-lilac"><h2>Skills &amp; certifications</h2>${TOOLKIT}</section>
+    </aside>
   </div></div>`;
 }
 function interestsView(){
@@ -457,7 +534,7 @@ function interestsView(){
     ["sky","Ad-tech","The machinery behind who sees what, and why it works."],
     ["pink","Media & streaming","Where attention is the whole product."],
     ["lilac","Sports tech","I got a taste running sports marketing at AWS and want more."],
-    ["sun","EdTech & AI","My current front row seat, thanks to Boostability."]
+    ["sun","EdTech & AI","I got a front-row seat growing an edtech startup."]
   ];
   const hobbies=[
     ["mint","Volleyball around NYC","Find me on courts all over the city. I’ll travel for a good pickup game."],
@@ -466,19 +543,45 @@ function interestsView(){
     ["peach","Finding cafes","On a lifelong hunt for the perfect cafe to work, read or people-watch in."]
   ];
   return `<div class="view">
-  <header class="about-head">
-    <div style="display:grid;gap:18px">
-      <span class="label">Hobbies &amp; interests</span>
-      <h1>Professionally curious about <span class="hi">why people click</span>.</h1>
-      <p class="lede">I’ve built my career around one question: what makes people pay attention, and what makes them act? Here’s where that curiosity goes when it’s off the clock, and where I hope to point it next.</p>
-    </div>
-    ${STICKER}
-  </header>
-  <section class="sh" aria-labelledby="i-h"><span class="label">Interests</span><h2 id="i-h">Industries I can’t stop reading about</h2></section>
+  <header class="hero"><span class="label">Hobbies &amp; interests</span>
+    <h1>Off the clock, <span class="hi">still curious</span>.</h1>
+    <p class="lede">The industries I can’t stop reading about, and what I’m doing when I’m not working.</p></header>
+  <section class="sh" aria-labelledby="i-h"><span class="label">Interests</span><h2 id="i-h">Industries I follow closely</h2></section>
   <div class="nowgrid four">${interests.map(([t,h,p])=>`<section class="panel t-${t}"><h3 style="font-size:22px">${h}</h3><p style="margin:0">${p}</p></section>`).join("")}</div>
   <section class="sh" aria-labelledby="h-h"><span class="label">Hobbies</span><h2 id="h-h">Off the clock</h2></section>
   <div class="nowgrid four">${hobbies.map(([t,h,p])=>`<section class="panel t-${t}"><h3 style="font-size:22px">${h}</h3><p style="margin:0">${p}</p></section>`).join("")}</div>
   </div>`;
+}
+function aboutView(){
+  return `<div class="view">
+  <header class="about-head">
+    <div style="display:grid;gap:18px">
+      <span class="label">About</span>
+      <h1>Professionally curious about <span class="hi">why people click</span>.</h1>
+      <p class="lede">I’ve built my career around one question: what makes people pay attention, and what makes them act? I chased it for five years at AWS, through sales, executive marketing, sports marketing, email and social. Now I’m at Cornell Tech for my MBA, moving from running campaigns to shaping products and growth from the inside.</p>
+    </div>
+    ${STICKER}
+  </header>
+  <section class="journey" aria-labelledby="p-h">
+    <div class="sh"><span class="label">The path so far</span><h2 id="p-h">Boston to New York, <span class="hi">the scenic route</span>.</h2>
+      <p class="note">Press play for the full trip, or tap any stop to jump there.</p></div>
+    <div class="jgrid">
+      <div class="cinema">
+        <div class="bar top"><span class="t">Boston → New York <i>the scenic route</i></span><span id="reel">Scene 1 / 6</span></div>
+        <div class="map t-sky">${mapSVG()}<div class="lm" id="lm" aria-hidden="true"></div></div>
+        <div class="bar bot"><p class="sub" id="sub">Boston · Hometown</p><button class="playbtn" id="playtrip" type="button">▶ Play the trip</button></div>
+      </div>
+      <div class="stop" id="stop" aria-live="polite"></div>
+    </div>
+    <div class="stops" role="tablist" aria-label="Stops">${PATH.map((p,i)=>`<button class="stopbtn" type="button" role="tab" data-i="${i}"><span>${i+1}</span>${p.city}</button>`).join("")}</div>
+  </section>
+  <section class="sh" aria-labelledby="n-h"><span class="label">Now · December 2026</span><h2 id="n-h">What’s on my plate <span class="hi">this month</span>.</h2></section>
+  <div class="two">
+    <section class="panel t-sky"><span class="label">Studying</span><h3 style="font-size:24px">Wrapping up the fall semester</h3>
+      <p style="margin:0">Final projects, capstone work and exams in Cornell Tech’s Tech MBA, class of 2027.</p></section>
+    <section class="panel t-mint"><span class="label">Looking</span><h3 style="font-size:24px">My next team</h3>
+      <p style="margin:0">Mid-career roles in product marketing, product management, business development and partnerships, in ad-tech, media, streaming and sports tech. New York first, Boston second.</p></section>
+  </div></div>`;
 }
 
 /* ---------- Path map ---------- */
@@ -638,35 +741,17 @@ const LANDMARK=[
   <rect x="340" y="288" width="34" height="12" rx="3" fill="#FFD23F" ${S}/>`,"New York","Scene 6 · 2023–now")]
 ];
 
-/* ---------- TV ---------- */
-const TV=[
-  ["CH 1 · The day job","5 years at AWS. Started in sales, then executive, event, lifecycle and channel marketing."],
-  ["CH 2 · The receipts","$10B+ pipeline. +10% re:Invent conversion. $615K ARR in one quarter."],
-  ["CH 3 · Right now","Tech MBA at Cornell Tech, growth intern at Boostability, building SleepPillow in Product Studio."],
-  ["CH 4 · Off air","Volleyball around NYC, hunting for cafes, traveling, and a lot of TV."],
-  ["CH 5 · Coming up next","Product marketing, product, BD and partnerships in ad-tech, media, streaming and sports tech."]
-];
-let tvi=-1;
-function bindTV(){
-  const scr=document.getElementById("tvscreen"); if(!scr) return; tvi=-1;
-  const next=()=>{tvi=(tvi+1)%TV.length;const [ch,t]=TV[tvi];
-    document.getElementById("tvch").textContent=ch;
-    document.getElementById("tvbody").innerHTML=`<span class="tvtext">${t}</span>`;
-    scr.classList.remove("zap");void scr.offsetWidth;scr.classList.add("zap")};
-  scr.addEventListener("click",next); document.getElementById("tvknob").addEventListener("click",next);
-}
-
 /* ---------- Router ---------- */
 const app=document.getElementById("app");
-const VIEWS={work:workView,projects:projectsView,now:nowView,interests:interestsView};
+const VIEWS={home:homeView,work:workView,projects:projectsView,resume:resumeView,interests:interestsView,about:aboutView};
 function route(){
-  const h=(location.hash||"#work").slice(1);
+  let h=(location.hash||"#home").slice(1); if(h==="now") h="about";
   let page;
-  if(h==="connect"){ if(!app.innerHTML) {app.innerHTML=workView();bindTV()} setNav("connect"); bindResume(); document.getElementById("connect").scrollIntoView(); return }
+  if(h==="connect"){ if(!app.innerHTML) {app.innerHTML=homeView();setNav("home")} bindResume(); document.getElementById("connect").scrollIntoView(); return }
   if(VIEWS[h]){app.innerHTML=VIEWS[h]();page=h}
   else if(h.startsWith("case-")&&CASES.some(c=>"case-"+c.id===h)){const c=CASES.find(x=>"case-"+x.id===h);app.innerHTML=caseView(c.id);page=c.kind==="work"?"work":"projects"}
-  else {app.innerHTML=workView();page="work"}
-  setNav(page); window.scrollTo(0,0); bindResume(); bindTV(); bindPath();
+  else {app.innerHTML=homeView();page="home"}
+  setNav(page); window.scrollTo(0,0); bindResume(); bindPath();
 }
 function setNav(page){document.querySelectorAll("[data-nav]").forEach(a=>a.toggleAttribute("aria-current",false));const cur=document.querySelector(`[data-nav="${page}"]`);if(cur)cur.setAttribute("aria-current","page")}
 
