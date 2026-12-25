@@ -307,6 +307,12 @@ button.knob:hover{transform:rotate(40deg)}
 .photostack:hover .p-l{--x:-74%;--r:-10deg}
 .photostack:hover .p-r{--x:74%;--r:9deg}
 .photostack:hover .p-c{--r:1deg;--s:1.1}
+/* Connect */
+.connect-links{display:flex;flex-wrap:wrap;gap:12px clamp(28px,5vw,64px)}
+.connect-links a{font-weight:600;font-size:clamp(26px,3.6vw,44px);letter-spacing:-.03em;text-decoration:none;color:var(--ink);border-bottom:2px solid var(--line);padding-bottom:4px;transition:color .2s ease,border-color .2s ease}
+.connect-links a span{display:inline-block;transition:transform .2s ease}
+.connect-links a:hover{color:var(--accent);border-color:var(--accent)}
+.connect-links a:hover span{transform:translate(3px,-3px)}
 /* Home doors */
 .door{text-decoration:none;display:grid;gap:10px;align-content:start}
 .door h3{font-size:22px}
@@ -349,13 +355,11 @@ button.knob:hover{transform:rotate(40deg)}
 
 <footer class="wrap" id="connect">
   <span class="label">Connect</span>
-  <h2>Got a growth problem in <span class="hi">media</span>? I’d love to hear it.</h2>
-  <div class="row">
-    <span class="email" id="email">ariana.j.huang@gmail.com</span>
-    <button class="btn solid" id="copy" type="button">Copy email</button>
-    <a class="btn" href="https://www.linkedin.com/in/arianahuang/" target="_blank" rel="noopener">LinkedIn ↗</a>
-    <button class="btn resume-btn" type="button">Résumé ↓</button>
-  </div>
+  <nav class="connect-links" aria-label="Connect">
+    <a href="mailto:ariana.j.huang@gmail.com" title="ariana.j.huang@gmail.com">Email <span aria-hidden="true">↗</span></a>
+    <a href="https://www.linkedin.com/in/arianahuang/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
+    <a href="resume.pdf" target="_blank" rel="noopener">Resume <span aria-hidden="true">↗</span></a>
+  </nav>
   <p class="note" id="dlnote" hidden></p>
   <div class="fine"><span>© 2026 Ariana Huang</span><span>Made in New York</span></div>
 </footer>
@@ -874,12 +878,6 @@ function bindResume(){
     catch(e){if(e&&e.code==="declined")return;if(e&&e.code==="rate_limited"){msg("One sec, then try again.");return}msg("The résumé download isn’t available right now. Grab it from LinkedIn or email me.")}
   })});
 }
-document.getElementById("copy").addEventListener("click",e=>{
-  const b=e.currentTarget,t=document.getElementById("email").textContent;
-  const sel=()=>{const r=document.createRange();r.selectNodeContents(document.getElementById("email"));const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent="Selected, now copy"};
-  try{navigator.clipboard.writeText(t).then(()=>{b.textContent="Copied!"},sel)}catch(_){sel()}
-  setTimeout(()=>b.textContent="Copy email",2200);
-});
 window.addEventListener("hashchange",route);
 route();
 </script>
