@@ -97,10 +97,10 @@ main{padding-block:48px 24px;display:grid;gap:64px}
 @media (max-width:620px){.facts{grid-template-columns:1fr}}
 .facts div{background:var(--bg);padding:16px 18px;display:grid;gap:2px}
 .facts b{font-weight:600}
-.prose{display:grid;gap:40px}
+.prose{display:grid;grid-template-columns:minmax(0,1fr);gap:40px}
 .prose section{min-width:0}
 .prose p,.prose ul,.prose h2,.prose h3,.prose .results{max-width:720px}
-.prose section{display:grid;gap:12px}
+.prose section{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
 .prose h2{font-size:28px}
 .prose p{margin:0}
 .prose ul{margin:0;padding-left:20px;display:grid;gap:8px}
@@ -382,6 +382,13 @@ button.knob:hover{transform:rotate(40deg)}
 .org-link:hover{color:var(--ink)}
 .cover-img{display:block;width:100%;height:100%;object-fit:contain;padding:7%;filter:drop-shadow(0 12px 18px rgba(30,43,22,.22));transition:transform .3s ease}
 .card:hover .cover-img{transform:scale(1.04)}
+/* Strategy decks */
+.deck-tabs{display:flex;flex-wrap:wrap;gap:8px}
+.deck-tab{border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 16px;font:500 15px var(--f-body);cursor:pointer;transition:background .15s ease,border-color .15s ease}
+.deck-tab:hover{background:var(--sky)}
+.deck-tab[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.deck-panel{display:grid;gap:14px}
+.deck-desc{color:var(--muted)}
 /* Home doors */
 .door{text-decoration:none;display:grid;gap:10px;align-content:start}
 .door h3{font-size:22px}
@@ -539,6 +546,14 @@ const CASES = [
   {id:"growth", kind:"work", tint:"sun", name:"Growth Marketing", hook:"Growing a startup with an ad budget of exactly $0.",
    stat:"4× engagement", role:"Growth Marketing Intern", when:"Sept–Nov 2026", where:"Boostability · Remote",
    org:{name:"Boostability",url:"https://www.boostability.live/"}, img:["images/boostability-dashboard.jpg","Boostability’s student dashboard: today’s tasks and progress"],
+   decks:[
+    {name:"Channels & content calendar",desc:"Gave each channel one job, mapped every asset onto a six-week content calendar, and mocked up the key posts, emails and event pages.",
+     slides:[["images/bst-channels-1.jpg","Channels, content calendar & mockups"],["images/bst-channels-2.jpg","Each channel has one job: LinkedIn, email, community and print"],["images/bst-channels-4.jpg","Content calendar: what’s needed, when, and in what format"],["images/bst-channels-7.jpg","Mockup: the founder’s pre-EdTech Week LinkedIn post"],["images/bst-channels-8.jpg","Mockup: the Boostability Breakfast invite email"],["images/bst-channels-11.jpg","Mockup: the Boostability Breakfast event page"]]},
+    {name:"Event messaging framework",desc:"Three events, one story: an umbrella campaign line, a hook for each event, and a tone guide for every channel.",
+     slides:[["images/bst-events-1.jpg","Three events, one story, ten days"],["images/bst-events-2.jpg","The event arc: get noticed, unwind, earn trust"],["images/bst-events-3.jpg","Campaign line: See them before midterm"],["images/bst-events-4.jpg","EdTech Week hook: the dropout problem nobody sees until midterm"],["images/bst-events-5.jpg","Breakfast hook: bagels, coffee, no agenda"],["images/bst-events-7.jpg","Tone: warm host, credible convener"]]},
+    {name:"Sales talk track",desc:"A talk track for the whole onsite team: who does what, rapport questions, 30-second pitches by audience, and the one-pager.",
+     slides:[["images/bst-sales-1.jpg","A talk track for the whole team"],["images/bst-sales-2.jpg","Who does what: founder and growth interns"],["images/bst-sales-3.jpg","Rapport-building questions by event"],["images/bst-sales-5.jpg","30-second pitches by audience"],["images/bst-sales-6.jpg","Conversation notes and team etiquette"],["images/bst-sales-7.jpg","The onsite one-pager"]]}
+   ],
    tags:["EdTech / AI","Student success","Organic growth","Events","Go-to-market"],
    setup:"Boostability is an AI copilot that helps college students break big assignments into daily progress, and helps institutions spot students who are falling behind. The students it serves often feel overwhelmed: stress, procrastination spirals, missed deadlines and no early warning when they slip. Boostability turns that overwhelm into daily steps, with nudges before deadlines and early visibility for the faculty and student success teams behind them. The company is bootstrapped, so every post and every event had to earn its own attention.",
    did:["Positioned Boostability for two audiences: students who need help turning big assignments into daily wins, and the faculty and student success teams who need early warning when someone falls behind","Set the organic LinkedIn strategy and brand voice, built around the founder and the AI-and-edtech conversation","Ran outreach for events on AI and student success, including EdTech Week NYC, a Boostability Breakfast and LSA @ Pace, through targeted messaging, email and partnerships","Built marketing and sales plans from scratch: target audiences from students to provost offices, outreach channels and performance tracking"],
@@ -628,7 +643,7 @@ function stackHTML(){
 function bindCarousel(){
   document.querySelectorAll(".carousel").forEach(car=>{
     const track=car.querySelector(".car-track"), slides=[...car.querySelectorAll(".car-slide")], dots=[...car.querySelectorAll(".car-dot")], count=car.querySelector(".car-count");
-    const idx=()=>Math.round(track.scrollLeft/track.clientWidth);
+    const idx=()=>track.clientWidth?Math.round(track.scrollLeft/track.clientWidth):0;
     const go=i=>{i=Math.max(0,Math.min(slides.length-1,i));track.scrollTo({left:i*track.clientWidth,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})};
     const sync=()=>{const i=idx();dots.forEach((d,k)=>d.setAttribute("aria-current",k===i?"true":"false"));count.textContent=`${i+1} / ${slides.length}`;
       car.querySelector('[data-dir="-1"]').disabled=i===0;car.querySelector('[data-dir="1"]').disabled=i===slides.length-1};
@@ -638,6 +653,12 @@ function bindCarousel(){
     let t;track.addEventListener("scroll",()=>{clearTimeout(t);t=setTimeout(sync,60)},{passive:true});
     sync();
   });
+}
+function bindDecks(){
+  const tabs=[...document.querySelectorAll(".deck-tab")]; if(!tabs.length) return;
+  const show=i=>{tabs.forEach((t,k)=>{t.setAttribute("aria-selected",k===i);document.getElementById("dp-"+k).hidden=k!==i});
+    const tr=document.querySelector(`#dp-${i} .car-track`); if(tr){tr.scrollLeft=0;tr.dispatchEvent(new Event("scroll"))}};
+  tabs.forEach((t,i)=>{t.addEventListener("click",()=>show(i));t.addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();const n=(i+(e.key==="ArrowRight"?1:tabs.length-1))%tabs.length;show(n);tabs[n].focus()}})});
 }
 function bindStack(){
   document.querySelectorAll("img[data-logo]").forEach(img=>{
@@ -686,6 +707,14 @@ function projectsView(){
     </article>`).join("")}
   </div></div>`;
 }
+const carouselHTML=(label,tint,slides)=>`<div class="carousel" tabindex="0" aria-roledescription="carousel" aria-label="${esc(label)}">
+  <div class="car-track">${slides.map(([src,alt],i)=>`<figure class="car-slide" aria-roledescription="slide" aria-label="${i+1} of ${slides.length}"><div class="stage t-${tint}"><img src="${src}" alt="${esc(alt)}" ${i?'loading="lazy"':''} decoding="async"></div><figcaption>${esc(alt)}</figcaption></figure>`).join("")}</div>
+  <div class="car-ctrl">
+    <button class="car-btn" type="button" data-dir="-1" aria-label="Previous slide">←</button>
+    <div class="car-mid"><div class="car-dots">${slides.map((_,i)=>`<button type="button" class="car-dot" data-i="${i}" aria-label="Go to slide ${i+1}"></button>`).join("")}</div>
+    <span class="car-count" aria-live="polite">1 / ${slides.length}</span></div>
+    <button class="car-btn" type="button" data-dir="1" aria-label="Next slide">→</button>
+  </div></div>`;
 function caseView(id){
   const c=CASES.find(x=>x.id===id), list=c.kind==="work"?WORK:PROJ, i=list.indexOf(c);
   const prev=list[(i+list.length-1)%list.length], next=list[(i+1)%list.length];
@@ -703,6 +732,10 @@ function caseView(id){
       <section><h2>The setup</h2><p>${orgLink(c,esc(c.setup))}</p></section>
       ${c.map?`<section><h2>Mapping the problem</h2><p>${esc(c.map.text)}</p><figure class="richpic"><img src="${c.map.src}" alt="${esc(c.map.alt)}" loading="lazy"><figcaption>Our rich picture: a broad systems view of sleep for early-stage exploration</figcaption></figure></section>`:""}
       <section><h2>What I did</h2><ul>${c.did.map(d=>`<li>${esc(d)}</li>`).join("")}</ul></section>
+      ${c.decks?`<section class="decks"><h2>Strategy decks</h2>
+        <div class="deck-tabs" role="tablist" aria-label="Strategy decks">${c.decks.map((d,i)=>`<button type="button" role="tab" class="deck-tab" id="dt-${i}" aria-controls="dp-${i}" aria-selected="${i===0}">${esc(d.name)}</button>`).join("")}</div>
+        ${c.decks.map((d,i)=>`<div class="deck-panel" role="tabpanel" id="dp-${i}" aria-labelledby="dt-${i}" ${i?"hidden":""}><p class="deck-desc">${esc(d.desc)}</p>${carouselHTML(d.name,c.tint,d.slides)}</div>`).join("")}
+      </section>`:""}
       ${c.shots?`<section><h2>A look at it</h2>
         <div class="carousel" tabindex="0" aria-roledescription="carousel" aria-label="${esc(c.name)} slides">
           <div class="car-track">${c.shots.map(([src,alt],i)=>`<figure class="car-slide" aria-roledescription="slide" aria-label="${i+1} of ${c.shots.length}"><div class="stage t-${c.tint}"><img src="${src}" alt="${esc(alt)}" ${i?'loading="lazy"':''} decoding="async"></div><figcaption>${esc(alt)}</figcaption></figure>`).join("")}</div>
@@ -998,7 +1031,7 @@ function route(){
   if(VIEWS[h]){app.innerHTML=VIEWS[h]();page=h}
   else if(h.startsWith("case-")&&CASES.some(c=>"case-"+c.id===h)){const c=CASES.find(x=>"case-"+x.id===h);app.innerHTML=caseView(c.id);page=c.kind==="work"?"work":"projects"}
   else {app.innerHTML=aboutView();page="about"}
-  setNav(page); window.scrollTo(0,0); bindResume(); bindPath(); bindStack(); bindCarousel();
+  setNav(page); window.scrollTo(0,0); bindResume(); bindPath(); bindStack(); bindCarousel(); bindDecks();
 }
 function setNav(page){document.querySelectorAll("[data-nav]").forEach(a=>a.toggleAttribute("aria-current",false));const cur=document.querySelector(`[data-nav="${page}"]`);if(cur)cur.setAttribute("aria-current","page")}
 
