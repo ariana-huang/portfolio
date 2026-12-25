@@ -313,6 +313,15 @@ button.knob:hover{transform:rotate(40deg)}
 .connect-links a span{display:inline-block;transition:transform .2s ease}
 .connect-links a:hover{color:var(--accent);border-color:var(--accent)}
 .connect-links a:hover span{transform:translate(3px,-3px)}
+/* Industry POV */
+.pov{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+@media (max-width:900px){.pov{grid-template-columns:1fr}}
+.pov-card{display:grid;gap:18px;align-content:start;padding:28px}
+.take{font-family:var(--f-accent);font-weight:400;font-style:italic;font-size:clamp(26px,2.6vw,34px);line-height:1.12;letter-spacing:-.01em}
+.pov-row{display:grid;gap:4px}
+.pov-row b{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.pov-row p{margin:0}
+.pov-row ul{margin:0;padding-left:20px;display:grid;gap:4px}
 /* Home doors */
 .door{text-decoration:none;display:grid;gap:10px;align-content:start}
 .door h3{font-size:22px}
@@ -346,7 +355,7 @@ button.knob:hover{transform:rotate(40deg)}
     <a class="navlink" href="#work" data-nav="work">Work</a>
     <a class="navlink" href="#projects" data-nav="projects">Projects</a>
     <a class="navlink" href="#resume" data-nav="resume">Resume</a>
-    <a class="navlink" href="#interests" data-nav="interests">Interests</a>
+    <a class="navlink" href="#pov" data-nav="pov">Industry POV</a>
   </div>
 </div></nav>
 
@@ -613,26 +622,42 @@ function resumeView(){
     </aside>
   </div></div>`;
 }
-function interestsView(){
-  const interests=[
-    ["sky","Ad-tech","The machinery behind who sees what, and why it works."],
-    ["pink","Media & streaming","Where attention is the whole product."],
-    ["lilac","Sports tech","I got a taste running sports marketing at AWS and want more."],
-    ["sun","EdTech & AI","I got a front-row seat growing an edtech startup."]
-  ];
-  const hobbies=[
-    ["mint","Volleyball around NYC","Find me on courts all over the city. I’ll travel for a good pickup game."],
-    ["sky","Traveling","Always planning the next trip, ideally with a new city to wander."],
-    ["lilac","Big TV watcher","Professional interest, personal obsession. Ask me what I’m watching."],
-    ["peach","Finding cafes","On a lifelong hunt for the perfect cafe to work, read or people-watch in."]
-  ];
+const HOBBIES=[
+  ["mint","Volleyball around NYC","Find me on courts all over the city. I’ll travel for a good pickup game."],
+  ["sky","Traveling","Always planning the next trip, ideally with a new city to wander."],
+  ["lilac","Big TV watcher","Professional interest, personal obsession. Ask me what I’m watching."],
+  ["peach","Finding cafes","On a lifelong hunt for the perfect cafe to work, read or people-watch in."]
+];
+const POV=[
+  ["sky","Ad-tech","The best targeting data now belongs to whoever owns the checkout.",
+   "Advertisers pay to reach audiences, and that money passes through buying platforms, data providers and exchanges before it reaches publishers. Every hop takes a cut.",
+   ["Retail media networks turning shopper data into ad inventory","Privacy rules pushing everyone toward first-party data and measurement that proves real sales"],
+   "Turning first-party data into campaigns that prove pipeline, the way I targeted and measured campaigns at AWS."],
+  ["pink","Media & streaming","Streaming’s next fight is over keeping subscribers, not winning them.",
+   "Subscriptions and advertising pay for content. As subscriber growth slows, ad-supported tiers and bundles carry more of the load.",
+   ["Bundles and ad tiers that lower churn","Live events, like sports and award shows, as the reason to stay subscribed"],
+   "Lifecycle marketing: the onboarding, nurture and win-back work that keeps people subscribed, which I ran for startups at AWS."],
+  ["lilac","Sports tech","Fans are becoming the product, not just the audience.",
+   "Media rights, sponsorships and tickets fund teams and leagues. Tech companies sell the streaming, data and engagement tools in between.",
+   ["Media rights moving to streaming platforms","Fan data and personalization turning one-off viewers into year-round customers"],
+   "Sponsorships and partnerships that turn into measurable pipeline, which I worked on in AWS sports marketing."],
+  ["mint","Climate & health tech","The money is moving from measuring risk to acting on it.",
+   "In climate, insurers, lenders and property owners pay to understand risk, and the next dollar goes to fixing it. In consumer health, people pay directly for products that fit their routines.",
+   ["Resilience tools that help property owners plan and fund upgrades, the problem behind Resilus","Wellness products that win on daily habits rather than features, the lesson behind SleepPillow"],
+   "Go-to-market for products where the buyer needs a defensible reason to spend."]
+];
+function povView(){
   return `<div class="view">
-  <header class="hero"><span class="label">Hobbies &amp; interests</span>
-    <h1>Off the clock, <span class="hi">still curious</span>.</h1></header>
-  <section class="sh" aria-labelledby="i-h"><span class="label">Interests</span><h2 id="i-h">Industries I follow closely</h2></section>
-  <div class="nowgrid four">${interests.map(([t,h,p])=>`<section class="panel t-${t}"><h3 style="font-size:22px">${h}</h3><p style="margin:0">${p}</p></section>`).join("")}</div>
-  <section class="sh" aria-labelledby="h-h"><span class="label">Hobbies</span><h2 id="h-h">Off the clock</h2></section>
-  <div class="nowgrid four">${hobbies.map(([t,h,p])=>`<section class="panel t-${t}"><h3 style="font-size:22px">${h}</h3><p style="margin:0">${p}</p></section>`).join("")}</div>
+  <header class="hero"><span class="label">Industry POV</span>
+    <h1>My take on how these <span class="hi">industries work</span>.</h1></header>
+  <div class="pov">${POV.map(([t,name,take,money,watch,angle])=>`
+    <article class="panel pov-card t-${t}">
+      <span class="label">${esc(name)}</span>
+      <h2 class="take">${esc(take)}</h2>
+      <div class="pov-row"><b>How the money flows</b><p>${esc(money)}</p></div>
+      <div class="pov-row"><b>What I’m watching</b><ul>${watch.map(w=>`<li>${esc(w)}</li>`).join("")}</ul></div>
+      <div class="pov-row"><b>Where I add value</b><p>${esc(angle)}</p></div>
+    </article>`).join("")}</div>
   </div>`;
 }
 function aboutView(){
@@ -659,6 +684,8 @@ function aboutView(){
     </div>
     <div class="photostack" aria-label="Seattle, Boston and New York">${[[4,"Seattle","xMaxYMid","l"],[5,"New York","xMidYMid","r"],[0,"Boston","xMidYMid","c"]].map(([i,city,al,pos])=>`<figure class="pcard p-${pos}">${LANDMARK[i][1].replace(/<text[\s\S]*?<\/text>/g,"").replace('<svg viewBox="0 0 800 420"',`<svg viewBox="0 0 800 420" preserveAspectRatio="${al} slice"`)}<figcaption>${city}</figcaption></figure>`).join("")}</div>
   </section>
+  <section class="sh" aria-labelledby="h-h"><span class="label">Off the clock</span><h2 id="h-h">When I’m not <span class="hi">working</span>.</h2></section>
+  <div class="nowgrid four">${HOBBIES.map(([t,h,p])=>`<section class="panel t-${t}"><h3 style="font-size:22px">${h}</h3><p style="margin:0">${p}</p></section>`).join("")}</div>
   <section class="journey" aria-labelledby="p-h">
     <div class="sh"><span class="label">The path so far</span><h2 id="p-h">Boston to New York, <span class="hi">the scenic route</span>.</h2>
       <p class="note">Press play for the full trip, or tap any stop to jump there.</p></div>
@@ -840,9 +867,9 @@ const LANDMARK=[
 
 /* ---------- Router ---------- */
 const app=document.getElementById("app");
-const VIEWS={work:workView,projects:projectsView,resume:resumeView,interests:interestsView,about:aboutView};
+const VIEWS={work:workView,projects:projectsView,resume:resumeView,pov:povView,about:aboutView};
 function route(){
-  let h=(location.hash||"#about").slice(1); if(h==="now"||h==="home") h="about";
+  let h=(location.hash||"#about").slice(1); if(h==="now"||h==="home") h="about"; if(h==="interests") h="pov";
   let page;
   if(h==="connect"){ if(!app.innerHTML) {app.innerHTML=aboutView();setNav("about");bindPath()} bindResume(); document.getElementById("connect").scrollIntoView(); return }
   if(VIEWS[h]){app.innerHTML=VIEWS[h]();page=h}
