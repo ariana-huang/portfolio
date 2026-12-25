@@ -278,6 +278,16 @@ button.knob:hover{transform:rotate(40deg)}
 .phone-screen svg{width:150%;max-width:none;height:auto}
 .phone-cta{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);white-space:nowrap;background:var(--ink);color:var(--bg);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:600}
 .show-media:hover .phone{transform:translateY(-6px) rotate(-1.5deg)}
+.show-media.shots{padding:clamp(24px,4vw,44px) clamp(18px,3vw,36px) clamp(56px,8vw,96px);place-items:start}
+.window img{display:block;width:100%;height:auto}
+.window.mini{position:absolute;right:clamp(12px,3vw,28px);bottom:clamp(14px,3vw,28px);width:56%;border-radius:12px;transform:rotate(3deg);box-shadow:0 22px 34px -18px rgba(27,27,31,.6)}
+.show-media.shots:hover .window{transform:translateY(-6px) rotate(-.6deg)}
+.show-media.shots:hover .window.mini{transform:translateY(-10px) rotate(5deg)}
+.case-head .cover img{display:block;width:100%;height:100%;object-fit:cover}
+.shotgrid{display:grid;gap:20px}
+.shotgrid figure{margin:0;display:grid;gap:8px}
+.shotgrid img{display:block;width:100%;height:auto;border-radius:16px;border:1.5px solid var(--line)}
+.shotgrid figcaption{font-size:14px;color:var(--muted)}
 /* Home doors */
 .door{text-decoration:none;display:grid;gap:10px;align-content:start}
 .door h3{font-size:22px}
@@ -410,14 +420,15 @@ const CASES = [
    setup:"Before I marketed to customers, I sold to them. I matched startups, SMBs and enterprises with the right technical experts, partners and account teams, which is why I still think about marketing in pipeline.",
    did:["Uncovered customers’ goals, decision makers and blockers, then routed them to the right resources","Built playbooks and pitch decks for the Demand Gen team","Secured 10+ co-sell opportunities through negotiation and partnership"],
    results:[["$615K","ARR in Q4 2021"],["140%","of lead generation target"],["10+","co-sell opportunities"]]},
-  {id:"sleeppillow", kind:"project", tint:"peach", name:"SleepPillow", hook:"What if your pillow helped you put the phone down?",
+  {id:"sleeppillow", kind:"project", tint:"lilac", name:"SleepPillow", hook:"How might we improve sleep?",
    stat:"Product Studio", role:"Product Studio team member", when:"Fall 2026", where:"Cornell Tech Product Studio",
    link:["Try the app prototype","https://sleeppillow.vercel.app/app"],
-   summary:"The sleep market is crowded with mattresses, wearables and apps. In Cornell Tech’s Product Studio, my team went looking for the moment none of them own, and landed on the hand-off from screen to sleep.",
-   highlights:[["4","lenses: players, profits, processes, pain points"],["1","unmet moment: the scroll before bed"]],
-   tags:["Product Studio","Consumer","Wellness","Market research"],
-   setup:"SleepPillow was my team’s project in Cornell Tech’s Product Studio. The sleep market is crowded with mattresses, wearables and apps, so we went looking for the moment none of them own, and landed on the hand-off from screen to sleep.",
-   did:["Researched the sleep industry’s players, profits, processes and pain points","Pinned down an unmet moment: the scroll right before bed","Shaped the concept into SleepPillow, a non-wearable smart pillow, and a pitch deck","Built an interactive prototype of the SleepPillow companion app"],
+   shots:[["images/sleeppillow-site.jpg","SleepPillow landing page: From screen time to dream time"],["images/sleeppillow-app.jpg","SleepPillow app: wind-down timer, tonight’s settings and soundscapes"]],
+   summary:"Phones keep us up long past bedtime. In Cornell Tech’s Product Studio, my team designed SleepPillow, a smart pillow and companion app that bring your whole bedtime routine together, from screen time to dream time.",
+   highlights:[["4","pillow features: cooling, wave audio, gentle haptics, app lock"],["3","steps: set your bedtime, rest your head, let your routine begin"]],
+   tags:["Health tech"],
+   setup:"SleepPillow was my team’s project in Cornell Tech’s Product Studio. The sleep market is crowded with mattresses, wearables and apps, so we asked how we might improve sleep, and focused on the moment none of them own: the hand-off from screen to sleep.",
+   did:["Researched the sleep industry’s players, profits, processes and pain points","Pinned down an unmet moment: the scroll right before bed","Shaped the concept into SleepPillow: one pillow with cooling, wave audio, gentle haptics and an app lock that cuts late-night distractions","Designed the landing page around a simple promise, “From screen time to dream time,” and a three-step routine","Built an interactive prototype of the companion app, with a wind-down timer, tonight’s settings and soundscapes like Ocean, Rain and Night breeze"],
    results:[]},
   {id:"habitat", kind:"project", tint:"mint", name:"#HabitatChallenge", hook:"A student fundraiser for a very real housing problem.",
    stat:"Co-founder", role:"Co-founder & Marketing Lead", when:"2019", where:"Bloomington, Indiana",
@@ -521,9 +532,10 @@ function projectsView(){
         <div class="stats">${c.highlights.map(([n,l])=>`<div><span class="n">${esc(n)}</span><span class="l">${esc(l)}</span></div>`).join("")}</div>
         <div class="row"><a class="btn solid" href="#case-${c.id}">Read the case study ↗</a>${c.link?`<a class="btn" href="${c.link[1]}" target="_blank" rel="noopener">${esc(c.link[0])} ↗</a>`:`<a class="btn" href="#connect">Ask me about it</a>`}</div>
       </div>
-      ${c.link?`<a class="show-media t-${c.tint}" href="${c.link[1]}" target="_blank" rel="noopener" aria-label="${esc(c.link[0])} (opens in a new tab)">
-        <span class="phone"><span class="notch"></span><span class="phone-screen">${ART[c.id]}<span class="phone-cta">Tap to try it ↗</span></span></span>
-        <span class="floater">Live prototype ↗</span>
+      ${c.shots?`<a class="show-media shots t-${c.tint}" href="${c.link?c.link[1]:"#case-"+c.id}" ${c.link?'target="_blank" rel="noopener"':""} aria-label="${c.link?esc(c.link[0])+" (opens in a new tab)":"Open the "+esc(c.name)+" case study"}">
+        <span class="window"><span class="dots"><i></i><i></i><i></i></span><img src="${c.shots[0][0]}" alt="${esc(c.shots[0][1])}" loading="lazy"></span>
+        ${c.shots[1]?`<span class="window mini"><img src="${c.shots[1][0]}" alt="${esc(c.shots[1][1])}" loading="lazy"></span>`:""}
+        ${c.link?`<span class="floater">Live prototype ↗</span>`:""}
       </a>`:`<a class="show-media t-${c.tint}" href="#case-${c.id}" aria-label="Open the ${esc(c.name)} case study">
         <span class="window"><span class="dots"><i></i><i></i><i></i></span>${ART[c.id]}</span>
         <span class="floater">${esc(c.where)} · ${esc(c.when)}</span>
@@ -540,13 +552,14 @@ function caseView(id){
     <header class="case-head">
       <div style="display:grid;gap:16px"><span class="label">${esc(c.name)}</span><h1>${esc(c.hook)}</h1>
         <div class="tags">${c.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div></div>
-      <div class="cover t-${c.tint}">${ART[c.id]}</div>
+      <div class="cover t-${c.tint}">${c.shots?`<img src="${c.shots[1]?c.shots[1][0]:c.shots[0][0]}" alt="${esc((c.shots[1]||c.shots[0])[1])}">`:ART[c.id]}</div>
     </header>
     <div class="facts"><div><span class="label">Role</span><b>${esc(c.role)}</b></div><div><span class="label">When</span><b>${esc(c.when)}</b></div><div><span class="label">Where</span><b>${esc(c.where)}</b></div></div>
     ${c.link?`<div class="row"><a class="btn solid" href="${c.link[1]}" target="_blank" rel="noopener">${esc(c.link[0])} ↗</a></div>`:""}
     <div class="prose">
       <section><h2>The setup</h2><p>${esc(c.setup)}</p></section>
       <section><h2>What I did</h2><ul>${c.did.map(d=>`<li>${esc(d)}</li>`).join("")}</ul></section>
+      ${c.shots?`<section><h2>A look at it</h2><div class="shotgrid">${c.shots.map(([src,alt])=>`<figure><img src="${src}" alt="${esc(alt)}" loading="lazy"><figcaption>${esc(alt)}</figcaption></figure>`).join("")}</div></section>`:""}
       ${c.results.length?`<section><h2>How it went</h2><div class="results">${c.results.map(([n,l])=>`<div class="t-${c.tint}"><span class="n">${esc(n)}</span><span class="l">${esc(l)}</span></div>`).join("")}</div></section>`:""}
     </div>
     ${list.length>1?`<nav class="pager" aria-label="More">
