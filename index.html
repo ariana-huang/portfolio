@@ -97,7 +97,9 @@ main{padding-block:48px 24px;display:grid;gap:64px}
 @media (max-width:620px){.facts{grid-template-columns:1fr}}
 .facts div{background:var(--bg);padding:16px 18px;display:grid;gap:2px}
 .facts b{font-weight:600}
-.prose{display:grid;gap:40px;max-width:720px}
+.prose{display:grid;gap:40px}
+.prose section{min-width:0}
+.prose p,.prose ul,.prose h2,.prose h3,.prose .results{max-width:720px}
 .prose section{display:grid;gap:12px}
 .prose h2{font-size:28px}
 .prose p{margin:0}
@@ -374,6 +376,8 @@ button.knob:hover{transform:rotate(40deg)}
 .car-dot{width:9px;height:9px;border-radius:50%;border:0;padding:0;background:var(--line);cursor:pointer;transition:width .2s ease,background .2s ease}
 .car-dot[aria-current="true"]{width:24px;border-radius:999px;background:var(--accent)}
 .car-count{font-size:14px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums;min-width:44px;text-align:center}
+.case-head.solo{grid-template-columns:1fr}
+.case-head.solo h1{max-width:18ch}
 /* Home doors */
 .door{text-decoration:none;display:grid;gap:10px;align-content:start}
 .door h3{font-size:22px}
@@ -548,7 +552,7 @@ const CASES = [
    results:[["$615K","ARR in Q4 2021"],["140%","of lead generation target"],["10+","co-sell opportunities"]]},
   {id:"sleeppillow", kind:"project", tint:"lilac", name:"SleepPillow", hook:"How might we improve sleep?",
    stat:"Product Studio", role:"Product Studio team member", when:"Fall 2026", where:"Cornell Tech Product Studio",
-   link:["Try the app prototype","https://sleeppillow.vercel.app/app"], domain:"sleeppillow.vercel.app",
+   link:["Try the app prototype","https://sleeppillow.vercel.app/app"], domain:"sleeppillow.vercel.app", noCover:true,
    shots:[["images/sleeppillow-site.jpg","SleepPillow landing page: From screen time to dream time"],["images/sleeppillow-app.jpg","SleepPillow app: wind-down timer, tonight’s settings and soundscapes"],["images/sleeppillow-problem.jpg","Customer problem: we know how to sleep better, we struggle to do it"],["images/sleeppillow-experiments.jpg","Maker Day 3: three simple tests built on real user actions"],["images/sleeppillow-evidence.jpg","Demo Day evidence: all three experiments hit their targets"]],
    summary:"Students and young professionals know how to sleep better, but screens follow them to bed and a busy mind keeps them up. Today’s fixes, like app blockers, meditation apps and cooling pillows, each solve one piece. SleepPillow turns the whole wind-down into one routine that starts on its own: lie down, and the pillow begins cooling, calming audio and gentle haptics while locking distracting apps.",
    highlights:[["20","interviews with students and young professionals"],["3","steps: set your preferences, rest your head, let your routine begin"]],
@@ -681,10 +685,10 @@ function caseView(id){
   const parent=c.kind==="work"?["work","All work"]:["projects","All projects"];
   return `<article class="view">
     <a class="back" href="#${parent[0]}">← ${parent[1]}</a>
-    <header class="case-head">
+    <header class="case-head${c.noCover?" solo":""}">
       <div style="display:grid;gap:16px"><span class="label">${esc(c.name)}</span><h1>${esc(c.hook)}</h1>
         <div class="tags">${c.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div></div>
-      <div class="cover t-${c.tint}">${c.shots?`<img src="${c.shots[1]?c.shots[1][0]:c.shots[0][0]}" alt="${esc((c.shots[1]||c.shots[0])[1])}">`:ART[c.id]}</div>
+      ${c.noCover?"":`<div class="cover t-${c.tint}">${c.shots?`<img src="${c.shots[1]?c.shots[1][0]:c.shots[0][0]}" alt="${esc((c.shots[1]||c.shots[0])[1])}">`:ART[c.id]}</div>`}
     </header>
     <div class="facts"><div><span class="label">Role</span><b>${esc(c.role)}</b></div><div><span class="label">When</span><b>${esc(c.when)}</b></div><div><span class="label">Where</span><b>${esc(c.where)}</b></div></div>
     ${c.link?`<div class="row"><a class="btn solid" href="${c.link[1]}" target="_blank" rel="noopener">${esc(c.link[0])} ↗</a></div>`:""}
