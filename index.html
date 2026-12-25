@@ -330,6 +330,13 @@ button.knob:hover{transform:rotate(40deg)}
 .pov-row b{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .pov-row p{margin:0}
 .pov-row ul{margin:0;padding-left:20px;display:grid;gap:4px}
+/* About hello */
+.hello{display:grid;justify-items:center;text-align:center;gap:clamp(24px,4vw,44px);padding-block:clamp(24px,6vw,72px) 8px}
+.hero-bowl{width:min(440px,82%);height:auto;overflow:visible}
+.hero-bowl .steam{transition:transform .8s ease,opacity .8s ease}
+.hello:hover .hero-bowl .steam{transform:translateY(-8px);opacity:.75}
+.hello-line{margin:0;max-width:30ch;font-size:clamp(24px,3.2vw,40px);line-height:1.3;letter-spacing:-.025em;color:var(--ink);text-wrap:balance}
+.hello-line b{font-weight:600}
 /* Home doors */
 .door{text-decoration:none;display:grid;gap:10px;align-content:start}
 .door h3{font-size:22px}
@@ -429,6 +436,33 @@ ART.startup=`<svg viewBox="0 0 320 200" aria-hidden="true"><rect width="320" hei
     <path d="M146 114q14 34 28 0" fill="#EEF0C8" stroke="#1E2B16" stroke-width="3" stroke-linejoin="round"/>
   </g>
   <g transform="translate(232 150)"><circle r="24" fill="#4C7A2A" stroke="#1E2B16" stroke-width="3"/><text y="8" text-anchor="middle" font-family="Geist,system-ui" font-weight="700" font-size="22" fill="#fff">$</text></g></svg>`;
+const BOWL=`<svg class="hero-bowl" viewBox="0 0 420 330" role="img" aria-label="A bowl of whisked matcha">
+  <defs>
+    <radialGradient id="hbTea" cx="46%" cy="42%" r="62%"><stop offset="0" stop-color="#D3E3A6"/><stop offset=".35" stop-color="#A9C774"/><stop offset=".8" stop-color="#7DA449"/><stop offset="1" stop-color="#5F8A35"/></radialGradient>
+    <linearGradient id="hbBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F5F1E3"/><stop offset="1" stop-color="#E2DFC6"/></linearGradient>
+    <linearGradient id="hbGlaze" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8DB062"/><stop offset="1" stop-color="#A9C47F"/></linearGradient>
+    <linearGradient id="hbInner" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DCD8BE"/><stop offset="1" stop-color="#EFEBDA"/></linearGradient>
+    <filter id="hbGrain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 .2  0 0 0 0 .25  0 0 0 0 .12  0 0 0 .22 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+    <clipPath id="hbClip"><path d="M58 150 A152 40 0 0 0 362 150 C362 232 300 282 210 282 C120 282 58 232 58 150 Z"/></clipPath>
+  </defs>
+  <ellipse cx="210" cy="304" rx="128" ry="12" fill="#1E2B16" opacity=".08"/>
+  <g class="steam" fill="none" stroke="#9DBB72" stroke-width="5" stroke-linecap="round" opacity=".45">
+    <path d="M178 96c-14-18 14-30 0-50"/><path d="M214 88c-14-18 14-30 0-52"/><path d="M250 98c-14-18 14-30 0-48"/>
+  </g>
+  <rect x="160" y="276" width="100" height="24" rx="8" fill="#D9D5BA"/>
+  <ellipse cx="210" cy="150" rx="152" ry="40" fill="url(#hbInner)"/>
+  <ellipse cx="210" cy="156" rx="134" ry="29" fill="url(#hbTea)"/>
+  <path d="M120 156c30-14 66-6 90 0s64 12 92-2" fill="none" stroke="#E3EDC4" stroke-width="6" stroke-linecap="round" opacity=".6"/>
+  <path d="M150 166c22-8 46-4 66 2s44 6 62-2" fill="none" stroke="#E3EDC4" stroke-width="4" stroke-linecap="round" opacity=".45"/>
+  <g fill="#EEF4D8" opacity=".8"><circle cx="160" cy="150" r="3"/><circle cx="244" cy="146" r="2.5"/><circle cx="270" cy="162" r="2"/><circle cx="190" cy="170" r="2"/><circle cx="226" cy="158" r="1.6"/><circle cx="138" cy="160" r="1.8"/></g>
+  <path d="M58 150 A152 40 0 0 0 362 150 C362 232 300 282 210 282 C120 282 58 232 58 150 Z" fill="url(#hbBody)"/>
+  <g clip-path="url(#hbClip)">
+    <path d="M40 150 H380 V196 C352 214 336 186 316 208 C296 232 280 200 260 214 C240 230 224 204 204 218 C182 234 168 202 146 214 C124 228 110 198 90 212 C72 224 58 204 40 210 Z" fill="url(#hbGlaze)"/>
+    <ellipse cx="128" cy="214" rx="40" ry="60" fill="#fff" opacity=".18"/>
+  </g>
+  <path d="M58 150 A152 40 0 0 0 362 150" fill="none" stroke="#7DA449" stroke-width="3" opacity=".5"/>
+  <g filter="url(#hbGrain)"><path d="M58 150 A152 40 0 0 0 362 150 C362 232 300 282 210 282 C120 282 58 232 58 150 Z"/><ellipse cx="210" cy="150" rx="152" ry="40"/><rect x="160" y="276" width="100" height="24" rx="8"/></g>
+</svg>`;
 const STICKER = `<svg class="sticker" viewBox="0 0 300 300" role="img" aria-label="Ari’s monogram sticker">
   <circle cx="150" cy="150" r="140" fill="#DCE8C4" stroke="#1E2B16" stroke-width="4"/>
   <circle cx="150" cy="150" r="104" fill="#fff" stroke="#1E2B16" stroke-width="4"/>
@@ -697,13 +731,9 @@ function povView(){
 }
 function aboutView(){
   return `<div class="view">
-  <header class="intro">
-    <span class="eyebrow"><i></i>Open to work · Product marketing &amp; growth</span>
-    <h1>A marketer who gets people to <span class="hi" style="color:#2E6B1F">click.</span></h1>
-    <p class="lede">Hi, I’m Ari. <b>5 years at AWS</b> across sales, events, lifecycle and channel marketing, now a <b>Tech MBA at Cornell</b>.</p>
-    <span class="eyebrow plain">Marketed across</span>
-    <div class="chips center">${["Email","LinkedIn","Paid social","Paid search","Events","ABM"].map(c=>`<span class="chip">${c}</span>`).join("")}</div>
-    <div class="row center"><a class="btn solid" href="#work">See my work</a><button class="btn resume-btn" type="button">Download résumé</button></div>
+  <header class="hello">
+    ${BOWL}
+    <p class="hello-line">Ari is a marketer in New York focused on great customer experiences. Previously at <b>AWS</b>, now a <b>Tech MBA at Cornell Tech</b>.</p>
   </header>
   <div class="hl" aria-label="Career highlights">
     <div class="t-sky"><span class="n">$10B+</span><span class="l">marketing pipeline contributed</span></div>
