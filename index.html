@@ -230,7 +230,7 @@ button.knob:hover{transform:rotate(40deg)}
 .stopbtn[aria-selected="true"] span{background:var(--accent);color:#fff}
 /* Projects showcase */
 .showcase{display:grid;gap:88px}
-.show{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:56px;align-items:center}
+.show{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
 .show.flip .show-text{order:2}
 @media (max-width:880px){.show{grid-template-columns:1fr;gap:28px}.show.flip .show-text{order:0}}
 .show-text{display:grid;gap:22px;align-content:start;min-width:0}
@@ -238,13 +238,13 @@ button.knob:hover{transform:rotate(40deg)}
 .wordmark i{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:700;border:2px solid var(--ink)}
 .show .tag{padding:5px 14px;font-size:14px}
 .show-text .tags{margin-top:-10px}
-.show h2{font-size:clamp(32px,4.2vw,52px);line-height:1.04}
+.show h2{font-size:clamp(30px,3.2vw,42px);line-height:1.08;text-wrap:balance;min-height:2.16em}
 .show .lede{font-size:clamp(17px,1.6vw,19px)}
 .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 40px}
 .stats div{display:grid;gap:6px;align-content:start;min-width:0}
 .stats .n{font-family:var(--f-accent);font-style:italic;font-size:clamp(52px,6vw,72px);line-height:.9;letter-spacing:-.02em}
 .stats .l{color:var(--muted);font-size:16px}
-.show-media{position:relative;border-radius:32px;padding:clamp(28px,5vw,56px) clamp(20px,4vw,44px);display:grid;place-items:center;text-decoration:none;overflow:hidden;min-width:0}
+.show-media{position:relative;border-radius:32px;aspect-ratio:5/4;padding:clamp(28px,5vw,56px) clamp(20px,4vw,44px);display:grid;place-items:center;text-decoration:none;overflow:hidden;min-width:0}
 .window{display:block;width:100%;border-radius:16px;background:var(--bg);border:2px solid var(--ink);overflow:hidden;box-shadow:0 26px 40px -26px rgba(30,43,22,.45);transition:transform .3s ease}
 .window .dots{display:flex;gap:7px;padding:10px 14px;border-bottom:2px solid var(--ink);background:var(--bg)}
 .window .dots i{width:10px;height:10px;border-radius:50%;background:var(--line)}
@@ -468,11 +468,11 @@ button.knob:hover{transform:rotate(40deg)}
 .risks li b{font-weight:600}
 .flips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;width:min(calc(100vw - 32px),1000px)}
 @media (max-width:860px){.flips{grid-template-columns:1fr}}
-.flip{all:unset;cursor:pointer;perspective:1200px;display:block;border-radius:20px;height:100%}
-.flip:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.fcard{all:unset;cursor:pointer;perspective:1200px;display:block;border-radius:20px;height:100%}
+.fcard:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .flip-in{display:grid;height:100%;box-sizing:border-box;transition:transform .6s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d;min-height:250px}
-@media (hover:hover){.flip:hover .flip-in{transform:rotateY(180deg)}}
-.flip.flipped .flip-in{transform:rotateY(180deg)}
+@media (hover:hover){.fcard:hover .flip-in{transform:rotateY(180deg)}}
+.fcard.flipped .flip-in{transform:rotateY(180deg)}
 .face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:20px;padding:22px 22px 20px;display:flex;flex-direction:column;gap:8px}
 .ffront{background:var(--bg);border:1.5px solid var(--line)}
 .fback{background:var(--accent);color:#fff;transform:rotateY(180deg);justify-content:center}
@@ -778,7 +778,7 @@ const CASES = [
    stat:"Product Studio", role:"Business & Go-to-Market Lead", when:"Fall 2026", where:"Cornell Tech Product Studio",
    link:["Try the app prototype","https://sleeppillow.vercel.app/app"], domain:"sleeppillow.vercel.app", noCover:true, facts:[["Role","Business & Go-to-Market Lead"],["Duration","4 months"],["Where","Cornell Tech"]], problem:["Our problem statement","One moment kept standing out: the hand-off before bed, where screens and a busy mind keep people from switching off."],
    shots:[["images/sleeppillow-site.jpg","SleepPillow landing page: From screen time to dream time"],["images/sleeppillow-app.jpg","SleepPillow app: wind-down timer, tonight’s settings, and soundscapes"],["images/sleeppillow-problem.jpg","Customer problem: we know how to sleep better, we struggle to do it"],["images/sleeppillow-experiments.jpg","Maker Day 3: three simple tests built on real user actions"],["images/sleeppillow-evidence.jpg","Demo Day evidence: all three experiments hit their targets"]],
-   summary:"Students and young professionals know how to sleep better, but screens follow them to bed and a busy mind keeps them up. Today’s fixes, like app blockers, meditation apps, and cooling pillows, each solve one piece. SleepPillow turns the whole wind-down into one routine that starts on its own: lie down, and the pillow begins cooling, calming audio and gentle haptics while locking distracting apps.",
+   summary:"I led business and go-to-market strategy for a smart pillow that automates bedtime, then made the call not to build it.",
    highlights:[["20","interviews with students and young professionals"],["1","call: don’t build the hardware"]],
    tags:["Health tech","Product strategy","Cross-functional leadership"],
    exec:"I brought structure to a three-person team of an MBA, a health tech student, and a CS student, from understanding the market to concept to MVP. I set up our recurring meetings, split the work by each person’s strengths, and owned the research, interviews, pricing, and assumption mapping. When the evidence came in, I concluded we didn’t have a strong enough case to show investors or consumers it was worth buying.",
@@ -842,7 +842,7 @@ const CASES = [
    facts:[["Role","Product Marketing & Launch Lead"],["Duration","3+ months · Ongoing"],["Where","Resilus · Remote"]],
    problem:["Our problem statement","Multi-asset owners can’t easily see how the next disaster could hit each property, or turn that risk into a funded plan to protect it and recover."],
    shots:[["images/resilus-campaign.jpg","Launch campaign slide: From risk to action"],["images/resilus-workspace.jpg","Resilus workspace: portfolio overview and financial recovery application"],["images/resilus-journey.jpg","Customer journey: before, during, and after a disaster"],["images/resilus-90-day-plan.jpg","90-day launch plan: awareness, consideration, conversion"]],
-   summary:"Resilus is an AI-powered platform that helps multi-asset owners protect their properties before a disaster and fund their recovery after one. On a five-person team, I spearheaded its launch plan: who to sell to first, how to stand out, and how to reach them.",
+   summary:"I led the launch plan for an AI platform that helps multi-asset owners protect their properties and fund disaster recovery.",
    highlights:[["5–30","properties per owner: our Tampa Bay launch focus"],["$6K","annual subscription we priced for up to 5 properties"]],
    tags:["Climate tech","GTM strategy","Product marketing"],
    exec:"As the marketing, sales, and operations specialist on a five-person team of founders, consultants, engineers, and project managers, I spearheaded the entire launch plan: who to sell to first, how to stand out against established competitors, and a 90-day plan to reach them.",
@@ -966,7 +966,7 @@ function bindQuad(){
   document.querySelectorAll(".q-dot").forEach(d=>d.addEventListener("click",()=>{const on=!d.classList.contains("on");document.querySelectorAll(".q-dot.on").forEach(x=>x.classList.remove("on"));d.classList.toggle("on",on);}));
 }
 function bindFlips(){
-  document.querySelectorAll(".flip").forEach(b=>b.addEventListener("click",()=>{const on=b.classList.toggle("flipped");b.setAttribute("aria-pressed",on);}));
+  document.querySelectorAll(".fcard").forEach(b=>b.addEventListener("click",()=>{const on=b.classList.toggle("flipped");b.setAttribute("aria-pressed",on);}));
 }
 function bindHand(){
   document.querySelectorAll(".hand").forEach(hand=>{
@@ -1023,7 +1023,6 @@ function projectsView(){
         <div class="tags">${c.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>
         <h2>${esc(c.hook)}</h2>
         <p class="lede">${esc(c.summary)}</p>
-        <div class="stats">${c.highlights.map(([n,l])=>`<div><span class="n">${esc(n)}</span><span class="l">${esc(l)}</span></div>`).join("")}</div>
         <div class="row"><a class="btn solid" href="#case-${c.id}">Read the case study ↗</a>${c.link?`<a class="btn" href="${c.link[1]}" target="_blank" rel="noopener">${esc(c.link[0])} ↗</a>`:`<a class="btn" href="#connect">Ask me about it</a>`}</div>
       </div>
       ${c.shots?`<a class="show-media shots t-${c.tint}" href="${c.link?c.link[1]:"#case-"+c.id}" ${c.link?'target="_blank" rel="noopener"':""} aria-label="${c.link?esc(c.link[0])+" (opens in a new tab)":"Open the "+esc(c.name)+" case study"}">
@@ -1075,12 +1074,12 @@ const storyHTML=c=>c.story.map((st,i)=>`<section class="story-step">
   ${st.concepts&&!st.handAfter?`<div class="hand" data-case="${c.id}">${st.concepts.map((k,i)=>`<button type="button" class="pcard${k.chosen?" chosen":""}" style="--i:${i-(st.concepts.length-1)/2}" data-k="${i}" aria-label="Open ${esc(k.name)}"><span class="pcard-img"><img src="${k.img}" alt="" loading="lazy"></span><span class="pcard-body"><span class="label">${esc(k.kind)}${k.chosen?` · <b class="chosen-tag">Chosen</b>`:""}</span><b class="pcard-name">${esc(k.name)}</b></span></button>`).join("")}</div><p class="hand-hint">Pick a card for a closer look.</p>`:""}
   ${st.quad?`<div class="quad"><div class="q-y"><b>${esc(st.quad.y[0])}</b><span>${esc(st.quad.y[1])}</span></div><div class="q-plot"><span class="q-hl"></span><span class="q-h">High</span><span class="q-l">Low</span>${st.quad.dots.map(([n,t,x,y,me])=>`<button type="button" class="q-dot${me?" me":""} ${x>60?"tr":x<40?"tl":"tc"} ${y>55?"tb":"ta"}" style="left:${x}%;bottom:${y}%" aria-label="${esc(n)}: ${esc(t)}"><i></i><span class="q-name">${esc(n)}</span><span class="q-tip"><b>${esc(n)}</b>${esc(t)}</span></button>`).join("")}</div><div class="q-x"><span>Low</span><span><b>${esc(st.quad.x[0])}</b><em>${esc(st.quad.x[1])}</em></span><span>High</span></div><p class="q-hint">Hover or tap a dot to see each competitor.</p></div>`:""}
   ${st.risks?`<ol class="diff risks">${st.risks.map(([h,t])=>`<li><b>${esc(h)}</b> ${esc(t)}</li>`).join("")}</ol>`:""}
-  ${st.experiments&&!st.expAfter?`<span class="label feat-label">${esc(st.expLabel)}</span><p>${esc(st.expIntro)}</p><div class="flips">${st.experiments.map((x,i)=>`<button type="button" class="flip" aria-pressed="false" aria-label="${esc(x.kind)}. ${x.tag?"Show message":"Show result"}"><span class="flip-in"><span class="face ffront"><span class="label">${x.tag?`${String(i+1).padStart(2,"0")} · `:`Experiment ${i+1} · `}${esc(x.kind)}</span><b class="fq">${esc(x.q)}</b><span class="ft">${esc(x.test)}</span><span class="fhint">${esc(x.hint||"See result ↻")}</span></span><span class="face fback"><span class="ok-tag">${esc(x.tag||"✓ Target met")}</span>${x.n?`<span class="fn">${esc(x.n)}</span>`:""}<span class="fr${x.n?"":" big"}">${esc(x.r)}</span>${x.said?`<span class="fs">“${esc(x.said)}”</span>`:""}</span></span></button>`).join("")}</div>`:""}
+  ${st.experiments&&!st.expAfter?`<span class="label feat-label">${esc(st.expLabel)}</span><p>${esc(st.expIntro)}</p><div class="flips">${st.experiments.map((x,i)=>`<button type="button" class="fcard" aria-pressed="false" aria-label="${esc(x.kind)}. ${x.tag?"Show message":"Show result"}"><span class="flip-in"><span class="face ffront"><span class="label">${x.tag?`${String(i+1).padStart(2,"0")} · `:`Experiment ${i+1} · `}${esc(x.kind)}</span><b class="fq">${esc(x.q)}</b><span class="ft">${esc(x.test)}</span><span class="fhint">${esc(x.hint||"See result ↻")}</span></span><span class="face fback"><span class="ok-tag">${esc(x.tag||"✓ Target met")}</span>${x.n?`<span class="fn">${esc(x.n)}</span>`:""}<span class="fr${x.n?"":" big"}">${esc(x.r)}</span>${x.said?`<span class="fs">“${esc(x.said)}”</span>`:""}</span></span></button>`).join("")}</div>`:""}
   ${(st.paras2||[]).map(t=>`<p>${esc(t)}</p>`).join("")}
   ${st.features?`<span class="label feat-label">${esc(st.featuresLabel||"")}</span><ol class="features${st.leadFirst?" lead":""}${st.brand?" rbrand":""}">${st.features.map(([h,t,ic])=>`<li${ic?' class="has-ic"':""}>${ic?`<span class="f-ic"><svg viewBox="0 0 24 24" aria-hidden="true">${FI[ic]}</svg></span>`:""}<b>${esc(h)}</b><p>${esc(t)}</p></li>`).join("")}</ol>`:""}
   ${st.process?`<span class="label feat-label">${esc(st.processLabel)}</span><p>${esc(st.processIntro)}</p><ol class="proc">${st.process.map(([k,h,how,msg],i)=>`<li><span class="pr-head"><span class="pr-n">${i+1}</span><span class="pr-k">${esc(k)}</span></span><b>${esc(h)}</b><p class="pr-how">${esc(how)}</p><p class="pr-msg">“${esc(msg)}”</p></li>`).join("")}</ol>`:""}
   ${st.concepts&&st.handAfter?`<div class="hand" data-case="${c.id}">${st.concepts.map((k,i)=>`<button type="button" class="pcard${k.chosen?" chosen":""}" style="--i:${i-(st.concepts.length-1)/2}" data-k="${i}" aria-label="Open ${esc(k.name)}"><span class="pcard-img"><img src="${k.img}" alt="" loading="lazy"></span><span class="pcard-body"><span class="label">${esc(k.kind)}${k.chosen?` · <b class="chosen-tag">Chosen</b>`:""}</span><b class="pcard-name">${esc(k.name)}</b></span></button>`).join("")}</div><p class="hand-hint">Pick a card for a closer look.</p>`:""}
-  ${st.experiments&&st.expAfter?`<span class="label feat-label">${esc(st.expLabel)}</span><p>${esc(st.expIntro)}</p><div class="flips">${st.experiments.map((x,i)=>`<button type="button" class="flip" aria-pressed="false" aria-label="${esc(x.kind)}. ${x.tag?"Show message":"Show result"}"><span class="flip-in"><span class="face ffront"><span class="label">${x.tag?`${String(i+1).padStart(2,"0")} · `:`Experiment ${i+1} · `}${esc(x.kind)}</span><b class="fq">${esc(x.q)}</b><span class="ft">${esc(x.test)}</span><span class="fhint">${esc(x.hint||"See result ↻")}</span></span><span class="face fback"><span class="ok-tag">${esc(x.tag||"✓ Target met")}</span>${x.n?`<span class="fn">${esc(x.n)}</span>`:""}<span class="fr${x.n?"":" big"}">${esc(x.r)}</span>${x.said?`<span class="fs">“${esc(x.said)}”</span>`:""}</span></span></button>`).join("")}</div>`:""}
+  ${st.experiments&&st.expAfter?`<span class="label feat-label">${esc(st.expLabel)}</span><p>${esc(st.expIntro)}</p><div class="flips">${st.experiments.map((x,i)=>`<button type="button" class="fcard" aria-pressed="false" aria-label="${esc(x.kind)}. ${x.tag?"Show message":"Show result"}"><span class="flip-in"><span class="face ffront"><span class="label">${x.tag?`${String(i+1).padStart(2,"0")} · `:`Experiment ${i+1} · `}${esc(x.kind)}</span><b class="fq">${esc(x.q)}</b><span class="ft">${esc(x.test)}</span><span class="fhint">${esc(x.hint||"See result ↻")}</span></span><span class="face fback"><span class="ok-tag">${esc(x.tag||"✓ Target met")}</span>${x.n?`<span class="fn">${esc(x.n)}</span>`:""}<span class="fr${x.n?"":" big"}">${esc(x.r)}</span>${x.said?`<span class="fs">“${esc(x.said)}”</span>`:""}</span></span></button>`).join("")}</div>`:""}
   ${st.tile?`<div class="diff-tile t-${c.tint}"><h3 class="learn-sub">${esc(st.subhead)}</h3><ol class="diff">${st.bullets.map(t=>`<li>${rich(t)}</li>`).join("")}</ol></div>`:`${st.subhead?`<h3 class="learn-sub">${esc(st.subhead)}</h3>`:""}
   ${st.bullets?`<ul>${st.bullets.map(t=>`<li>${rich(t)}</li>`).join("")}</ul>`:""}`}
   ${st.statsFirst?`${st.stats?`<div class="results">${st.stats.map(([n,l])=>`<div class="t-${c.tint}"><span class="n">${esc(n)}</span><span class="l">${esc(l)}</span></div>`).join("")}</div>`:""}${(st.after||[]).map(t=>`<p>${esc(t)}</p>`).join("")}`:`${(st.after||[]).map(t=>`<p>${esc(t)}</p>`).join("")}
