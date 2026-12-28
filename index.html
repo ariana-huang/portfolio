@@ -842,7 +842,7 @@ const CASES = [
    facts:[["Role","Product Marketing & Launch Lead"],["Duration","3+ months · Ongoing"],["Where","Resilus · Remote"]],
    problem:["Our problem statement","Multi-asset owners can’t easily see how the next disaster could hit each property, or turn that risk into a funded plan to protect it and recover."],
    shots:[["images/resilus-campaign.jpg","Launch campaign slide: From risk to action"],["images/resilus-workspace.jpg","Resilus workspace: portfolio overview and financial recovery application"],["images/resilus-journey.jpg","Customer journey: before, during, and after a disaster"],["images/resilus-90-day-plan.jpg","90-day launch plan: awareness, consideration, conversion"]],
-   summary:"Resilus is an AI-powered platform that helps property owners protect their buildings before a disaster and fund their recovery after one. On a five-person team, I built its go-to-market strategy: who to sell to first, how to stand out, and how to reach them.",
+   summary:"Resilus is an AI-powered platform that helps multi-asset owners protect their properties before a disaster and fund their recovery after one. On a five-person team, I spearheaded its launch plan: who to sell to first, how to stand out, and how to reach them.",
    highlights:[["5–30","properties per owner: our Tampa Bay launch focus"],["$6K","annual subscription we priced for up to 5 properties"]],
    tags:["Climate tech","GTM strategy","Product marketing"],
    exec:"As the marketing, sales, and operations specialist on a five-person team of founders, consultants, engineers, and project managers, I spearheaded the entire launch plan: who to sell to first, how to stand out against established competitors, and a 90-day plan to reach them.",
@@ -909,7 +909,7 @@ const card=c=>`<a class="card t-${c.tint}" href="#case-${c.id}">
   <div class="cover">${coverHTML(c)}</div>
   <div class="meta"><span class="label">${esc(c.name)}</span><h3>${esc(c.hook)}</h3>
   <div class="stat"><span>${esc(c.stat)}</span><span class="go">Read →</span></div></div></a>`;
-const WORK=CASES.filter(c=>c.kind==="work"), PROJ=CASES.filter(c=>c.kind==="project");
+const WORK=CASES.filter(c=>c.kind==="work"), PROJ=CASES.filter(c=>c.kind==="project").sort((a,b)=>(b.id==="resilus")-(a.id==="resilus"));
 const TOOLKIT=`<div class="kit">
   <div><span class="label">Marketing &amp; CRM</span><div class="chips"><span class="chip">Salesforce</span><span class="chip">Marketo</span><span class="chip">Sprinklr</span><span class="chip">Qualtrics</span></div></div>
   <div><span class="label">Data</span><div class="chips"><span class="chip">SQL</span><span class="chip">Tableau</span><span class="chip">Excel</span></div></div>
