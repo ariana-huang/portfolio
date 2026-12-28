@@ -589,6 +589,7 @@ button.knob:hover{transform:rotate(40deg)}
 .insight{margin:0;max-width:720px;display:grid;gap:8px;padding:4px 0 4px 20px;border-left:3px solid #2E44E2}
 .insight .label{color:#2E44E2}
 .insight p{margin:0!important;font-family:var(--f-body);font-style:italic;font-size:clamp(18px,1.8vw,20px);line-height:1.5;color:var(--ink)}
+.view.rs{--accent:#2E44E2;--sky:#E4E8FC;--line:#D6DBEE}
 /* Home doors */
 .door{text-decoration:none;display:grid;gap:10px;align-content:start}
 .door h3{font-size:22px}
@@ -833,7 +834,7 @@ const CASES = [
    learned:{head:"People wanted the routine, not the pillow.",
      body:["All three experiments hit their targets, but what people chose, paid for, and kept using was the wind-down routine itself. Non-wearable tracking and wind-down routines already exist, so a pillow on its own adds cost and risk without enough new value.","Our verdict: the problem is real, but SleepPillow isn’t worth building. Before any hardware, we’d run a no-hardware test to prove people pick the pillow over tools they already use."],
      next:["Plan for the real timeline: hardware that passes compliance checks and is safe to use takes longer than a semester","Choose a solution we can build and test, not one that depends on a physical product","Narrow to one segment with sharper sleep needs, like athletes or travelers"]}},
-  {id:"resilus", kind:"project", tint:"sky", name:"Resilus", hook:"How might we improve disaster recovery?",
+  {id:"resilus", kind:"project", tint:"sky", name:"Resilus", brandTheme:true, hook:"How might we improve disaster recovery?",
    stat:"Go-to-market", role:"Product Marketing & Launch Lead", when:"Fall 2026", where:"Resilus · Remote", domain:"resilus.ai", noCover:true,
    facts:[["Role","Product Marketing & Launch Lead"],["Duration","3 months"],["Where","Resilus · Remote"]],
    problem:["Our problem statement","Owners can’t see the next disaster coming, or how hard it could hit their property and its recovery. Without that forecast, they can’t decide what to protect first or how to pay for it."],
@@ -1095,7 +1096,7 @@ function caseView(id){
   const c=CASES.find(x=>x.id===id), list=c.kind==="work"?WORK:PROJ, i=list.indexOf(c);
   const prev=list[(i+list.length-1)%list.length], next=list[(i+1)%list.length];
   const parent=c.kind==="work"?["work","All work"]:["projects","All projects"];
-  return `<article class="view">
+  return `<article class="view${c.brandTheme?" rs":""}">
     <a class="back" href="#${parent[0]}">← ${parent[1]}</a>
     <header class="case-head${c.noCover?" solo":""}${c.problem?" wide":""}">
       <div style="display:grid;gap:16px"><span class="label">${esc(c.name)}</span><h1>${esc(c.hook)}</h1>
