@@ -603,6 +603,10 @@ button.knob:hover{transform:rotate(40deg)}
 .cv-top .cv-co{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px}
 .cv-top .cv-co .cv-when{margin-left:auto}
 @media (max-width:620px){.cv-top .cv-co{font-size:14px}.cv-top .cv-co .cv-when{font-size:13px}}
+.status.soon i{background:#E0A43A}
+.show-media.photo{padding:0}
+.show-media.photo img{display:block;width:100%;height:100%;object-fit:cover}
+.btn.ghost-soon{border-style:dashed;color:var(--muted);cursor:default}
 /* Home doors */
 .door{text-decoration:none;display:grid;gap:10px;align-content:start}
 .door h3{font-size:22px}
@@ -847,6 +851,10 @@ const CASES = [
    learned:{head:"People wanted the routine, not the pillow.",
      body:["All three experiments hit their targets, but what people chose, paid for, and kept using was the wind-down routine itself. Non-wearable tracking and wind-down routines already exist, so a pillow on its own adds cost and risk without enough new value.","Our verdict: the problem is real, but SleepPillow isn’t worth building. Before any hardware, we’d run a no-hardware test to prove people pick the pillow over tools they already use."],
      next:["Plan for the real timeline: hardware that passes compliance checks and is safe to use takes longer than a semester","Choose a solution we can build and test, not one that depends on a physical product","Narrow to one segment with sharper sleep needs, like athletes or travelers"]}},
+  {id:"keychain", kind:"project", upcoming:true, tint:"peach", name:"Voice Keychain", status:["Upcoming","soon"], hook:"How might we carry love, not just send it?",
+   where:"Startup Studio", when:"2027", tags:["Consumer products","Hardware","Product marketing"], highlights:[],
+   summary:"A keychain that plays a loved one’s real voice, in a shape designed for them. Kicking off soon in Startup Studio.",
+   cover:["images/keychain-hero.jpg","A heart-shaped keychain that plays a recorded voice message"]},
   {id:"resilus", kind:"project", tint:"sky", name:"Resilus", status:["Ongoing","on"], brandTheme:true, hook:"How might we improve disaster recovery?",
    stat:"Go-to-market", role:"Product Marketing & Launch Lead", when:"Fall 2026", where:"Resilus · Remote", domain:"resilus.ai", noCover:true,
    facts:[["Role","Product Marketing & Launch Lead"],["Duration","3+ months · Ongoing"],["Where","Resilus · Remote"]],
@@ -919,7 +927,7 @@ const card=c=>`<a class="card t-${c.tint}" href="#case-${c.id}">
   <div class="cover">${coverHTML(c)}</div>
   <div class="meta"><span class="label">${esc(c.name)}</span><h3>${esc(c.hook)}</h3>
   <div class="stat"><span>${esc(c.stat)}</span><span class="go">Read →</span></div></div></a>`;
-const WORK=CASES.filter(c=>c.kind==="work"), PROJ=CASES.filter(c=>c.kind==="project").sort((a,b)=>(b.id==="resilus")-(a.id==="resilus"));
+const WORK=CASES.filter(c=>c.kind==="work"), PROJ=CASES.filter(c=>c.kind==="project").sort((a,b)=>["resilus","keychain","sleeppillow"].indexOf(a.id)-["resilus","keychain","sleeppillow"].indexOf(b.id));
 const TOOLKIT=`<div class="kit">
   <div><span class="label">Marketing &amp; CRM</span><div class="chips"><span class="chip">Salesforce</span><span class="chip">Marketo</span><span class="chip">Sprinklr</span><span class="chip">Qualtrics</span></div></div>
   <div><span class="label">Data</span><div class="chips"><span class="chip">SQL</span><span class="chip">Tableau</span><span class="chip">Excel</span></div></div>
@@ -1033,9 +1041,9 @@ function projectsView(){
         <div class="tags">${c.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>
         <h2>${esc(c.hook)}</h2>
         <p class="lede">${esc(c.summary)}</p>
-        <div class="row"><a class="btn solid" href="#case-${c.id}">Read the case study ↗</a>${c.link?`<a class="btn" href="${c.link[1]}" target="_blank" rel="noopener">${esc(c.link[0])} ↗</a>`:`<a class="btn" href="#connect">Ask me about it</a>`}</div>
+        <div class="row">${c.upcoming?`<span class="btn ghost-soon" aria-disabled="true">Case study coming soon</span><a class="btn" href="#connect">Ask me about it</a>`:`<a class="btn solid" href="#case-${c.id}">Read the case study ↗</a>${c.link?`<a class="btn" href="${c.link[1]}" target="_blank" rel="noopener">${esc(c.link[0])} ↗</a>`:`<a class="btn" href="#connect">Ask me about it</a>`}`}</div>
       </div>
-      ${c.shots?`<a class="show-media shots t-${c.tint}" href="${c.link?c.link[1]:"#case-"+c.id}" ${c.link?'target="_blank" rel="noopener"':""} aria-label="${c.link?esc(c.link[0])+" (opens in a new tab)":"Open the "+esc(c.name)+" case study"}">
+      ${c.cover?`<div class="show-media photo t-${c.tint}"><img src="${c.cover[0]}" alt="${esc(c.cover[1])}" loading="lazy"><span class="floater">Concept image</span></div>`:c.shots?`<a class="show-media shots t-${c.tint}" href="${c.link?c.link[1]:"#case-"+c.id}" ${c.link?'target="_blank" rel="noopener"':""} aria-label="${c.link?esc(c.link[0])+" (opens in a new tab)":"Open the "+esc(c.name)+" case study"}">
         ${c.domain?`<span class="window real"><span class="chrome"><span class="lights"><i></i><i></i><i></i></span><span class="urlbar"><svg viewBox="0 0 12 14" aria-hidden="true"><rect x="1.5" y="6" width="9" height="7" rx="1.5" fill="currentColor"/><path d="M3.5 6V4.5a2.5 2.5 0 0 1 5 0V6" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>${esc(c.domain)}</span><span class="chrome-pad"></span></span><img src="${c.shots[0][0]}" alt="${esc(c.shots[0][1])}" loading="lazy"></span>
         ${c.shots[1]?`<span class="window mini tablet"><img src="${c.shots[1][0]}" alt="${esc(c.shots[1][1])}" loading="lazy"></span>`:""}`:`<span class="window"><span class="dots"><i></i><i></i><i></i></span><img src="${c.shots[0][0]}" alt="${esc(c.shots[0][1])}" loading="lazy"></span>
         ${c.shots[1]?`<span class="window mini"><img src="${c.shots[1][0]}" alt="${esc(c.shots[1][1])}" loading="lazy"></span>`:""}`}
@@ -1101,7 +1109,7 @@ const storyHTML=c=>c.story.map((st,i)=>`<section class="story-step">
   ${st.slides?carouselHTML(c.name+": "+st.title,c.tint,st.slides):""}
 </section>`).join("");
 function caseView(id){
-  const c=CASES.find(x=>x.id===id), list=c.kind==="work"?WORK:PROJ, i=list.indexOf(c);
+  const c=CASES.find(x=>x.id===id), list=c.kind==="work"?WORK:PROJ.filter(x=>!x.upcoming), i=list.indexOf(c);
   const prev=list[(i+list.length-1)%list.length], next=list[(i+1)%list.length];
   const parent=c.kind==="work"?["work","All work"]:["projects","All projects"];
   return `<article class="view${c.brandTheme?" rs":""}">
@@ -1418,7 +1426,7 @@ function route(){
   let page;
   if(h==="connect"){ if(!app.innerHTML) {app.innerHTML=aboutView();setNav("about");bindPath()} bindResume(); document.getElementById("connect").scrollIntoView(); return }
   if(VIEWS[h]){app.innerHTML=VIEWS[h]();page=h}
-  else if(h.startsWith("case-")&&CASES.some(c=>"case-"+c.id===h)){const c=CASES.find(x=>"case-"+x.id===h);app.innerHTML=caseView(c.id);page=c.kind==="work"?"work":"projects"}
+  else if(h.startsWith("case-")&&CASES.some(c=>"case-"+c.id===h&&!c.upcoming)){const c=CASES.find(x=>"case-"+x.id===h);app.innerHTML=caseView(c.id);page=c.kind==="work"?"work":"projects"}
   else {app.innerHTML=aboutView();page="about"}
   setNav(page); window.scrollTo(0,0); bindResume(); bindPath(); bindStack(); bindCarousel(); bindDecks(); bindHand(); bindFlips(); bindTimeline(); bindQuad();
 }
