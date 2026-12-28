@@ -496,6 +496,31 @@ button.knob:hover{transform:rotate(40deg)}
 .carousel.single .car-ctrl{display:none}
 .flips{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
 .fr.big{font-size:19px;font-weight:600;line-height:1.4}
+.features.lead li:first-child{grid-column:1/-1;background:var(--accent);color:#fff}
+.features.lead li:first-child b{color:#fff}.features.lead li:first-child p{color:rgba(255,255,255,.88)}
+.features.lead li:first-child::before{background:#fff;color:var(--accent)}
+.quad{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"y plot" ". x" ". hint";gap:10px 14px;max-width:760px;margin:8px 0}
+.q-y{grid-area:y;display:grid;align-content:center;gap:4px;width:130px}
+.q-y b{font-size:16px;line-height:1.2}.q-y span{font-size:13px;color:var(--muted);line-height:1.35}
+.q-plot{grid-area:plot;position:relative;aspect-ratio:16/11;border-left:2px solid var(--ink);border-bottom:2px solid var(--ink);background:linear-gradient(var(--line),var(--line)) 50% 0/1px 100% no-repeat,linear-gradient(var(--line),var(--line)) 0 50%/100% 1px no-repeat,var(--bg)}
+.q-hl{position:absolute;left:50%;top:0;right:0;bottom:50%;background:var(--sky);opacity:.8}
+.q-h,.q-l{position:absolute;left:-40px;font-size:12px;color:var(--muted)}.q-h{top:0}.q-l{bottom:0}
+.q-x{grid-area:x;display:flex;justify-content:space-between;align-items:flex-start;font-size:12px;color:var(--muted)}
+.q-x span:nth-child(2){display:grid;text-align:center;gap:2px}.q-x b{font-size:16px;color:var(--ink)}.q-x em{font-style:normal;font-size:13px}
+.q-hint{grid-area:hint;font-size:13px!important;color:var(--muted);margin:0!important}
+.q-dot{all:unset;cursor:pointer;position:absolute;width:28px;height:28px;margin:0 0 -14px -14px;z-index:1}
+.q-dot i{position:absolute;left:5px;top:5px;width:18px;height:18px;border-radius:50%;background:#7d8f72;box-shadow:0 0 0 3px var(--bg);transition:transform .2s}
+.q-dot.me i{left:1px;top:1px;width:26px;height:26px;background:var(--accent);box-shadow:0 0 0 6px rgba(76,122,42,.25)}
+.q-name{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:13px;font-weight:600;color:var(--ink)}
+.q-dot.me .q-name{font-size:17px;color:var(--accent);bottom:32px}
+.q-tip{position:absolute;width:230px;padding:12px 14px;border-radius:14px;background:var(--ink);color:#fff;font-size:13px;line-height:1.45;display:grid;gap:4px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:3;box-shadow:0 12px 30px rgba(0,0,0,.25)}
+.q-tip b{font-size:14px}
+.q-dot.ta .q-tip{bottom:52px}.q-dot.tb .q-tip{top:32px}
+.q-dot.tl .q-tip{left:0}.q-dot.tr .q-tip{right:0}.q-dot.tc .q-tip{left:-101px}
+.q-dot:hover,.q-dot:focus-visible,.q-dot.on{z-index:4}
+.q-dot:hover i,.q-dot:focus-visible i,.q-dot.on i{transform:scale(1.3)}
+.q-dot:hover .q-tip,.q-dot:focus-visible .q-tip,.q-dot.on .q-tip{opacity:1}
+@media (max-width:620px){.quad{grid-template-columns:minmax(0,1fr);grid-template-areas:"y" "plot" "x" "hint"}.q-y{width:auto}.q-h,.q-l{left:4px}.q-name{font-size:11px}.q-dot.me .q-name{font-size:14px}.q-tip{width:190px}.q-dot.tc .q-tip{left:-81px}}
 /* Home doors */
 .door{text-decoration:none;display:grid;gap:10px;align-content:start}
 .door h3{font-size:22px}
@@ -741,36 +766,37 @@ const CASES = [
      body:["All three experiments hit their targets, but what people chose, paid for, and kept using was the wind-down routine itself. Non-wearable tracking and wind-down routines already exist, so a pillow on its own adds cost and risk without enough new value.","Our verdict: the problem is real, but SleepPillow isn’t worth building. Before any hardware, we’d run a no-hardware test to prove people pick the pillow over tools they already use."],
      next:["Plan for the real timeline: hardware that passes compliance checks and is safe to use takes longer than a semester","Choose a solution we can build and test, not one that depends on a physical product","Narrow to one segment with sharper sleep needs, like athletes or travelers"]}},
   {id:"resilus", kind:"project", tint:"sky", name:"Resilus", hook:"From risk to action.",
-   stat:"Go-to-market", role:"Product Marketing & Launch Lead", when:"Fall 2026", where:"Cornell Tech", domain:"resilus.ai", noCover:true,
+   stat:"Go-to-market", role:"Product Marketing & Launch Lead", when:"Fall 2026", where:"Resilus · Remote", domain:"resilus.ai", noCover:true,
    facts:[["Role","Product Marketing & Launch Lead"],["Duration","3 months"],["Where","Resilus · Remote"]],
-   problem:["Our problem statement","Owners know their buildings are exposed. What they lack is a fast, defensible way to decide what to fix first and how to pay for it."],
+   problem:["Our problem statement","Owners can’t see the next disaster coming, or how hard it could hit their property and its recovery. Without that forecast, they can’t decide what to protect first or how to pay for it."],
    shots:[["images/resilus-campaign.jpg","Launch campaign slide: From risk to action"],["images/resilus-workspace.jpg","Resilus workspace: portfolio overview and financial recovery application"],["images/resilus-journey.jpg","Customer journey: before, during, and after a disaster"],["images/resilus-90-day-plan.jpg","90-day launch plan: awareness, consideration, conversion"]],
    summary:"Resilus is an AI-powered platform that helps property owners protect their buildings before a disaster and fund their recovery after one. On a five-person team, I built its go-to-market strategy: who to sell to first, how to stand out, and how to reach them.",
    highlights:[["5–30","properties per owner: our Tampa Bay launch focus"],["$6K","annual subscription we priced for up to 5 properties"]],
    tags:["Climate tech","GTM strategy","Market entry"],
-   exec:"On a five-person team, I led the marketing launch plan for an AI climate-resilience platform: who to sell to first, how to stand out against established competitors, and a 90-day plan to reach them.",
+   exec:"As the marketing, sales, and operations specialist on a five-person team of founders, consultants, engineers, and project managers, I spearheaded the entire launch plan: who to sell to first, how to stand out against established competitors, and a 90-day plan to reach them.",
    setup:"Billion-dollar weather disasters now hit the U.S. more than ten times a year. Property owners can measure their risk, but acting on it means piecing together risk reports, contractor quotes, and funding options across consultants and spreadsheets. Resilus closes that gap, and our job was to plan how it goes to market.",
    did:["Split the market into three segments (mid-sized multifamily owners, institutional owners and REITs, and small independent landlords) and mapped how each one buys","Picked a narrow launch market: professionally managed multifamily owners with 5 to 30 properties in Tampa Bay and Southwest Florida, where Hurricanes Helene and Milton hit in 2024","Mapped the competition, from Jupiter Intelligence and First Street to RockRose Risk and Hagerty Consulting, on a perceptual map","Wrote the positioning statement and brand ladder: turn hurricane and flood exposure into financially informed improvement plans","Planned founder-led channels: local industry events first, then LinkedIn, targeted email, and broker and lender referrals","Priced a $3,000 pilot for 3 to 5 properties leading into a $6,000 annual subscription","Built the “From Risk to Action” launch campaign and a 90-day plan: about 50 discovery calls, 6 to 8 qualified opportunities, and 1 to 3 paid pilots"],
    results:[],
    story:[
     {title:"Identifying the problem",
-     paras:["Billion-dollar weather disasters have hit the US at least ten times a year for 14 years running. In 2024, Hurricanes Helene and Milton struck Florida’s Gulf Coast within two weeks of each other.","Owners can measure their risk with climate analytics, but acting on it means piecing together risk reports, contractor quotes, and funding options across consultants and spreadsheets. That gap between knowing the risk and acting on it is what Resilus is built to close.","Resilus is an AI-powered platform that helps owners protect their properties before a disaster and pursue recovery funding after one."],
+     paras:["Billion-dollar weather disasters have hit the US at least ten times a year for 14 years running. In 2024, Hurricanes Helene and Milton struck Florida’s Gulf Coast within two weeks of each other.","Yet there aren’t enough tools for owners protecting high-value properties at this scale. Existing options are built for large institutions, government agencies, or a single hazard. Mid-sized owners can measure their risk, but acting on it means piecing together risk reports, contractor quotes, and funding options across consultants and spreadsheets. Resilus is built to close that gap.","Resilus is an AI-powered platform that helps owners protect their properties before a disaster and pursue recovery funding after one."],
      stats:[["$115B","US disaster damage in 2025, across 23 billion-dollar disasters"],["63%","of commercial owners in hurricane-prone states had disaster damage in the last 5 years"],["14 years","in a row with 10+ billion-dollar disasters"]],
      slides:[["images/resilus-workspace.jpg","Resilus workspace: portfolio overview and financial recovery application"]]},
     {title:"Understanding our customers",
      paras:["We mapped three customer segments and how each one buys. These were working hypotheses to validate, not interview findings."],
-     featuresLabel:"Three customer segments",
+     featuresLabel:"Our customer priorities", leadFirst:true,
      features:[
-      ["Mid-sized multifamily owners","Regional investment firms and family offices with several apartment properties. A risk or asset manager champions it, and the CFO or owners approve. Our launch focus."],
+      ["Multifamily asset managers · First priority","Risk and asset managers at regional investment firms and family offices with 5 to 30 apartment properties. They champion the purchase, and the CFO or owners approve it."],
       ["Institutional owners and REITs","Bigger contracts, but they already use established analytics providers and require long vendor reviews."],
-      ["Small independent landlords","They feel the pain but tend to buy only after a loss, are price-sensitive, and may leave once a grant comes through."]
+      ["Small independent landlords","They feel the pain but tend to buy only after a loss and are price-sensitive. Better reached later through broker and lender partners."]
      ],
      after:["We chose to launch with professionally managed multifamily owners holding 5 to 30 properties in Tampa Bay and Southwest Florida. They own enough properties to grow with, plan capital and renew insurance every year, and sit in a tight local network of brokers, lenders, and owner associations.","Our customer insight, in their words: “Every renewal, our insurer and lender ask what we’ve done to protect our buildings. I need a defensible plan that shows which properties to fix first and how to pay for it.”"],
      stats:[["3","customer segments mapped"],["5–30","properties per owner in our launch market"]],
      slides:[["images/resilus-journey.jpg","Customer journey: before, during, and after a disaster"]]},
     {title:"Mapping the competition",
      paras:["Property resilience is a fragmented category. We mapped the alternatives on two dimensions: how deep their support goes, from risk information to scoped action, and how much of the lifecycle they cover, before and after a disaster."],
-     risks:[["Jupiter Intelligence","The category leader in climate risk analytics, built for institutional, portfolio-scale analysis."],["First Street","Property-level hazard, damage, and downtime estimates."],["RockRose Risk","Wildfire assessments, mitigation, and insurance placement."],["Hagerty Consulting","Disaster recovery and FEMA grant expertise for government and nonprofit clients."],["The status quo","Brokers, consultants, and spreadsheets."]],
+     quad:{x:["Funding support","Access to grants, loans, and other financial resources"],y:["Resilience capabilities","Mitigation, continuity, and recovery"],
+      dots:[["First Street","Property-level hazard, damage, and downtime estimates.",15,21],["Status quo: providers","Brokers, consultants, and spreadsheets.",37,64],["Jupiter + Arcadis","The category leader in climate risk analytics, built for institutional, portfolio-scale analysis.",62,31],["RockRose Risk","Wildfire assessments, mitigation, and insurance placement.",66,14],["Hagerty Consulting","Disaster recovery and FEMA grant expertise for government and nonprofit clients.",82,62],["Resilus","Our position: resilience planning and funding support in one workflow for mid-sized owners.",82,85,1]]},
      after:["No one connected risk, projects, vendor quotes, funding, and recovery applications in one workflow for mid-sized owners. That gap became our position."],
      callout:["Our positioning","For multifamily owners with 5 to 30 properties on Florida’s Gulf Coast, Resilus turns hurricane and flood exposure into financially informed improvement plans, connecting vulnerabilities, projects, vendor quotes, funding, and human-reviewed applications in one platform."]},
     {title:"Bringing it live",
@@ -863,6 +889,9 @@ function bindCarousel(){
 function bindTimeline(){
   document.querySelectorAll(".tl-go").forEach(b=>b.addEventListener("click",()=>{const t=document.querySelectorAll(".story-step")[+b.dataset.go];if(!t)return;const n=document.querySelector("body > nav, nav");const h=n&&getComputedStyle(n).position==="sticky"?n.getBoundingClientRect().height:0;window.scrollTo({top:t.getBoundingClientRect().top+scrollY-h-8,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});}));
 }
+function bindQuad(){
+  document.querySelectorAll(".q-dot").forEach(d=>d.addEventListener("click",()=>{const on=!d.classList.contains("on");document.querySelectorAll(".q-dot.on").forEach(x=>x.classList.remove("on"));d.classList.toggle("on",on);}));
+}
 function bindFlips(){
   document.querySelectorAll(".flip").forEach(b=>b.addEventListener("click",()=>{const on=b.classList.toggle("flipped");b.setAttribute("aria-pressed",on);}));
 }
@@ -952,10 +981,11 @@ const storyHTML=c=>c.story.map((st,i)=>`<section class="story-step">
   ${st.quote?`<p class="learn-head">${esc(st.quote)}</p>`:""}
   ${(st.paras||[]).map(t=>`<p>${esc(t)}</p>`).join("")}
   ${st.concepts?`<div class="hand" data-case="${c.id}">${st.concepts.map((k,i)=>`<button type="button" class="pcard${k.chosen?" chosen":""}" style="--i:${i-(st.concepts.length-1)/2}" data-k="${i}" aria-label="Open ${esc(k.name)}"><span class="pcard-img"><img src="${k.img}" alt="" loading="lazy"></span><span class="pcard-body"><span class="label">${esc(k.kind)}${k.chosen?` · <b class="chosen-tag">Chosen</b>`:""}</span><b class="pcard-name">${esc(k.name)}</b></span></button>`).join("")}</div><p class="hand-hint">Pick a card for a closer look.</p>`:""}
+  ${st.quad?`<div class="quad"><div class="q-y"><b>${esc(st.quad.y[0])}</b><span>${esc(st.quad.y[1])}</span></div><div class="q-plot"><span class="q-hl"></span><span class="q-h">High</span><span class="q-l">Low</span>${st.quad.dots.map(([n,t,x,y,me])=>`<button type="button" class="q-dot${me?" me":""} ${x>60?"tr":x<40?"tl":"tc"} ${y>55?"tb":"ta"}" style="left:${x}%;bottom:${y}%" aria-label="${esc(n)}: ${esc(t)}"><i></i><span class="q-name">${esc(n)}</span><span class="q-tip"><b>${esc(n)}</b>${esc(t)}</span></button>`).join("")}</div><div class="q-x"><span>Low</span><span><b>${esc(st.quad.x[0])}</b><em>${esc(st.quad.x[1])}</em></span><span>High</span></div><p class="q-hint">Hover or tap a dot to see each competitor.</p></div>`:""}
   ${st.risks?`<ol class="diff risks">${st.risks.map(([h,t])=>`<li><b>${esc(h)}</b> ${esc(t)}</li>`).join("")}</ol>`:""}
   ${st.experiments&&!st.expAfter?`<span class="label feat-label">${esc(st.expLabel)}</span><p>${esc(st.expIntro)}</p><div class="flips">${st.experiments.map((x,i)=>`<button type="button" class="flip" aria-pressed="false" aria-label="${esc(x.kind)}. ${x.tag?"Show message":"Show result"}"><span class="flip-in"><span class="face ffront"><span class="label">${x.tag?`${String(i+1).padStart(2,"0")} · `:`Experiment ${i+1} · `}${esc(x.kind)}</span><b class="fq">${esc(x.q)}</b><span class="ft">${esc(x.test)}</span><span class="fhint">${esc(x.hint||"See result ↻")}</span></span><span class="face fback"><span class="ok-tag">${esc(x.tag||"✓ Target met")}</span>${x.n?`<span class="fn">${esc(x.n)}</span>`:""}<span class="fr${x.n?"":" big"}">${esc(x.r)}</span>${x.said?`<span class="fs">“${esc(x.said)}”</span>`:""}</span></span></button>`).join("")}</div>`:""}
   ${(st.paras2||[]).map(t=>`<p>${esc(t)}</p>`).join("")}
-  ${st.features?`<span class="label feat-label">${esc(st.featuresLabel||"")}</span><ol class="features">${st.features.map(([h,t])=>`<li><b>${esc(h)}</b><p>${esc(t)}</p></li>`).join("")}</ol>`:""}
+  ${st.features?`<span class="label feat-label">${esc(st.featuresLabel||"")}</span><ol class="features${st.leadFirst?" lead":""}">${st.features.map(([h,t])=>`<li><b>${esc(h)}</b><p>${esc(t)}</p></li>`).join("")}</ol>`:""}
   ${st.experiments&&st.expAfter?`<span class="label feat-label">${esc(st.expLabel)}</span><p>${esc(st.expIntro)}</p><div class="flips">${st.experiments.map((x,i)=>`<button type="button" class="flip" aria-pressed="false" aria-label="${esc(x.kind)}. ${x.tag?"Show message":"Show result"}"><span class="flip-in"><span class="face ffront"><span class="label">${x.tag?`${String(i+1).padStart(2,"0")} · `:`Experiment ${i+1} · `}${esc(x.kind)}</span><b class="fq">${esc(x.q)}</b><span class="ft">${esc(x.test)}</span><span class="fhint">${esc(x.hint||"See result ↻")}</span></span><span class="face fback"><span class="ok-tag">${esc(x.tag||"✓ Target met")}</span>${x.n?`<span class="fn">${esc(x.n)}</span>`:""}<span class="fr${x.n?"":" big"}">${esc(x.r)}</span>${x.said?`<span class="fs">“${esc(x.said)}”</span>`:""}</span></span></button>`).join("")}</div>`:""}
   ${st.tile?`<div class="diff-tile t-${c.tint}"><h3 class="learn-sub">${esc(st.subhead)}</h3><ol class="diff">${st.bullets.map(t=>`<li>${rich(t)}</li>`).join("")}</ol></div>`:`${st.subhead?`<h3 class="learn-sub">${esc(st.subhead)}</h3>`:""}
   ${st.bullets?`<ul>${st.bullets.map(t=>`<li>${rich(t)}</li>`).join("")}</ul>`:""}`}
@@ -1286,7 +1316,7 @@ function route(){
   if(VIEWS[h]){app.innerHTML=VIEWS[h]();page=h}
   else if(h.startsWith("case-")&&CASES.some(c=>"case-"+c.id===h)){const c=CASES.find(x=>"case-"+x.id===h);app.innerHTML=caseView(c.id);page=c.kind==="work"?"work":"projects"}
   else {app.innerHTML=aboutView();page="about"}
-  setNav(page); window.scrollTo(0,0); bindResume(); bindPath(); bindStack(); bindCarousel(); bindDecks(); bindHand(); bindFlips(); bindTimeline();
+  setNav(page); window.scrollTo(0,0); bindResume(); bindPath(); bindStack(); bindCarousel(); bindDecks(); bindHand(); bindFlips(); bindTimeline(); bindQuad();
 }
 function setNav(page){document.querySelectorAll("[data-nav]").forEach(a=>a.toggleAttribute("aria-current",false));const cur=document.querySelector(`[data-nav="${page}"]`);if(cur)cur.setAttribute("aria-current","page")}
 
