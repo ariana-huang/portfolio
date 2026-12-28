@@ -400,18 +400,31 @@ button.knob:hover{transform:rotate(40deg)}
 .callout p{margin:0;font-family:var(--f-body);font-weight:600;font-size:clamp(19px,2vw,22px);line-height:1.45;color:var(--ink)}
 /* Concepts + features */
 .case-head .callout{margin-top:6px}
-.concepts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;width:min(calc(100vw - 32px),1080px)}
-@media (max-width:860px){.concepts{grid-template-columns:1fr}}
-.concept{border:1.5px solid var(--line);border-radius:20px;overflow:hidden;background:var(--bg);display:grid;grid-template-rows:auto 1fr;transition:transform .2s ease}
-.concept:hover{transform:translateY(-3px)}
-.concept.chosen{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset}
-.concept-img{aspect-ratio:16/9;background:var(--sky);overflow:hidden}
-.concept-img img{display:block;width:100%;height:100%;object-fit:cover}
-.concept-img.empty{display:grid;place-items:center;border-bottom:1.5px dashed var(--line)}
-.concept-img.empty span{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-.concept-body{padding:16px 18px 18px;display:grid;gap:6px;align-content:start}
-.concept-body h3{font-size:20px}
-.concept-body p{margin:0;font-size:15px;color:var(--muted)}
+.hand{position:relative;height:clamp(290px,28vw,340px);max-width:720px;display:flex;justify-content:center;align-items:flex-end;padding-bottom:8px;margin-top:8px}
+.pcard{all:unset;cursor:pointer;position:absolute;bottom:10px;left:50%;width:clamp(200px,26vw,300px);margin-left:calc(clamp(200px,26vw,300px) / -2);border-radius:18px;overflow:hidden;background:#fff;border:1.5px solid var(--line);box-shadow:0 10px 30px rgba(30,50,20,.16);transform-origin:50% 120%;transform:translateX(calc(var(--i) * clamp(110px,15vw,190px))) rotate(calc(var(--i) * 9deg));transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s;display:grid;z-index:1}
+.pcard[style*="--i:0"]{z-index:2}
+.pcard.chosen{border-color:var(--accent)}
+.hand:hover .pcard{transform:translateX(calc(var(--i) * clamp(120px,17vw,210px))) rotate(calc(var(--i) * 11deg))}
+.hand .pcard:hover,.hand .pcard:focus-visible{z-index:5;transform:translateX(calc(var(--i) * clamp(120px,17vw,210px))) translateY(-34px) rotate(0deg) scale(1.06);box-shadow:0 22px 50px rgba(30,50,20,.28)}
+.pcard:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.pcard-img{display:block;aspect-ratio:16/9;background:var(--sky)}
+.pcard-img img{display:block;width:100%;height:100%;object-fit:cover}
+.pcard-body{display:grid;gap:4px;padding:12px 14px 14px}
+.pcard-name{font-size:18px;font-weight:600;color:var(--ink)}
+.hand-hint{font-size:13px!important;color:var(--muted);margin:0!important;text-align:center;max-width:720px}
+@media (max-width:620px){.hand{height:270px}.pcard{width:180px;margin-left:-90px;transform:translateX(calc(var(--i) * 78px)) rotate(calc(var(--i) * 8deg))}.hand:hover .pcard,.hand .pcard:hover{transform:translateX(calc(var(--i) * 84px)) rotate(calc(var(--i) * 8deg))}.hand .pcard:hover{transform:translateX(calc(var(--i) * 84px)) translateY(-24px) rotate(0) scale(1.04)}.pcard-name{font-size:15px}.pcard-body .label{font-size:10px}}
+.pmodal{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:20px;background:rgba(20,32,14,.55);backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity .25s}
+.pmodal.open{opacity:1;pointer-events:auto}
+.pmodal-card{position:relative;width:min(1000px,100%);max-height:calc(100vh - 40px);overflow:auto;background:var(--bg);border-radius:24px;box-shadow:0 30px 80px rgba(0,0,0,.35);transform:translateY(20px) scale(.97);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.pmodal.open .pmodal-card{transform:none}
+.pmodal-card img{display:block;width:100%;height:auto}
+.pmodal-body{padding:20px 26px 26px;display:grid;gap:8px}
+.pmodal-body h3{margin:0;font-size:26px}
+.pmodal-body p{margin:0;font-size:16px;line-height:1.55;color:var(--ink);max-width:720px}
+.pmodal-x{all:unset;cursor:pointer;position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;font-size:22px;color:var(--ink);box-shadow:0 2px 10px rgba(0,0,0,.2)}
+.pmodal-nav{display:flex;gap:8px;margin-top:6px}
+.pmodal-nav button{all:unset;cursor:pointer;border:1.5px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px}
+.pmodal-nav button:hover{border-color:var(--accent);color:var(--accent)}
 .chosen-tag{color:var(--accent)}
 .feat-label{margin-top:4px}
 .features{list-style:none;counter-reset:f;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:720px}
@@ -643,7 +656,6 @@ const CASES = [
       ["Economics that work","A $129–$179 price and an estimated $24–$104 contribution per pillow before acquisition."],
       ["A clear promise","A landing page built on “From screen time to dream time,” and an interactive prototype of the companion app."]
      ],
-     slides:[["images/sp-ideas.jpg","Our ideas: three different ways to improve sleep"],["images/sp-benefit.jpg","Why it wins: from remembering to wind down to having it happen automatically"],["images/sp-mockup.jpg","Product mockup: your bedtime routine starts when you lie down"],["images/sleeppillow-site.jpg","Landing page: From screen time to dream time"],["images/sleeppillow-app.jpg","Companion app prototype: wind-down timer, settings, and soundscapes"]],
      cta:true},
     {title:"Testing our product",
      paras:["We listed what had to be true for SleepPillow to work and scored each assumption by doubt and importance. We tested the three that come first: will people choose it, pay for it, and keep using it. Each test measured real commitments, not positive feedback, against a target we set before testing."],
@@ -729,6 +741,23 @@ function bindCarousel(){
     sync();
   });
 }
+function bindHand(){
+  document.querySelectorAll(".hand").forEach(hand=>{
+    const data=CASES.find(x=>x.id===hand.dataset.case).story.find(x=>x.concepts).concepts;
+    let m=document.querySelector(".pmodal");
+    if(!m){m=document.createElement("div");m.className="pmodal";m.setAttribute("role","dialog");m.setAttribute("aria-modal","true");document.body.appendChild(m);
+      m.addEventListener("click",e=>{if(e.target===m||e.target.closest(".pmodal-x"))close();});
+      document.addEventListener("keydown",e=>{if(!m.classList.contains("open"))return;if(e.key==="Escape")close();if(e.key==="ArrowRight")m._go&&m._go(1);if(e.key==="ArrowLeft")m._go&&m._go(-1);});}
+    let cur=0,last=null;
+    function close(){m.classList.remove("open");document.body.style.overflow="";last&&last.focus();}
+    function show(i){cur=(i+data.length)%data.length;const k=data[cur];
+      m.innerHTML=`<div class="pmodal-card"><button class="pmodal-x" aria-label="Close">×</button><img src="${k.img}" alt="${esc(k.name)} concept slide"><div class="pmodal-body"><span class="label">${esc(k.kind)}${k.chosen?` · <b class="chosen-tag">Chosen</b>`:""}</span><h3>${esc(k.name)}</h3><p>${esc(k.text)}</p><div class="pmodal-nav"><button data-d="-1">← Previous</button><button data-d="1">Next →</button></div></div></div>`;
+      m.querySelectorAll(".pmodal-nav button").forEach(b=>b.onclick=()=>show(cur+ +b.dataset.d));
+      m.classList.add("open");document.body.style.overflow="hidden";m.querySelector(".pmodal-x").focus();}
+    m._go=d=>show(cur+d);
+    hand.querySelectorAll(".pcard").forEach(b=>b.addEventListener("click",()=>{last=b;show(+b.dataset.k);}));
+  });
+}
 function bindDecks(){
   const tabs=[...document.querySelectorAll(".deck-tab")]; if(!tabs.length) return;
   const show=i=>{tabs.forEach((t,k)=>{t.setAttribute("aria-selected",k===i);document.getElementById("dp-"+k).hidden=k!==i});
@@ -795,7 +824,7 @@ const storyHTML=c=>c.story.map((st,i)=>`<section class="story-step">
   <div class="step-head"><span class="step-num">${String(i+1).padStart(2,"0")}</span><h2>${esc(st.title)}</h2></div>
   ${st.quote?`<p class="learn-head">${esc(st.quote)}</p>`:""}
   ${(st.paras||[]).map(t=>`<p>${esc(t)}</p>`).join("")}
-  ${st.concepts?`<div class="concepts">${st.concepts.map(k=>`<article class="concept${k.chosen?" chosen":""}${k.img?"":" noimg"}">${k.img?`<div class="concept-img"><img src="${k.img}" alt="${esc(k.name)} concept" loading="lazy"></div>`:`<div class="concept-img empty"><svg viewBox="0 0 120 80" width="120" height="80" aria-hidden="true" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linejoin="round"><path d="M24 74V22l26-12v64M50 74V30h46v44M14 74h92"/><path d="M33 30h8M33 42h8M33 54h8M60 40h8M78 40h8M60 52h8M78 52h8M68 74V64h12v10"/><path d="M98 8a9 9 0 1 0 9 12a7 7 0 0 1-9-12z" fill="var(--accent)" stroke="none"/></svg></div>`}<div class="concept-body"><span class="label">${esc(k.kind)}${k.chosen?` · <b class="chosen-tag">Chosen</b>`:""}</span><h3>${esc(k.name)}</h3><p>${esc(k.text)}</p></div></article>`).join("")}</div>`:""}
+  ${st.concepts?`<div class="hand" data-case="${c.id}">${st.concepts.map((k,i)=>`<button type="button" class="pcard${k.chosen?" chosen":""}" style="--i:${i-(st.concepts.length-1)/2}" data-k="${i}" aria-label="Open ${esc(k.name)}"><span class="pcard-img"><img src="${k.img}" alt="" loading="lazy"></span><span class="pcard-body"><span class="label">${esc(k.kind)}${k.chosen?` · <b class="chosen-tag">Chosen</b>`:""}</span><b class="pcard-name">${esc(k.name)}</b></span></button>`).join("")}</div><p class="hand-hint">Pick a card for a closer look.</p>`:""}
   ${(st.paras2||[]).map(t=>`<p>${esc(t)}</p>`).join("")}
   ${st.features?`<span class="label feat-label">${esc(st.featuresLabel||"")}</span><ol class="features">${st.features.map(([h,t])=>`<li><b>${esc(h)}</b><p>${esc(t)}</p></li>`).join("")}</ol>`:""}
   ${st.subhead?`<h3 class="learn-sub">${esc(st.subhead)}</h3>`:""}
@@ -1124,7 +1153,7 @@ function route(){
   if(VIEWS[h]){app.innerHTML=VIEWS[h]();page=h}
   else if(h.startsWith("case-")&&CASES.some(c=>"case-"+c.id===h)){const c=CASES.find(x=>"case-"+x.id===h);app.innerHTML=caseView(c.id);page=c.kind==="work"?"work":"projects"}
   else {app.innerHTML=aboutView();page="about"}
-  setNav(page); window.scrollTo(0,0); bindResume(); bindPath(); bindStack(); bindCarousel(); bindDecks();
+  setNav(page); window.scrollTo(0,0); bindResume(); bindPath(); bindStack(); bindCarousel(); bindDecks(); bindHand();
 }
 function setNav(page){document.querySelectorAll("[data-nav]").forEach(a=>a.toggleAttribute("aria-current",false));const cur=document.querySelector(`[data-nav="${page}"]`);if(cur)cur.setAttribute("aria-current","page")}
 
