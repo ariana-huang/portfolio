@@ -593,6 +593,12 @@ button.knob:hover{transform:rotate(40deg)}
 .insight p{margin:0!important;font-family:var(--f-body);font-style:italic;font-size:clamp(18px,1.8vw,20px);line-height:1.5;color:var(--ink)}
 .view.rs{--accent:#2E44E2;--sky:#E4E8FC;--line:#D6DBEE}
 @media (max-width:430px){.pcard{width:160px;margin-left:-80px;transform:translateX(calc(var(--i) * 66px)) rotate(calc(var(--i) * 8deg))}.hand:hover .pcard,.hand .pcard:hover{transform:translateX(calc(var(--i) * 70px)) rotate(calc(var(--i) * 8deg))}.hand .pcard:hover{transform:translateX(calc(var(--i) * 70px)) translateY(-24px) rotate(0) scale(1.04)}}
+.wm-row,.label-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.status{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:var(--ink);background:rgba(255,255,255,.6);border:1px solid var(--line);border-radius:999px;padding:4px 11px 4px 9px;line-height:1}
+.status i{width:8px;height:8px;border-radius:50%;background:#9AA095}
+.status.on i{background:#2FA84F;box-shadow:0 0 0 0 rgba(47,168,79,.5);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(47,168,79,.5)}70%{box-shadow:0 0 0 6px rgba(47,168,79,0)}100%{box-shadow:0 0 0 0 rgba(47,168,79,0)}}
+@media (prefers-reduced-motion:reduce){.status.on i{animation:none}}
 /* Home doors */
 .door{text-decoration:none;display:grid;gap:10px;align-content:start}
 .door h3{font-size:22px}
@@ -774,7 +780,7 @@ const CASES = [
    setup:"Before I marketed to customers, I sold to them. I matched startups, SMBs, and enterprises with the right technical experts, partners, and account teams, which is why I still think about marketing in pipeline.",
    did:["Generated $615K in ARR in Q4 2021, beating lead generation targets by 140%","Uncovered customers’ goals, decision makers, and blockers, then routed them to the right resources","Built playbooks and pitch decks for the Demand Gen team","Secured 10+ co-sell opportunities through negotiation and partnership","As a demand gen sales intern (2019–2020), sourced and engaged 300+ customer prospects"],
    results:[["$615K","ARR in Q4 2021"],["140%","of lead generation target"],["10+","co-sell opportunities"]]},
-  {id:"sleeppillow", kind:"project", tint:"lilac", name:"SleepPillow", hook:"How might we improve sleep?",
+  {id:"sleeppillow", kind:"project", tint:"lilac", name:"SleepPillow", status:["Completed","done"], hook:"How might we improve sleep?",
    stat:"Product Studio", role:"Business & Go-to-Market Lead", when:"Fall 2026", where:"Cornell Tech Product Studio",
    link:["Try the app prototype","https://sleeppillow.vercel.app/app"], domain:"sleeppillow.vercel.app", noCover:true, facts:[["Role","Business & Go-to-Market Lead"],["Duration","4 months"],["Where","Cornell Tech"]], problem:["Our problem statement","One moment kept standing out: the hand-off before bed, where screens and a busy mind keep people from switching off."],
    shots:[["images/sleeppillow-site.jpg","SleepPillow landing page: From screen time to dream time"],["images/sleeppillow-app.jpg","SleepPillow app: wind-down timer, tonight’s settings, and soundscapes"],["images/sleeppillow-problem.jpg","Customer problem: we know how to sleep better, we struggle to do it"],["images/sleeppillow-experiments.jpg","Maker Day 3: three simple tests built on real user actions"],["images/sleeppillow-evidence.jpg","Demo Day evidence: all three experiments hit their targets"]],
@@ -837,7 +843,7 @@ const CASES = [
    learned:{head:"People wanted the routine, not the pillow.",
      body:["All three experiments hit their targets, but what people chose, paid for, and kept using was the wind-down routine itself. Non-wearable tracking and wind-down routines already exist, so a pillow on its own adds cost and risk without enough new value.","Our verdict: the problem is real, but SleepPillow isn’t worth building. Before any hardware, we’d run a no-hardware test to prove people pick the pillow over tools they already use."],
      next:["Plan for the real timeline: hardware that passes compliance checks and is safe to use takes longer than a semester","Choose a solution we can build and test, not one that depends on a physical product","Narrow to one segment with sharper sleep needs, like athletes or travelers"]}},
-  {id:"resilus", kind:"project", tint:"sky", name:"Resilus", brandTheme:true, hook:"How might we improve disaster recovery?",
+  {id:"resilus", kind:"project", tint:"sky", name:"Resilus", status:["Ongoing","on"], brandTheme:true, hook:"How might we improve disaster recovery?",
    stat:"Go-to-market", role:"Product Marketing & Launch Lead", when:"Fall 2026", where:"Resilus · Remote", domain:"resilus.ai", noCover:true,
    facts:[["Role","Product Marketing & Launch Lead"],["Duration","3+ months · Ongoing"],["Where","Resilus · Remote"]],
    problem:["Our problem statement","Multi-asset owners can’t easily see how the next disaster could hit each property, or turn that risk into a funded plan to protect it and recover."],
@@ -1019,7 +1025,7 @@ function projectsView(){
   <div class="showcase">${PROJ.map((c,i)=>`
     <article class="show${i%2?" flip":""}">
       <div class="show-text">
-        <span class="wordmark">${esc(c.name)}</span>
+        <div class="wm-row"><span class="wordmark">${esc(c.name)}</span>${c.status?`<span class="status ${c.status[1]}"><i></i>${esc(c.status[0])}</span>`:""}</div>
         <div class="tags">${c.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>
         <h2>${esc(c.hook)}</h2>
         <p class="lede">${esc(c.summary)}</p>
@@ -1097,7 +1103,7 @@ function caseView(id){
   return `<article class="view${c.brandTheme?" rs":""}">
     <a class="back" href="#${parent[0]}">← ${parent[1]}</a>
     <header class="case-head${c.noCover?" solo":""}${c.problem?" wide":""}">
-      <div style="display:grid;gap:16px"><span class="label">${esc(c.name)}</span><h1>${esc(c.hook)}</h1>
+      <div style="display:grid;gap:16px"><span class="label-row"><span class="label">${esc(c.name)}</span>${c.status?`<span class="status ${c.status[1]}"><i></i>${esc(c.status[0])}</span>`:""}</span><h1>${esc(c.hook)}</h1>
         <div class="tags">${c.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>
         ${c.problem?`<div class="callout t-${c.tint}"><span class="label">${esc(c.problem[0])}</span><p>${esc(c.problem[1])}</p></div>`:""}
         ${c.facts?`<div class="facts head-facts">${c.facts.map(([l,v])=>`<div><span class="label">${esc(l)}</span><b>${esc(v)}</b></div>`).join("")}</div>`:""}
