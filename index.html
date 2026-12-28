@@ -389,6 +389,13 @@ button.knob:hover{transform:rotate(40deg)}
 .deck-tab[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .deck-panel{display:grid;gap:14px}
 .deck-desc{color:var(--muted)}
+/* Story steps */
+.prose .story-step{gap:16px;padding-top:8px}
+.step-head{display:flex;align-items:baseline;gap:14px}
+.step-num{font-family:var(--f-accent);font-style:italic;font-size:clamp(34px,4vw,44px);line-height:1;color:var(--accent)}
+.step-head h2{font-size:clamp(26px,3vw,32px)}
+.story-step + .story-step{border-top:1px solid var(--line);padding-top:40px}
+.story-step .carousel{margin-top:8px}
 /* Home doors */
 .door{text-decoration:none;display:grid;gap:10px;align-content:start}
 .door h3{font-size:22px}
@@ -582,6 +589,34 @@ const CASES = [
    results:[["7 of 12","chose the integrated routine over separate tools"],["5 of 20","kept a $149 deposit for 48 hours (3 of 20 at $179)"],["6 of 8","used the routine on 5 of the final 7 nights"]],
    map:{src:"images/sleeppillow-rich-picture.jpg",alt:"Rich picture: how might we improve sleep? A systems map of what affects sleep before bed, during sleep and after waking",
      text:"We started broad. Our rich picture mapped everything that shapes a night’s sleep: what happens before bed (doomscrolling, racing thoughts, caffeine, late-night work, irregular schedules), during sleep (noise, light, temperature, a snoring partner) and after waking (early alarms, pressure from school and work, late nights with friends). Around the sleeper sat everyone trying to help, from doctors and therapists to wearables, mattress companies and supplements, each with its own costs and gaps. The pattern that stood out was the hand-off before bed, where screens and a busy mind keep people from switching off."},
+   story:[
+    {title:"Identifying the problem",
+     paras:["Our How Might We question was deliberately broad: how might we improve sleep? Sleep is shaped by far more than what happens after you close your eyes, so we started with a rich picture of everything around a night’s sleep. It mapped what happens before bed, during sleep and after waking, and everyone trying to help, from doctors and therapists to wearables, mattress companies and supplements.","One moment kept standing out: the hand-off before bed, where screens and a busy mind keep people from switching off. That became our problem statement."],
+     quote:"We know how to sleep better. We struggle to do it.",
+     slides:[["images/sleeppillow-rich-picture.jpg","Rich picture: a broad systems view of what shapes sleep"],["images/sleeppillow-problem.jpg","The problem: screens, stress and busy lives make it hard to wind down"]]},
+    {title:"Understanding our audience",
+     paras:["We researched the sleep industry and interviewed 20 students and working professionals, ages 17 to 43, about what actually gets in the way of better sleep. Three patterns came up again and again:"],
+     bullets:["Screens follow us to bed. Phones and laptops were often the last thing people used before sleep.","Tired body, active mind. Stress from school, work and tomorrow’s tasks kept people from switching off.","Good sleep is designed. People who slept well had consistent routines and comfortable, darker, quieter spaces."],
+     after:["Secondary research backed up what we heard: screen use, stress and exercise all showed clear links to sleep quality. Meanwhile, existing products each solved one or two needs. App blockers, meditation apps and cooling pillows all help, but none of them handles the whole transition into sleep.","We focused on college students and young professionals who struggle with sleep, starting with a wedge of college students who scroll at bedtime."],
+     stats:[["20","interviews, ages 17 to 43"],["3","patterns: screens in bed, an active mind, routines that work"]],
+     slides:[["images/sp-heard.jpg","What we heard in 20 interviews"],["images/sp-data.jpg","Secondary research backs up what we heard"],["images/sp-exists.jpg","What exists today: every product solves only part of the problem"]]},
+    {title:"Designing the solution",
+     paras:["We explored three directions: an individual product, a social app and a building-wide solution. Two became full concepts. SleepPillow was a non-wearable smart pillow for the screen-to-sleep transition. Pillow Fight was a social sleep app with rewards and friendly accountability.","SleepPillow answered what we heard most: people don’t want wearables, and many use screens right up until bed. Its core idea was to move people from remembering to wind down to having it happen automatically."],
+     bullets:["When your head touches the pillow, the routine starts on its own: cooling, calming wave audio, gentle haptics and an app lock for distracting apps","Three steps: set your preferences in the app, rest your head, and let the routine begin","Built from existing components: a pressure sensor, a low-profile vibration motor, Bluetooth and a companion app","Unit economics from comparable products: a $129–$179 price and an estimated $24–$104 contribution per pillow before acquisition","A landing page built on one promise, “From screen time to dream time,” and an interactive prototype of the companion app"],
+     slides:[["images/sp-concept-pillow.jpg","Concept 1: SleepPillow, a non-wearable smart pillow"],["images/sp-concept-social.jpg","Concept 2: Pillow Fight, a social sleep app"],["images/sp-benefit.jpg","Why it wins: from remembering to wind down to having it happen automatically"],["images/sp-mockup.jpg","Product mockup: your bedtime routine starts when you lie down"],["images/sleeppillow-site.jpg","Landing page: From screen time to dream time"],["images/sleeppillow-app.jpg","Companion app prototype: wind-down timer, settings and soundscapes"]],
+     cta:true},
+    {title:"Testing our product",
+     paras:["We listed what had to be true for SleepPillow to work and scored each assumption by doubt and importance. We tested the three that come first: will people choose it, pay for it and keep using it. Each test measured real commitments, not positive feedback, against a target we set before testing."],
+     bullets:["Preference: 12 people chose between the integrated routine and separate tools","Payment: 40 people saw a $149 or $179 price and could hold a spot with a refundable $10 deposit for 48 hours","Continued use: 8 people tried the integrated routine and separate tools for three nights each, then had 14 nights of free choice"],
+     stats:[["7 of 12","chose the integrated routine over separate tools"],["5 of 20","kept a $149 deposit for 48 hours (3 of 20 at $179)"],["6 of 8","used the routine on 5 of the final 7 nights"]],
+     after:["All three tests hit their targets."],
+     slides:[["images/sp-risks.jpg","Our riskiest assumptions, scored by doubt and importance"],["images/sleeppillow-experiments.jpg","Three tests built on real user actions"],["images/sleeppillow-evidence.jpg","Demo Day evidence: all three tests hit their targets"]]},
+    {title:"Reflecting on our process",
+     quote:"People wanted the routine, not the pillow.",
+     paras:["In September, we thought being non-wearable was our edge. The experiments were the turning point. What people chose, paid for and kept using was the wind-down routine itself, and non-wearable tracking and wind-down routines already exist. A pillow on its own would have added cost and risk without enough new value.","Our verdict: the problem is real, but SleepPillow isn’t worth building. Before any hardware, we’d run a no-hardware test to prove people pick the pillow over tools they already use."],
+     subhead:"What we’d do differently",
+     bullets:["Plan for the real timeline: hardware that passes compliance checks and is safe to use takes longer than a semester","Choose a solution we can build and test, not one that depends on a physical product","Narrow to one segment with sharper sleep needs, like athletes or travelers"]}
+   ],
    learned:{head:"People wanted the routine, not the pillow.",
      body:["All three experiments hit their targets, but what people chose, paid for and kept using was the wind-down routine itself. Non-wearable tracking and wind-down routines already exist, so a pillow on its own adds cost and risk without enough new value.","Our verdict: the problem is real, but SleepPillow isn’t worth building. Before any hardware, we’d run a no-hardware test to prove people pick the pillow over tools they already use."],
      next:["Plan for the real timeline: hardware that passes compliance checks and is safe to use takes longer than a semester","Choose a solution we can build and test, not one that depends on a physical product","Narrow to one segment with sharper sleep needs, like athletes or travelers"]}},
@@ -715,6 +750,17 @@ const carouselHTML=(label,tint,slides)=>`<div class="carousel" tabindex="0" aria
     <span class="car-count" aria-live="polite">1 / ${slides.length}</span></div>
     <button class="car-btn" type="button" data-dir="1" aria-label="Next slide">→</button>
   </div></div>`;
+const storyHTML=c=>c.story.map((st,i)=>`<section class="story-step">
+  <div class="step-head"><span class="step-num">${String(i+1).padStart(2,"0")}</span><h2>${esc(st.title)}</h2></div>
+  ${st.quote?`<p class="learn-head">${esc(st.quote)}</p>`:""}
+  ${(st.paras||[]).map(t=>`<p>${esc(t)}</p>`).join("")}
+  ${st.subhead?`<h3 class="learn-sub">${esc(st.subhead)}</h3>`:""}
+  ${st.bullets?`<ul>${st.bullets.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>`:""}
+  ${(st.after||[]).map(t=>`<p>${esc(t)}</p>`).join("")}
+  ${st.stats?`<div class="results">${st.stats.map(([n,l])=>`<div class="t-${c.tint}"><span class="n">${esc(n)}</span><span class="l">${esc(l)}</span></div>`).join("")}</div>`:""}
+  ${st.cta&&c.link?`<div class="row"><a class="btn solid" href="${c.link[1]}" target="_blank" rel="noopener">${esc(c.link[0])} ↗</a></div>`:""}
+  ${st.slides?carouselHTML(c.name+": "+st.title,c.tint,st.slides):""}
+</section>`).join("");
 function caseView(id){
   const c=CASES.find(x=>x.id===id), list=c.kind==="work"?WORK:PROJ, i=list.indexOf(c);
   const prev=list[(i+list.length-1)%list.length], next=list[(i+1)%list.length];
@@ -727,8 +773,9 @@ function caseView(id){
       ${c.noCover?"":`<div class="cover t-${c.tint}">${c.shots?`<img src="${c.shots[1]?c.shots[1][0]:c.shots[0][0]}" alt="${esc((c.shots[1]||c.shots[0])[1])}">`:coverHTML(c)}</div>`}
     </header>
     <div class="facts"><div><span class="label">Role</span><b>${esc(c.role)}</b></div><div><span class="label">When</span><b>${esc(c.when)}</b></div><div><span class="label">Where</span><b>${orgLink(c,esc(c.where))}</b></div></div>
-    ${c.link?`<div class="row"><a class="btn solid" href="${c.link[1]}" target="_blank" rel="noopener">${esc(c.link[0])} ↗</a></div>`:""}
+    ${c.link&&!c.story?`<div class="row"><a class="btn solid" href="${c.link[1]}" target="_blank" rel="noopener">${esc(c.link[0])} ↗</a></div>`:""}
     <div class="prose">
+${c.story?storyHTML(c):`
       <section><h2>The setup</h2><p>${orgLink(c,esc(c.setup))}</p></section>
       ${c.map?`<section><h2>Mapping the problem</h2><p>${esc(c.map.text)}</p><figure class="richpic"><img src="${c.map.src}" alt="${esc(c.map.alt)}" loading="lazy"><figcaption>Our rich picture: a broad systems view of sleep for early-stage exploration</figcaption></figure></section>`:""}
       <section><h2>What I did</h2><ul>${c.did.map(d=>`<li>${esc(d)}</li>`).join("")}</ul></section>
@@ -748,6 +795,7 @@ function caseView(id){
         </div></section>`:""}
       ${c.results.length?`<section><h2>${c.learned?"What we tested":"How it went"}</h2><div class="results">${c.results.map(([n,l])=>`<div class="t-${c.tint}"><span class="n">${esc(n)}</span><span class="l">${esc(l)}</span></div>`).join("")}</div></section>`:""}
       ${c.learned?`<section><h2>What we learned</h2><p class="learn-head">${esc(c.learned.head)}</p>${c.learned.body.map(t=>`<p>${esc(t)}</p>`).join("")}<h3 class="learn-sub">What we’d do differently</h3><ul>${c.learned.next.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></section>`:""}
+`}
     </div>
     ${list.length>1?`<nav class="pager" aria-label="More">
       ${list.length>2?`<a href="#case-${prev.id}"><span class="label">← Previous</span><b>${esc(prev.name)}</b></a>`:""}
