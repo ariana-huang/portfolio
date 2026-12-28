@@ -599,7 +599,9 @@ button.knob:hover{transform:rotate(40deg)}
 .status.on i{background:#2FA84F;box-shadow:0 0 0 0 rgba(47,168,79,.5);animation:pulse 2s infinite}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(47,168,79,.5)}70%{box-shadow:0 0 0 6px rgba(47,168,79,0)}100%{box-shadow:0 0 0 0 rgba(47,168,79,0)}}
 @media (prefers-reduced-motion:reduce){.status.on i{animation:none}}
-.cv-sep{white-space:nowrap}
+.cv-top>div{width:100%}
+.cv-top .cv-co{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px}
+.cv-top .cv-co .cv-when{margin-left:auto}
 @media (max-width:620px){.cv-top .cv-co{font-size:14px}.cv-top .cv-co .cv-when{font-size:13px}}
 /* Home doors */
 .door{text-decoration:none;display:grid;gap:10px;align-content:start}
@@ -1168,7 +1170,7 @@ function resumeView(){
   <div class="cv">
     <section class="cv-block"><h2>Work Experience</h2>
       ${RESUME.map(([co,title,where,when,bul])=>`<div class="cv-item">
-        <div class="cv-top"><div><b>${esc(title)}</b><span class="cv-co">${co==="Boostability"?`<a class="org-link" href="https://www.boostability.live/" target="_blank" rel="noopener">Boostability</a>`:co==="Amazon Web Services"?`<a class="org-link" href="https://aws.amazon.com/" target="_blank" rel="noopener">Amazon Web Services</a>`:esc(co)} · <span class="cv-sep">${esc(where)} · <span class="cv-when">${esc(when)}</span></span></span></div></div>
+        <div class="cv-top"><div><b>${esc(title)}</b><span class="cv-co"><span class="cv-org">${co==="Boostability"?`<a class="org-link" href="https://www.boostability.live/" target="_blank" rel="noopener">Boostability</a>`:co==="Amazon Web Services"?`<a class="org-link" href="https://aws.amazon.com/" target="_blank" rel="noopener">Amazon Web Services</a>`:esc(co)} · ${esc(where)}</span><span class="cv-when">${esc(when)}</span></span></div></div>
         <ul>${bul.map(b=>`<li>${esc(b)}</li>`).join("")}</ul></div>`).join("")}
     </section>
     <aside class="cv-side">
