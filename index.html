@@ -457,9 +457,10 @@ button.knob:hover{transform:rotate(40deg)}
 .diff li{counter-increment:d;position:relative;padding-left:42px;line-height:1.5}
 .diff li::before{content:counter(d);position:absolute;left:0;top:-1px;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;font-size:14px;display:grid;place-items:center}
 .head-facts{max-width:720px;margin-top:4px}.head-facts>div{align-content:start}
-@media (min-width:621px) and (max-width:859px){.head-facts{grid-template-columns:1fr 1fr}.head-facts>div:first-child{grid-column:1/-1}}
-.head-facts b{white-space:nowrap}
-@media (min-width:860px){.head-facts{grid-template-columns:max-content max-content 1fr;width:max-content;min-width:min(100%,720px);max-width:100%}.head-facts b{white-space:nowrap}}
+.facts.head-facts{grid-template-columns:max-content max-content max-content;width:max-content;max-width:100%}.facts.head-facts b{white-space:nowrap}
+@media (max-width:760px){.facts.head-facts{grid-template-columns:max-content minmax(0,1fr) minmax(0,1fr);width:100%}.facts.head-facts>div{padding:12px 10px}.facts.head-facts .label{font-size:10px}.facts.head-facts b{font-size:13px}.facts.head-facts>div:not(:first-child) b{white-space:normal}}
+@media (max-width:520px){.facts.head-facts{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr)}.facts.head-facts b{white-space:normal!important;line-height:1.35}.facts.head-facts .label{letter-spacing:.04em}}
+
 .exec{max-width:720px;display:grid;gap:6px;padding:4px 0 0 18px;border-left:3px solid var(--accent)}
 .exec p{margin:0;font-size:clamp(17px,1.6vw,19px);line-height:1.55;color:var(--ink)}
 .mine{max-width:720px;margin:0!important;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px;font-weight:500;color:var(--ink)}
