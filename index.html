@@ -457,6 +457,8 @@ button.knob:hover{transform:rotate(40deg)}
 .diff li{counter-increment:d;position:relative;padding-left:42px;line-height:1.5}
 .diff li::before{content:counter(d);position:absolute;left:0;top:-1px;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;font-size:14px;display:grid;place-items:center}
 .head-facts{max-width:720px;margin-top:4px}.head-facts>div{align-content:start}
+@media (min-width:621px) and (max-width:859px){.head-facts{grid-template-columns:1fr 1fr}.head-facts>div:first-child{grid-column:1/-1}}
+.head-facts b{white-space:nowrap}
 @media (min-width:860px){.head-facts{grid-template-columns:max-content max-content 1fr;width:max-content;min-width:min(100%,720px);max-width:100%}.head-facts b{white-space:nowrap}}
 .exec{max-width:720px;display:grid;gap:6px;padding:4px 0 0 18px;border-left:3px solid var(--accent)}
 .exec p{margin:0;font-size:clamp(17px,1.6vw,19px);line-height:1.55;color:var(--ink)}
@@ -590,6 +592,7 @@ button.knob:hover{transform:rotate(40deg)}
 .insight .label{color:#2E44E2}
 .insight p{margin:0!important;font-family:var(--f-body);font-style:italic;font-size:clamp(18px,1.8vw,20px);line-height:1.5;color:var(--ink)}
 .view.rs{--accent:#2E44E2;--sky:#E4E8FC;--line:#D6DBEE}
+@media (max-width:390px){.pcard{width:160px;margin-left:-80px;transform:translateX(calc(var(--i) * 66px)) rotate(calc(var(--i) * 8deg))}.hand:hover .pcard,.hand .pcard:hover{transform:translateX(calc(var(--i) * 70px)) rotate(calc(var(--i) * 8deg))}.hand .pcard:hover{transform:translateX(calc(var(--i) * 70px)) translateY(-24px) rotate(0) scale(1.04)}}
 /* Home doors */
 .door{text-decoration:none;display:grid;gap:10px;align-content:start}
 .door h3{font-size:22px}
