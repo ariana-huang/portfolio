@@ -631,7 +631,7 @@ button.knob:hover{transform:rotate(40deg)}
     <a class="navlink" href="#about" data-nav="about">About</a>
     <a class="navlink" href="#work" data-nav="work">Work</a>
     <a class="navlink" href="#projects" data-nav="projects">Projects</a>
-    <a class="navlink" href="#resume" data-nav="resume">Resume</a>
+    <a class="navlink" href="#resume" data-nav="resume">Résumé</a>
     <a class="navlink" href="#pov" data-nav="pov">Industry POV</a>
   </div>
 </div></nav>
@@ -1164,7 +1164,7 @@ function resumeView(){
   <header class="hero"><span class="label">Résumé</span>
     <div class="row"><button class="btn solid resume-btn" type="button">Download PDF</button><a class="btn" href="https://www.linkedin.com/in/arianahuang/" target="_blank" rel="noopener">LinkedIn ↗</a></div></header>
   <div class="cv">
-    <section class="cv-block"><h2>Experience</h2>
+    <section class="cv-block"><h2>Work Experience</h2>
       ${RESUME.map(([co,title,where,when,bul])=>`<div class="cv-item">
         <div class="cv-top"><div><b>${esc(title)}</b><span class="cv-co">${co==="Boostability"?`<a class="org-link" href="https://www.boostability.live/" target="_blank" rel="noopener">Boostability</a>`:esc(co)} · ${esc(where)}</span></div><span class="cv-when">${esc(when)}</span></div>
         <ul>${bul.map(b=>`<li>${esc(b)}</li>`).join("")}</ul></div>`).join("")}
