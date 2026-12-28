@@ -580,6 +580,12 @@ button.knob:hover{transform:rotate(40deg)}
 .sc-ml{display:none}
 .sc-tot{background:#F1F4FD}.sc-tot span:first-child{font-weight:700;color:var(--rb)}.sc-tot b{color:var(--rb)}
 @media (max-width:760px){.sc-hd{display:none}.sc-row{grid-template-columns:1fr}.sc-row>span{padding:8px 16px}.sc-row>span:first-child{padding-top:16px}.sc-row>span:last-child{padding-bottom:16px}.sc-ml{display:block;font-style:normal;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--rb)}}
+.features.rbrand li{background:#F1F4FD}
+.features.rbrand li::before{background:#2E44E2}
+.features.rbrand li b{color:#2E44E2}.features.rbrand li p{color:#3D4057}
+.features.rbrand.lead li:first-child{background:#2E44E2}
+.features.rbrand.lead li:first-child b{color:#fff}.features.rbrand.lead li:first-child p{color:rgba(255,255,255,.88)}
+.features.rbrand.lead li:first-child::before{background:#fff;color:#2E44E2}
 /* Home doors */
 .door{text-decoration:none;display:grid;gap:10px;align-content:start}
 .door h3{font-size:22px}
@@ -843,7 +849,7 @@ const CASES = [
      slides:[["images/resilus-workspace.jpg","Resilus workspace: portfolio overview and financial recovery application"]]},
     {title:"Understanding our customers",
      paras:["We mapped three customer segments and how each one buys. These were working hypotheses to validate, not interview findings."],
-     featuresLabel:"Our ICPs", leadFirst:true,
+     featuresLabel:"Our ICPs", leadFirst:true, brand:true,
      features:[
       ["Multifamily asset managers · First priority","Risk and asset managers at regional investment firms and family offices with 5 to 30 apartment properties. They champion the purchase, and the CFO or owners approve it."],
       ["Institutional owners and REITs","Bigger contracts, but they already use established analytics providers and require long vendor reviews."],
@@ -1068,7 +1074,7 @@ const storyHTML=c=>c.story.map((st,i)=>`<section class="story-step">
   ${st.risks?`<ol class="diff risks">${st.risks.map(([h,t])=>`<li><b>${esc(h)}</b> ${esc(t)}</li>`).join("")}</ol>`:""}
   ${st.experiments&&!st.expAfter?`<span class="label feat-label">${esc(st.expLabel)}</span><p>${esc(st.expIntro)}</p><div class="flips">${st.experiments.map((x,i)=>`<button type="button" class="flip" aria-pressed="false" aria-label="${esc(x.kind)}. ${x.tag?"Show message":"Show result"}"><span class="flip-in"><span class="face ffront"><span class="label">${x.tag?`${String(i+1).padStart(2,"0")} · `:`Experiment ${i+1} · `}${esc(x.kind)}</span><b class="fq">${esc(x.q)}</b><span class="ft">${esc(x.test)}</span><span class="fhint">${esc(x.hint||"See result ↻")}</span></span><span class="face fback"><span class="ok-tag">${esc(x.tag||"✓ Target met")}</span>${x.n?`<span class="fn">${esc(x.n)}</span>`:""}<span class="fr${x.n?"":" big"}">${esc(x.r)}</span>${x.said?`<span class="fs">“${esc(x.said)}”</span>`:""}</span></span></button>`).join("")}</div>`:""}
   ${(st.paras2||[]).map(t=>`<p>${esc(t)}</p>`).join("")}
-  ${st.features?`<span class="label feat-label">${esc(st.featuresLabel||"")}</span><ol class="features${st.leadFirst?" lead":""}">${st.features.map(([h,t,ic])=>`<li${ic?' class="has-ic"':""}>${ic?`<span class="f-ic"><svg viewBox="0 0 24 24" aria-hidden="true">${FI[ic]}</svg></span>`:""}<b>${esc(h)}</b><p>${esc(t)}</p></li>`).join("")}</ol>`:""}
+  ${st.features?`<span class="label feat-label">${esc(st.featuresLabel||"")}</span><ol class="features${st.leadFirst?" lead":""}${st.brand?" rbrand":""}">${st.features.map(([h,t,ic])=>`<li${ic?' class="has-ic"':""}>${ic?`<span class="f-ic"><svg viewBox="0 0 24 24" aria-hidden="true">${FI[ic]}</svg></span>`:""}<b>${esc(h)}</b><p>${esc(t)}</p></li>`).join("")}</ol>`:""}
   ${st.process?`<span class="label feat-label">${esc(st.processLabel)}</span><p>${esc(st.processIntro)}</p><ol class="proc">${st.process.map(([k,h,how,msg],i)=>`<li><span class="pr-head"><span class="pr-n">${i+1}</span><span class="pr-k">${esc(k)}</span></span><b>${esc(h)}</b><p class="pr-how">${esc(how)}</p><p class="pr-msg">“${esc(msg)}”</p></li>`).join("")}</ol>`:""}
   ${st.experiments&&st.expAfter?`<span class="label feat-label">${esc(st.expLabel)}</span><p>${esc(st.expIntro)}</p><div class="flips">${st.experiments.map((x,i)=>`<button type="button" class="flip" aria-pressed="false" aria-label="${esc(x.kind)}. ${x.tag?"Show message":"Show result"}"><span class="flip-in"><span class="face ffront"><span class="label">${x.tag?`${String(i+1).padStart(2,"0")} · `:`Experiment ${i+1} · `}${esc(x.kind)}</span><b class="fq">${esc(x.q)}</b><span class="ft">${esc(x.test)}</span><span class="fhint">${esc(x.hint||"See result ↻")}</span></span><span class="face fback"><span class="ok-tag">${esc(x.tag||"✓ Target met")}</span>${x.n?`<span class="fn">${esc(x.n)}</span>`:""}<span class="fr${x.n?"":" big"}">${esc(x.r)}</span>${x.said?`<span class="fs">“${esc(x.said)}”</span>`:""}</span></span></button>`).join("")}</div>`:""}
   ${st.tile?`<div class="diff-tile t-${c.tint}"><h3 class="learn-sub">${esc(st.subhead)}</h3><ol class="diff">${st.bullets.map(t=>`<li>${rich(t)}</li>`).join("")}</ol></div>`:`${st.subhead?`<h3 class="learn-sub">${esc(st.subhead)}</h3>`:""}
