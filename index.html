@@ -499,21 +499,22 @@ button.knob:hover{transform:rotate(40deg)}
 .features.lead li:first-child{grid-column:1/-1;background:var(--accent);color:#fff}
 .features.lead li:first-child b{color:#fff}.features.lead li:first-child p{color:rgba(255,255,255,.88)}
 .features.lead li:first-child::before{background:#fff;color:var(--accent)}
-.quad{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"y plot" ". x" ". hint";gap:10px 14px;max-width:760px;margin:8px 0}
+.quad{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"y plot" ". x" ". hint";gap:10px 14px;max-width:760px;margin:8px 0;background:#fff;border-radius:24px;padding:clamp(18px,3vw,32px) clamp(18px,3vw,40px) 20px clamp(18px,2vw,24px);box-shadow:0 10px 30px rgba(20,32,14,.08);color:#1B1E2E}
+.q-y b,.q-x b{color:#1B1E2E}.q-y span,.q-x,.q-x em,.q-hint,.q-h,.q-l{color:#6B7083!important}
 .q-y{grid-area:y;display:grid;align-content:center;gap:4px;width:130px}
 .q-y b{font-size:16px;line-height:1.2}.q-y span{font-size:13px;color:var(--muted);line-height:1.35}
-.q-plot{grid-area:plot;position:relative;aspect-ratio:16/11;border-left:2px solid var(--ink);border-bottom:2px solid var(--ink);background:linear-gradient(var(--line),var(--line)) 50% 0/1px 100% no-repeat,linear-gradient(var(--line),var(--line)) 0 50%/100% 1px no-repeat,var(--bg)}
-.q-hl{position:absolute;left:50%;top:0;right:0;bottom:50%;background:var(--sky);opacity:.8}
+.q-plot{grid-area:plot;position:relative;aspect-ratio:16/11;border-left:2px solid #1B1E2E;border-bottom:2px solid #1B1E2E;background:linear-gradient(#D9DCE3,#D9DCE3) 50% 0/1px 100% no-repeat,linear-gradient(#D9DCE3,#D9DCE3) 0 50%/100% 1px no-repeat,#F4F5F7}
+.q-hl{position:absolute;left:50%;top:0;right:0;bottom:50%;background:#E4E8FC}
 .q-h,.q-l{position:absolute;left:-40px;font-size:12px;color:var(--muted)}.q-h{top:0}.q-l{bottom:0}
 .q-x{grid-area:x;display:flex;justify-content:space-between;align-items:flex-start;font-size:12px;color:var(--muted)}
 .q-x span:nth-child(2){display:grid;text-align:center;gap:2px}.q-x b{font-size:16px;color:var(--ink)}.q-x em{font-style:normal;font-size:13px}
 .q-hint{grid-area:hint;font-size:13px!important;color:var(--muted);margin:0!important}
 .q-dot{all:unset;cursor:pointer;position:absolute;width:28px;height:28px;margin:0 0 -14px -14px;z-index:1}
-.q-dot i{position:absolute;left:5px;top:5px;width:18px;height:18px;border-radius:50%;background:#7d8f72;box-shadow:0 0 0 3px var(--bg);transition:transform .2s}
-.q-dot.me i{left:1px;top:1px;width:26px;height:26px;background:var(--accent);box-shadow:0 0 0 6px rgba(76,122,42,.25)}
-.q-name{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:13px;font-weight:600;color:var(--ink)}
-.q-dot.me .q-name{font-size:17px;color:var(--accent);bottom:32px}
-.q-tip{position:absolute;width:230px;padding:12px 14px;border-radius:14px;background:var(--ink);color:#fff;font-size:13px;line-height:1.45;display:grid;gap:4px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:3;box-shadow:0 12px 30px rgba(0,0,0,.25)}
+.q-dot i{position:absolute;left:5px;top:5px;width:18px;height:18px;border-radius:50%;background:#A1A6B4;box-shadow:0 0 0 3px #F4F5F7;transition:transform .2s}
+.q-dot.me i{left:1px;top:1px;width:26px;height:26px;background:#2E44E2;box-shadow:0 0 0 6px rgba(46,68,226,.2)}
+.q-name{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:13px;font-weight:600;color:#1B1E2E}
+.q-dot.me .q-name{font-size:17px;color:#2E44E2;bottom:32px}
+.q-tip{position:absolute;width:230px;padding:12px 14px;border-radius:14px;background:#14162B;color:#fff;font-size:13px;line-height:1.45;display:grid;gap:4px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:3;box-shadow:0 12px 30px rgba(0,0,0,.25)}
 .q-tip b{font-size:14px}
 .q-dot.ta .q-tip{bottom:52px}.q-dot.tb .q-tip{top:32px}
 .q-dot.tl .q-tip{left:0}.q-dot.tr .q-tip{right:0}.q-dot.tc .q-tip{left:-101px}
@@ -561,6 +562,24 @@ button.knob:hover{transform:rotate(40deg)}
 .pr-msg{margin:6px 0 0!important;font-size:14px;line-height:1.5;color:var(--ink);font-weight:500;background:var(--sky);border-radius:14px;padding:12px 14px;flex:1}
 .proc li:last-child .pr-msg{background:var(--accent);color:#fff}
 @media (max-width:860px){.proc{grid-template-columns:1fr;gap:22px;padding-left:0}.proc li{padding:0 0 0 52px}.pr-head{position:static;margin:0}.pr-n{position:absolute;left:0;top:0}.pr-head::after,.proc li:not(:last-child) .pr-head::before{display:none}.proc li:not(:last-child)::after{content:"";position:absolute;left:17px;top:42px;bottom:-18px;width:3px;border-radius:3px;background:linear-gradient(180deg,var(--accent),var(--sky))}}
+.sc{--rb:#2E44E2;width:min(calc(100vw - 32px),1000px);display:grid;gap:14px;color:#14162B}
+.sc-goal{background:#14162B;color:#fff;border-radius:18px;padding:16px 22px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.sc-gl{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#AEB4D8}
+.sc-g{display:flex;align-items:baseline;gap:6px;font-size:14px;color:#D8DBEF}.sc-g b{font-size:20px;color:#fff}
+.sc-g:last-child b,.sc-g:nth-last-child(3) b{color:#9DA9FF}
+.sc-arr{color:#7D88FF;font-weight:700}
+.sc-table{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 10px 30px rgba(20,32,14,.08)}
+.sc-row{display:grid;grid-template-columns:1.25fr repeat(3,1fr);border-top:1px solid #E6E8EE}
+.sc-row>span{padding:14px 16px;font-size:14px;line-height:1.45;display:grid;align-content:start;gap:2px}
+.sc-hd{border-top:0;background:#F4F5F7}.sc-hd span{font-size:12px;color:#6B7083;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.sc-hd .sc-m b{font-size:15px;letter-spacing:0;text-transform:none;color:#14162B}
+.sc-hd .m0{background:#E4E8FC}.sc-hd .m1{background:#C9D1FA}.sc-hd .m2{background:var(--rb)}.sc-hd .m2,.sc-hd .m2 b{color:#fff}
+.sc-ch em{font-style:normal;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--rb)}
+.sc-ch b{font-size:15px}.sc-ch small{font-size:12px;color:#6B7083;line-height:1.4}
+.sc-c{color:#3D4057}.sc-c b{color:#14162B;font-weight:600}
+.sc-ml{display:none}
+.sc-tot{background:#F1F4FD}.sc-tot span:first-child{font-weight:700;color:var(--rb)}.sc-tot b{color:var(--rb)}
+@media (max-width:760px){.sc-hd{display:none}.sc-row{grid-template-columns:1fr}.sc-row>span{padding:8px 16px}.sc-row>span:first-child{padding-top:16px}.sc-row>span:last-child{padding-bottom:16px}.sc-ml{display:block;font-style:normal;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--rb)}}
 /* Home doors */
 .door{text-decoration:none;display:grid;gap:10px;align-content:start}
 .door h3{font-size:22px}
@@ -855,14 +874,20 @@ const CASES = [
       ["Buy","Make it easy to say yes","A fixed-fee pilot on three to five properties, timed to a budget meeting or insurance renewal.","Start with a few properties and bring a prioritized improvement plan to your next budget review."],
       ["Post-purchase","Earn the renewal and referrals","Account reviews before renewals, case studies, and referral asks once customers see results.","Keep your mitigation plan current for the next capital planning cycle."]
      ],
-     after:["Our 90-day goal:"],
-     stats:[["~50","discovery calls"],["6–8","qualified opportunities"],["1–3","paid pilots"]],
      slides:[["images/resilus-campaign.jpg","Launch campaign: From risk to action"],["images/resilus-90-day-plan.jpg","90-day launch plan: awareness, consideration, conversion"]]},
-    {title:"Reflecting on our process",
-     quote:"The most eager buyers aren’t always the most profitable.",
-     paras:["Small landlords feel the pain most, but they buy after a loss and may leave once a grant comes through. Large institutions pay more but already have providers and long procurement cycles. Mid-sized operators sit in between: they plan capital every year, so Resilus can become a recurring expense.","Focusing on one region also kept the plan simple: one set of hazards, one vendor network, one set of funding programs, and one referral network. Once that works, we’d expand along the coast and into other hurricane states."],
-     subhead:"What we’d validate next", tile:true,
-     bullets:["Test our customer insight with owner interviews before scaling outreach","Check whether Resilus saves the roughly 12 staff hours per property a year it needs to pay for itself at $1,200 a property","Track how many paid pilots convert to annual subscriptions, our clearest signal of willingness to pay"]}
+    {title:"Measuring success",
+     paras:["We set a 90-day goal and a monthly scorecard for each channel, moving from awareness in month one to conversion in month three. Each month, we’d compare channels on meetings, pilots, and the number of touches it takes to win a pilot, then shift effort to whatever produces pilots most efficiently."],
+     goal:[["~50","discovery calls"],["6–8","qualified opportunities"],["1–3","paid pilots"],["1–3","active referral partners"]],
+     score:{months:[["Month 1","Awareness"],["Month 2","Consideration"],["Month 3","Conversion"]],
+      rows:[
+       ["Events and associations","Primary","Meetings attended, owner conversations, discovery calls",["2 local chapter meetings","5 discovery calls"],["1 owner roundtable","7 discovery calls"],["Conference follow-ups","8 discovery calls"]],
+       ["LinkedIn","Primary digital","Posts, connections accepted, discovery calls",["8 founder posts","3 discovery calls"],["8 posts + Sales Navigator outreach","4 discovery calls"],["8 posts","5 discovery calls"]],
+       ["Email","Secondary digital","Replies, demos booked from the 6-touch sequence",["Launch 6-touch sequence","2 discovery calls"],["Follow-ups timed to renewals","4 discovery calls"],["Book demos","4 discovery calls"]],
+       ["Partners and referrers","In parallel","Active referrers, referred calls, pilots",["Recruit brokers and lenders","1 discovery call"],["1 active referrer","3 discovery calls"],["1–3 active referrers","4 discovery calls"]]
+      ],
+      totals:[["11 calls","Build the pipeline"],["18 calls · 3 opportunities","First pilot proposal"],["21 calls · 6–8 opportunities","1–3 paid pilots"]]},
+     subhead:"Beyond the funnel", tile:true,
+     bullets:["Each pilot should save the roughly 12 staff hours per property a year that Resilus needs to pay for itself at $1,200 a property","Pilot-to-subscription conversion is our clearest signal of willingness to pay","Pilots should help owners advance a project for approval at their next budget review"]}
    ],
   }
 ];
@@ -1023,6 +1048,13 @@ const journeyHTML=()=>`<div class="rj" role="group" aria-label="Resilus customer
     ${JSTEPS.map(([ph,ic,t,q,tag],i)=>`<div class="rj-card ${ph}${i===5?" last":""}" style="grid-column:${i+1}"><span class="rj-ic">${jIco(ic)}</span><b>${esc(t)}</b><span class="rj-q">“${esc(q)}”</span><span class="rj-m">${esc(ph)} · ${esc(tag)}</span></div>`).join("")}
     <span class="rj-tag" style="grid-column:1">${jIco("pin")}Discovery</span><span class="rj-tag" style="grid-column:2">${jIco("wrench")}Mitigation</span><span class="rj-tag none" style="grid-column:3">No tools during the event</span><span class="rj-tag" style="grid-column:4/7">${jIco("clip")}Recovery</span>
   </div></div>`;
+const scoreHTML=st=>`<div class="sc">
+  <div class="sc-goal"><span class="sc-gl">Day 90 goal</span>${st.goal.map(([n,l],i)=>`${i?'<span class="sc-arr">→</span>':""}<span class="sc-g"><b>${esc(n)}</b>${esc(l)}</span>`).join("")}</div>
+  <div class="sc-table" role="table" aria-label="Monthly success scorecard by channel">
+    <div class="sc-row sc-hd" role="row"><span role="columnheader">Channel</span>${st.score.months.map(([m,ph],i)=>`<span role="columnheader" class="sc-m m${i}"><b>${esc(m)}</b>${esc(ph)}</span>`).join("")}</div>
+    ${st.score.rows.map(([ch,tier,track,...ms])=>`<div class="sc-row" role="row"><span role="rowheader" class="sc-ch"><em>${esc(tier)}</em><b>${esc(ch)}</b><small>Track: ${esc(track)}</small></span>${ms.map((c,i)=>`<span role="cell" class="sc-c"><i class="sc-ml">${esc(st.score.months[i][0])}</i>${esc(c[0])}<b>${esc(c[1])}</b></span>`).join("")}</div>`).join("")}
+    <div class="sc-row sc-tot" role="row"><span role="rowheader">Success looks like</span>${st.score.totals.map(([a,b],i)=>`<span role="cell"><i class="sc-ml">${esc(st.score.months[i][0])}</i><b>${esc(a)}</b>${esc(b)}</span>`).join("")}</div>
+  </div></div>`;
 const rich=t=>esc(t).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>");
 const storyHTML=c=>c.story.map((st,i)=>`<section class="story-step">
   <div class="step-head"><span class="step-num">${String(i+1).padStart(2,"0")}</span><h2>${esc(st.title)}</h2></div>
@@ -1030,6 +1062,7 @@ const storyHTML=c=>c.story.map((st,i)=>`<section class="story-step">
   ${st.timeline?`<ol class="tline">${st.timeline.map(([m,h,t,go],i)=>`<li${i===st.timeline.length-1?' class="now"':""}>${go!=null?`<button type="button" class="tl-go" data-go="${go}" aria-label="Go to section ${String(go+1).padStart(2,"0")}: ${esc(c.story[go].title)}">`:""}<span class="tl-dot"></span><span class="label">${esc(m)}</span><b>${esc(h)}</b><p>${esc(t)}</p>${go!=null?`<span class="tl-jump">Go to ${String(go+1).padStart(2,"0")} ${esc(c.story[go].title)} ↑</span></button>`:""}</li>`).join("")}</ol>`:""}
   ${st.quote?`<p class="learn-head">${esc(st.quote)}</p>`:""}
   ${(st.paras||[]).map(t=>`<p>${esc(t)}</p>`).join("")}
+  ${st.score?scoreHTML(st):""}
   ${st.concepts?`<div class="hand" data-case="${c.id}">${st.concepts.map((k,i)=>`<button type="button" class="pcard${k.chosen?" chosen":""}" style="--i:${i-(st.concepts.length-1)/2}" data-k="${i}" aria-label="Open ${esc(k.name)}"><span class="pcard-img"><img src="${k.img}" alt="" loading="lazy"></span><span class="pcard-body"><span class="label">${esc(k.kind)}${k.chosen?` · <b class="chosen-tag">Chosen</b>`:""}</span><b class="pcard-name">${esc(k.name)}</b></span></button>`).join("")}</div><p class="hand-hint">Pick a card for a closer look.</p>`:""}
   ${st.quad?`<div class="quad"><div class="q-y"><b>${esc(st.quad.y[0])}</b><span>${esc(st.quad.y[1])}</span></div><div class="q-plot"><span class="q-hl"></span><span class="q-h">High</span><span class="q-l">Low</span>${st.quad.dots.map(([n,t,x,y,me])=>`<button type="button" class="q-dot${me?" me":""} ${x>60?"tr":x<40?"tl":"tc"} ${y>55?"tb":"ta"}" style="left:${x}%;bottom:${y}%" aria-label="${esc(n)}: ${esc(t)}"><i></i><span class="q-name">${esc(n)}</span><span class="q-tip"><b>${esc(n)}</b>${esc(t)}</span></button>`).join("")}</div><div class="q-x"><span>Low</span><span><b>${esc(st.quad.x[0])}</b><em>${esc(st.quad.x[1])}</em></span><span>High</span></div><p class="q-hint">Hover or tap a dot to see each competitor.</p></div>`:""}
   ${st.risks?`<ol class="diff risks">${st.risks.map(([h,t])=>`<li><b>${esc(h)}</b> ${esc(t)}</li>`).join("")}</ol>`:""}
