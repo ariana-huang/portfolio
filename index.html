@@ -353,7 +353,7 @@ button.knob:hover{transform:rotate(40deg)}
 .show-media.shots .floater{top:auto;right:auto;bottom:clamp(14px,2.4vw,22px);left:clamp(14px,2.4vw,22px)}
 .window.tablet{border:0;padding:clamp(4px,.6vw,7px);background:#141418;border-radius:clamp(12px,1.4vw,18px);box-shadow:0 0 0 1px rgba(255,255,255,.08) inset,0 30px 46px -18px rgba(20,20,30,.6)}
 .window.tablet img{border-radius:clamp(8px,1vw,12px)}
-.learn-head{font-family:var(--f-accent);font-style:italic;font-size:clamp(26px,3vw,34px);line-height:1.15;color:var(--accent);margin:0}
+.learn-head{font-family:var(--f-body);font-weight:600;font-size:clamp(22px,2.4vw,28px);line-height:1.3;letter-spacing:-.015em;color:var(--accent);margin:0}
 .learn-sub{font-size:18px;margin-top:6px}
 .richpic{margin:8px 0 0;display:grid;gap:8px;width:min(100vw - 32px,1080px)}
 .richpic img{display:block;width:100%;height:auto;border-radius:16px;background:#fff;border:1.5px solid var(--line)}
@@ -392,12 +392,12 @@ button.knob:hover{transform:rotate(40deg)}
 /* Story steps */
 .prose .story-step{gap:16px;padding-top:8px}
 .step-head{display:flex;align-items:baseline;gap:14px}
-.step-num{font-family:var(--f-accent);font-style:italic;font-size:clamp(34px,4vw,44px);line-height:1;color:var(--accent)}
+.step-num{font-family:var(--f-body);font-weight:600;font-size:clamp(26px,3vw,32px);line-height:1;color:var(--accent)}
 .step-head h2{font-size:clamp(26px,3vw,32px)}
 .story-step + .story-step{border-top:1px solid var(--line);padding-top:40px}
 .story-step .carousel{margin-top:8px}
 .callout{max-width:720px;border-radius:20px;padding:24px 28px;display:grid;gap:8px;border-left:5px solid var(--accent)}
-.callout p{margin:0;font-family:var(--f-accent);font-style:italic;font-size:clamp(24px,2.6vw,30px);line-height:1.25;color:var(--ink)}
+.callout p{margin:0;font-family:var(--f-body);font-weight:600;font-size:clamp(19px,2vw,22px);line-height:1.45;color:var(--ink)}
 /* Home doors */
 .door{text-decoration:none;display:grid;gap:10px;align-content:start}
 .door h3{font-size:22px}
@@ -587,7 +587,7 @@ const CASES = [
    highlights:[["20","interviews with students and young professionals"],["3","steps: set your preferences, rest your head, let your routine begin"]],
    tags:["Health tech"],
    setup:"In Cornell Tech’s Product Studio, my team asked how we might improve sleep. We interviewed 20 students and working professionals and heard the same thing: people know what they should do, but following through is the hard part. Screens follow them into bed, stress keeps their minds active even when they’re tired, and the people who sleep well tend to have consistent routines and comfortable spaces. Existing tools solve one piece at a time, so we designed for the whole transition from scrolling to sleep.",
-   did:["Researched the sleep industry and interviewed 20 students and working professionals to find what actually stands between them and better sleep","Defined the customer as bedtime scrollers, with a wedge of college students and early-career professionals","Shaped the concept into SleepPillow: one pillow with cooling, wave audio, gentle haptics and an app lock, with no wearable required","Designed the routine to start automatically when your head hits the pillow, so winding down doesn’t depend on remembering","Scored 20 hypotheses and picked the riskiest to test first: will people choose it, pay for it and keep using it","Modeled unit economics from existing components: a $129–$179 price and an estimated $24–$104 contribution per pillow before acquisition","Designed the landing page around a simple promise, “From screen time to dream time,” and built an interactive prototype of the companion app"],
+   did:["Researched the sleep industry and interviewed 20 students and working professionals to find what actually stands between them and better sleep","Defined the customer as bedtime scrollers, starting with college students and early-career professionals","Shaped the concept into SleepPillow: one pillow with cooling, wave audio, gentle haptics and an app lock, with no wearable required","Designed the routine to start automatically when your head hits the pillow, so winding down doesn’t depend on remembering","Scored 20 hypotheses and picked the riskiest to test first: will people choose it, pay for it and keep using it","Modeled unit economics from existing components: a $129–$179 price and an estimated $24–$104 contribution per pillow before acquisition","Designed the landing page around a simple promise, “From screen time to dream time,” and built an interactive prototype of the companion app"],
    results:[["7 of 12","chose the integrated routine over separate tools"],["5 of 20","kept a $149 deposit for 48 hours (3 of 20 at $179)"],["6 of 8","used the routine on 5 of the final 7 nights"]],
    map:{src:"images/sleeppillow-rich-picture.jpg",alt:"Rich picture: how might we improve sleep? A systems map of what affects sleep before bed, during sleep and after waking",
      text:"We started broad. Our rich picture mapped everything that shapes a night’s sleep: what happens before bed (doomscrolling, racing thoughts, caffeine, late-night work, irregular schedules), during sleep (noise, light, temperature, a snoring partner) and after waking (early alarms, pressure from school and work, late nights with friends). Around the sleeper sat everyone trying to help, from doctors and therapists to wearables, mattress companies and supplements, each with its own costs and gaps. The pattern that stood out was the hand-off before bed, where screens and a busy mind keep people from switching off."},
@@ -600,8 +600,8 @@ const CASES = [
      slides:[["images/sleeppillow-whiteboard.jpg","Our whiteboarding session: stakeholders and everything that shapes their sleep"],["images/sleeppillow-rich-picture.jpg","Rich picture: our whiteboard, expanded and digitized into a full systems view"],["images/sleep-health.jpg","Sleep is a public health problem, at scale"],["images/sleep-economy.jpg","Poor sleep is also an economic problem"],["images/sleep-generations.jpg","Two generations, two different sleep problems"],["images/sleep-market.jpg","The market: a $45–50B US sleep economy and fast-growing leaders"]]},
     {title:"Understanding our audience",
      paras:["We researched the sleep industry and interviewed 20 students and working professionals, ages 17 to 43, about what actually gets in the way of better sleep. Three patterns came up again and again:"],
-     bullets:["Screens follow us to bed. Phones and laptops were often the last thing people used before sleep.","Tired body, active mind. Stress from school, work and tomorrow’s tasks kept people from switching off.","Good sleep is designed. People who slept well had consistent routines and comfortable, darker, quieter spaces."],
-     after:["Secondary research backed up what we heard: screen use, stress and exercise all showed clear links to sleep quality. Meanwhile, existing products each solved one or two needs. App blockers, meditation apps and cooling pillows all help, but none of them handles the whole transition into sleep.","We focused on college students and young professionals who struggle with sleep, starting with a wedge of college students who scroll at bedtime."],
+     bullets:["**Screens follow us to bed.** Phones and laptops were often the last thing people used before sleep.","**Tired body, active mind.** Stress from school, work and tomorrow’s tasks kept people from switching off.","**Good sleep is designed.** People who slept well had consistent routines and comfortable, darker, quieter spaces."],
+     after:["Secondary research backed up what we heard: screen use, stress and exercise all showed clear links to sleep quality. Meanwhile, existing products each solved one or two needs. App blockers, meditation apps and cooling pillows all help, but none of them handles the whole transition into sleep.","We focused on college students and young professionals who struggle with sleep, starting with the sleep pain points of college students who scroll at bedtime and have heavier screen time."],
      stats:[["20","interviews, ages 17 to 43"],["3","patterns: screens in bed, an active mind, routines that work"]],
      slides:[["images/sp-heard.jpg","What we heard in 20 interviews"],["images/sp-data.jpg","Secondary research backs up what we heard"],["images/sp-exists.jpg","What exists today: every product solves only part of the problem"]]},
     {title:"Designing the solution",
@@ -754,12 +754,13 @@ const carouselHTML=(label,tint,slides)=>`<div class="carousel" tabindex="0" aria
     <span class="car-count" aria-live="polite">1 / ${slides.length}</span></div>
     <button class="car-btn" type="button" data-dir="1" aria-label="Next slide">→</button>
   </div></div>`;
+const rich=t=>esc(t).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>");
 const storyHTML=c=>c.story.map((st,i)=>`<section class="story-step">
   <div class="step-head"><span class="step-num">${String(i+1).padStart(2,"0")}</span><h2>${esc(st.title)}</h2></div>
   ${st.quote?`<p class="learn-head">${esc(st.quote)}</p>`:""}
   ${(st.paras||[]).map(t=>`<p>${esc(t)}</p>`).join("")}
   ${st.subhead?`<h3 class="learn-sub">${esc(st.subhead)}</h3>`:""}
-  ${st.bullets?`<ul>${st.bullets.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>`:""}
+  ${st.bullets?`<ul>${st.bullets.map(t=>`<li>${rich(t)}</li>`).join("")}</ul>`:""}
   ${st.callout?`${st.stats?`<div class="results">${st.stats.map(([n,l])=>`<div class="t-${c.tint}"><span class="n">${esc(n)}</span><span class="l">${esc(l)}</span></div>`).join("")}</div>`:""}${(st.after||[]).map(t=>`<p>${esc(t)}</p>`).join("")}<div class="callout t-${c.tint}"><span class="label">${esc(st.callout[0])}</span><p>${esc(st.callout[1])}</p></div>`:`${(st.after||[]).map(t=>`<p>${esc(t)}</p>`).join("")}
   ${st.stats?`<div class="results">${st.stats.map(([n,l])=>`<div class="t-${c.tint}"><span class="n">${esc(n)}</span><span class="l">${esc(l)}</span></div>`).join("")}</div>`:""}`}
   ${st.cta&&c.link?`<div class="row"><a class="btn solid" href="${c.link[1]}" target="_blank" rel="noopener">${esc(c.link[0])} ↗</a></div>`:""}
