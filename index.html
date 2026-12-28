@@ -433,6 +433,14 @@ button.knob:hover{transform:rotate(40deg)}
 .features li::before{content:counter(f);position:absolute;left:16px;top:16px;width:34px;height:34px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;display:grid;place-items:center;font-size:16px}
 .features li b{font-size:17px}
 .features li p{margin:0;font-size:15px;color:var(--muted)}
+/* Embedded prototype */
+.proto{display:grid;gap:16px;justify-items:start;width:min(calc(100vw - 32px),1000px);margin-top:8px}
+.proto-copy{display:grid;gap:8px;max-width:720px}
+.proto-copy h3{margin:0;font-size:clamp(22px,2.4vw,28px)}
+.proto-copy p{margin:0}
+.proto-window{display:block;width:100%}
+.proto-window iframe{display:block;width:100%;height:min(820px,calc(100vh - 120px));min-height:640px;border:0;background:#f4f2ff}
+@media (max-width:620px){.proto-window iframe{height:720px;min-height:0}}
 /* Home doors */
 .door{text-decoration:none;display:grid;gap:10px;align-content:start}
 .door h3{font-size:22px}
@@ -831,7 +839,7 @@ const storyHTML=c=>c.story.map((st,i)=>`<section class="story-step">
   ${st.bullets?`<ul>${st.bullets.map(t=>`<li>${rich(t)}</li>`).join("")}</ul>`:""}
   ${st.statsFirst?`${st.stats?`<div class="results">${st.stats.map(([n,l])=>`<div class="t-${c.tint}"><span class="n">${esc(n)}</span><span class="l">${esc(l)}</span></div>`).join("")}</div>`:""}${(st.after||[]).map(t=>`<p>${esc(t)}</p>`).join("")}`:`${(st.after||[]).map(t=>`<p>${esc(t)}</p>`).join("")}
   ${st.stats?`<div class="results">${st.stats.map(([n,l])=>`<div class="t-${c.tint}"><span class="n">${esc(n)}</span><span class="l">${esc(l)}</span></div>`).join("")}</div>`:""}`}
-  ${st.cta&&c.link?`<div class="row"><a class="btn solid" href="${c.link[1]}" target="_blank" rel="noopener">${esc(c.link[0])} ↗</a></div>`:""}
+  ${st.cta&&c.link?`<div class="proto"><div class="proto-copy"><span class="label">Try the prototype</span><h3>Wind down with SleepPillow</h3><p>This is the companion app we built and tested. Tap around inside the phone to start a wind-down, change tonight’s settings, and explore the routine. The pillow hardware is simulated.</p></div><div class="window real proto-window"><span class="chrome"><span class="lights"><i></i><i></i><i></i></span><span class="urlbar"><svg viewBox="0 0 12 14" aria-hidden="true"><rect x="1.5" y="6" width="9" height="7" rx="1.5" fill="currentColor"/><path d="M3.5 6V4.5a2.5 2.5 0 0 1 5 0V6" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>${esc(c.link[1].replace(/^https?:\/\//,""))}</span><span class="chrome-pad"></span></span><iframe src="${c.link[1]}" title="SleepPillow app prototype" loading="lazy" allow="autoplay; fullscreen"></iframe></div><a class="btn" href="${c.link[1]}" target="_blank" rel="noopener">Open in a new tab ↗</a></div>`:""}
   ${st.slides?carouselHTML(c.name+": "+st.title,c.tint,st.slides):""}
 </section>`).join("");
 function caseView(id){
