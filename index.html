@@ -458,6 +458,8 @@ button.knob:hover{transform:rotate(40deg)}
 .diff li::before{content:counter(d);position:absolute;left:0;top:-1px;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;font-size:14px;display:grid;place-items:center}
 .head-facts{max-width:720px;margin-top:4px}.head-facts>div{align-content:start}
 @media (min-width:621px){.head-facts{grid-template-columns:max-content 1fr 1fr;width:max-content;min-width:min(100%,720px);max-width:100%}.head-facts b{white-space:nowrap}}
+.exec{max-width:720px;display:grid;gap:6px;padding:4px 0 0 18px;border-left:3px solid var(--accent)}
+.exec p{margin:0;font-size:clamp(17px,1.6vw,19px);line-height:1.55;color:var(--ink)}
 /* Home doors */
 .door{text-decoration:none;display:grid;gap:10px;align-content:start}
 .door h3{font-size:22px}
@@ -640,12 +642,13 @@ const CASES = [
    did:["Generated $615K in ARR in Q4 2021, beating lead generation targets by 140%","Uncovered customers’ goals, decision makers, and blockers, then routed them to the right resources","Built playbooks and pitch decks for the Demand Gen team","Secured 10+ co-sell opportunities through negotiation and partnership","As a demand gen sales intern (2019–2020), sourced and engaged 300+ customer prospects"],
    results:[["$615K","ARR in Q4 2021"],["140%","of lead generation target"],["10+","co-sell opportunities"]]},
   {id:"sleeppillow", kind:"project", tint:"lilac", name:"SleepPillow", hook:"How might we improve sleep?",
-   stat:"Product Studio", role:"Product Studio team member", when:"Fall 2026", where:"Cornell Tech Product Studio",
+   stat:"Product Studio", role:"Business & Go-to-Market Lead", when:"Fall 2026", where:"Cornell Tech Product Studio",
    link:["Try the app prototype","https://sleeppillow.vercel.app/app"], domain:"sleeppillow.vercel.app", noCover:true, facts:[["Role","Business & Go-to-Market Lead"],["Duration","4 months"],["Where","Cornell Tech"]], problem:["Our problem statement","One moment kept standing out: the hand-off before bed, where screens and a busy mind keep people from switching off."],
    shots:[["images/sleeppillow-site.jpg","SleepPillow landing page: From screen time to dream time"],["images/sleeppillow-app.jpg","SleepPillow app: wind-down timer, tonight’s settings, and soundscapes"],["images/sleeppillow-problem.jpg","Customer problem: we know how to sleep better, we struggle to do it"],["images/sleeppillow-experiments.jpg","Maker Day 3: three simple tests built on real user actions"],["images/sleeppillow-evidence.jpg","Demo Day evidence: all three experiments hit their targets"]],
    summary:"Students and young professionals know how to sleep better, but screens follow them to bed and a busy mind keeps them up. Today’s fixes, like app blockers, meditation apps, and cooling pillows, each solve one piece. SleepPillow turns the whole wind-down into one routine that starts on its own: lie down, and the pillow begins cooling, calming audio and gentle haptics while locking distracting apps.",
-   highlights:[["20","interviews with students and young professionals"],["3","steps: set your preferences, rest your head, let your routine begin"]],
-   tags:["Health tech"],
+   highlights:[["20","interviews with students and young professionals"],["1","call: don’t build the hardware"]],
+   tags:["Health tech","Product strategy","Cross-functional leadership"],
+   exec:"I led business and go-to-market strategy for a three-person team of an MBA, a health tech student, and a CS student, from customer discovery through pricing tests. When the evidence showed people wanted the routine, not the pillow, I recommended we not build the hardware.",
    setup:"In Cornell Tech’s Product Studio, my team asked how we might improve sleep. We interviewed 20 students and working professionals and heard the same thing: people know what they should do, but following through is the hard part. Screens follow them into bed, stress keeps their minds active even when they’re tired, and the people who sleep well tend to have consistent routines and comfortable spaces. Existing tools solve one piece at a time, so we designed for the whole transition from scrolling to sleep.",
    did:["Researched the sleep industry and interviewed 20 students and working professionals to find what actually stands between them and better sleep","Defined the customer as bedtime scrollers, starting with college students and early-career professionals","Shaped the concept into SleepPillow: one pillow with cooling, wave audio, gentle haptics, and an app lock, with no wearable required","Designed the routine to start automatically when your head hits the pillow, so winding down doesn’t depend on remembering","Scored 20 hypotheses and picked the riskiest to test first: will people choose it, pay for it, and keep using it","Modeled unit economics from existing components: a $129–$179 price and an estimated $24–$104 contribution per pillow before acquisition","Designed the landing page around a simple promise, “From screen time to dream time,” and built an interactive prototype of the companion app"],
    results:[["7 of 12","chose the integrated routine over separate tools"],["5 of 20","kept a $149 deposit for 48 hours (3 of 20 at $179)"],["6 of 8","used the routine on 5 of the final 7 nights"]],
@@ -702,10 +705,11 @@ const CASES = [
    stat:"Go-to-market", role:"Go-to-market team member (team of 5)", when:"Fall 2026", where:"Cornell Tech", domain:"resilus.ai",
    shots:[["images/resilus-campaign.jpg","Launch campaign slide: From risk to action"],["images/resilus-workspace.jpg","Resilus workspace: portfolio overview and financial recovery application"],["images/resilus-journey.jpg","Customer journey: before, during, and after a disaster"],["images/resilus-90-day-plan.jpg","90-day launch plan: awareness, consideration, conversion"]],
    summary:"Resilus is an AI-powered platform that helps property owners protect their buildings before a disaster and fund their recovery after one. On a five-person team, I built its go-to-market strategy: who to sell to first, how to stand out, and how to reach them.",
-   highlights:[["5–30","properties per owner: our Tampa Bay launch wedge"],["$6K","annual subscription we priced for up to 5 properties"]],
-   tags:["Climate & disaster recovery tech"],
+   highlights:[["5–30","properties per owner: our Tampa Bay launch focus"],["$6K","annual subscription we priced for up to 5 properties"]],
+   tags:["Climate tech","GTM strategy","Market entry"],
+   exec:"I led the marketing launch plan for an AI climate-resilience platform: who to sell to first, how to stand out against established competitors, and a 90-day plan to reach them.",
    setup:"Billion-dollar weather disasters now hit the U.S. more than ten times a year. Property owners can measure their risk, but acting on it means piecing together risk reports, contractor quotes, and funding options across consultants and spreadsheets. Resilus closes that gap, and our job was to plan how it goes to market.",
-   did:["Split the market into three segments (mid-sized multifamily owners, institutional owners and REITs, and small independent landlords) and mapped how each one buys","Picked a narrow launch wedge: professionally managed multifamily owners with 5 to 30 properties in Tampa Bay and Southwest Florida, where Hurricanes Helene and Milton hit in 2024","Mapped the competition, from Jupiter Intelligence and First Street to RockRose Risk and Hagerty Consulting, on a perceptual map","Wrote the positioning statement and brand ladder: turn hurricane and flood exposure into financially informed improvement plans","Planned founder-led channels: local industry events first, then LinkedIn, targeted email, and broker and lender referrals","Priced a $3,000 pilot for 3 to 5 properties leading into a $6,000 annual subscription","Built the “From Risk to Action” launch campaign and a 90-day plan: about 50 discovery calls, 6 to 8 qualified opportunities, and 1 to 3 paid pilots"],
+   did:["Split the market into three segments (mid-sized multifamily owners, institutional owners and REITs, and small independent landlords) and mapped how each one buys","Picked a narrow launch market: professionally managed multifamily owners with 5 to 30 properties in Tampa Bay and Southwest Florida, where Hurricanes Helene and Milton hit in 2024","Mapped the competition, from Jupiter Intelligence and First Street to RockRose Risk and Hagerty Consulting, on a perceptual map","Wrote the positioning statement and brand ladder: turn hurricane and flood exposure into financially informed improvement plans","Planned founder-led channels: local industry events first, then LinkedIn, targeted email, and broker and lender referrals","Priced a $3,000 pilot for 3 to 5 properties leading into a $6,000 annual subscription","Built the “From Risk to Action” launch campaign and a 90-day plan: about 50 discovery calls, 6 to 8 qualified opportunities, and 1 to 3 paid pilots"],
    results:[]}
 ];
 
@@ -871,10 +875,11 @@ function caseView(id){
       <div style="display:grid;gap:16px"><span class="label">${esc(c.name)}</span><h1>${esc(c.hook)}</h1>
         <div class="tags">${c.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>
         ${c.problem?`<div class="callout t-${c.tint}"><span class="label">${esc(c.problem[0])}</span><p>${esc(c.problem[1])}</p></div>`:""}
-        ${c.facts?`<div class="facts head-facts">${c.facts.map(([l,v])=>`<div><span class="label">${esc(l)}</span><b>${esc(v)}</b></div>`).join("")}</div>`:""}</div>
+        ${c.facts?`<div class="facts head-facts">${c.facts.map(([l,v])=>`<div><span class="label">${esc(l)}</span><b>${esc(v)}</b></div>`).join("")}</div>`:""}
+        ${c.exec&&c.facts?`<div class="exec"><span class="label">Executive summary</span><p>${esc(c.exec)}</p></div>`:""}</div>
       ${c.noCover?"":`<div class="cover t-${c.tint}">${c.shots?`<img src="${c.shots[1]?c.shots[1][0]:c.shots[0][0]}" alt="${esc((c.shots[1]||c.shots[0])[1])}">`:coverHTML(c)}</div>`}
     </header>
-    ${c.story?"":`<div class="facts"><div><span class="label">Role</span><b>${esc(c.role)}</b></div><div><span class="label">When</span><b>${esc(c.when)}</b></div><div><span class="label">Where</span><b>${orgLink(c,esc(c.where))}</b></div></div>`}
+    ${c.story?"":`<div class="facts"><div><span class="label">Role</span><b>${esc(c.role)}</b></div><div><span class="label">When</span><b>${esc(c.when)}</b></div><div><span class="label">Where</span><b>${orgLink(c,esc(c.where))}</b></div></div>${c.exec?`<div class="exec"><span class="label">Executive summary</span><p>${esc(c.exec)}</p></div>`:""}`}
     ${c.link&&!c.story?`<div class="row"><a class="btn solid" href="${c.link[1]}" target="_blank" rel="noopener">${esc(c.link[0])} ↗</a></div>`:""}
     <div class="prose">
 ${c.story?storyHTML(c):`
