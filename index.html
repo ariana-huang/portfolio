@@ -462,6 +462,25 @@ button.knob:hover{transform:rotate(40deg)}
 .exec p{margin:0;font-size:clamp(17px,1.6vw,19px);line-height:1.55;color:var(--ink)}
 .mine{max-width:720px;margin:0!important;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px;font-weight:500;color:var(--ink)}
 .mine .label{background:var(--accent);color:#fff;border-radius:999px;padding:3px 10px;font-size:11px}
+.risks li b{font-weight:600}
+.flips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;width:min(calc(100vw - 32px),1000px)}
+@media (max-width:860px){.flips{grid-template-columns:1fr}}
+.flip{all:unset;cursor:pointer;perspective:1200px;display:block;border-radius:20px}
+.flip:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.flip-in{display:grid;transition:transform .6s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d;min-height:250px}
+@media (hover:hover){.flip:hover .flip-in{transform:rotateY(180deg)}}
+.flip.flipped .flip-in{transform:rotateY(180deg)}
+.face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:20px;padding:22px 22px 20px;display:flex;flex-direction:column;gap:8px}
+.ffront{background:var(--bg);border:1.5px solid var(--line)}
+.fback{background:var(--accent);color:#fff;transform:rotateY(180deg);justify-content:center}
+.fq{font-size:20px;line-height:1.25;color:var(--ink)}
+.ft{font-size:15px;line-height:1.5;color:var(--muted)}
+.fhint{margin-top:auto;font-size:13px;font-weight:600;color:var(--accent)}
+.ok-tag{align-self:flex-start;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:rgba(255,255,255,.2);padding:4px 10px;border-radius:999px}
+.fn{font-size:46px;font-weight:700;line-height:1;letter-spacing:-.02em}
+.fr{font-size:16px;line-height:1.4;opacity:.95}
+.fs{font-size:14px;line-height:1.5;opacity:.85;border-top:1px solid rgba(255,255,255,.3);padding-top:10px;margin-top:4px}
+@media (prefers-reduced-motion:reduce){.flip-in{transition:none}}
 /* Home doors */
 .door{text-decoration:none;display:grid;gap:10px;align-content:start}
 .door h3{font-size:22px}
@@ -686,11 +705,16 @@ const CASES = [
      ],
      cta:true},
     {title:"Testing our product", mine:"Mapped our assumptions to decide what we had to test first.",
-     paras:["We listed what had to be true for SleepPillow to work and tested the three riskiest assumptions: will people choose it, pay for it, and keep using it? Each test measured real commitments against a target set in advance."],
-     bullets:["**Preference:** 12 people chose between the integrated routine and separate tools.","**Payment:** 40 people saw a $149 or $179 price and could hold a spot with a refundable $10 deposit.","**Continued use:** 8 people tried both options for three nights each, then chose freely for 14 nights."],
-     stats:[["7 of 12","chose the integrated routine over separate tools"],["5 of 20","kept a $149 deposit for 48 hours (3 of 20 at $179)"],["6 of 8","used the routine on 5 of the final 7 nights"]],
-     after:["All three tests hit their targets."],
-     slides:[["images/sp-risks.jpg","Our riskiest assumptions: what must be true for SleepPillow to work"],["images/sleeppillow-experiments.jpg","Three tests built on real user actions"]]},
+     paras:["We listed what had to be true for SleepPillow to work. These were the three riskiest assumptions:"],
+     risks:[["Will people choose it?","They prefer the integrated routine over separate tools."],["Will people pay for it?","They make a real reservation at our price."],["Will people keep using it?","They stick with the routine after the novelty fades."]],
+     expLabel:"Our experiments",
+     expIntro:"Each test measured real commitments against a target set in advance. Hover or tap a card to see the result.",
+     experiments:[
+      {kind:"Preference",q:"Will they choose it?",test:"12 people chose between the integrated routine and separate tools.",n:"7 of 12",r:"chose the integrated routine",said:"Users said it felt simpler and easier to stick with."},
+      {kind:"Payment",q:"Will they pay for it?",test:"40 people saw a $149 or $179 price and could hold a spot with a refundable $10 deposit for 48 hours.",n:"5 of 20",r:"left a deposit at $149 (3 of 20 at $179)",said:"Users saw clear value, especially at the lower price."},
+      {kind:"Continued use",q:"Will they keep using it?",test:"8 people tried both options for three nights each, then chose freely for 14 nights.",n:"6 of 8",r:"used the routine on 5 of the final 7 nights",said:"Participants described the routine as calming and repeatable."}
+     ],
+     after:["All three tests hit their targets."]},
     {title:"Reflecting on our process", mine:"Made the case for why the product would not succeed.",
      timeline:[["September","Research","20 interviews, secondary research, and a whiteboard of everything that shapes sleep."],["October","Design","Explored three concepts, chose SleepPillow, and built the landing page and prototype."],["November","Test","Tested choice, payment, and continued use with real users."],["December","Reflect","Presented the full project to Cornell professors and industry advisors, and decided what to do next."]],
      quote:"People wanted the routine, not the pillow.",
@@ -770,6 +794,9 @@ function bindCarousel(){
     let t;track.addEventListener("scroll",()=>{clearTimeout(t);t=setTimeout(sync,60)},{passive:true});
     sync();
   });
+}
+function bindFlips(){
+  document.querySelectorAll(".flip").forEach(b=>b.addEventListener("click",()=>{const on=b.classList.toggle("flipped");b.setAttribute("aria-pressed",on);}));
 }
 function bindHand(){
   document.querySelectorAll(".hand").forEach(hand=>{
@@ -857,6 +884,8 @@ const storyHTML=c=>c.story.map((st,i)=>`<section class="story-step">
   ${st.quote?`<p class="learn-head">${esc(st.quote)}</p>`:""}
   ${(st.paras||[]).map(t=>`<p>${esc(t)}</p>`).join("")}
   ${st.concepts?`<div class="hand" data-case="${c.id}">${st.concepts.map((k,i)=>`<button type="button" class="pcard${k.chosen?" chosen":""}" style="--i:${i-(st.concepts.length-1)/2}" data-k="${i}" aria-label="Open ${esc(k.name)}"><span class="pcard-img"><img src="${k.img}" alt="" loading="lazy"></span><span class="pcard-body"><span class="label">${esc(k.kind)}${k.chosen?` · <b class="chosen-tag">Chosen</b>`:""}</span><b class="pcard-name">${esc(k.name)}</b></span></button>`).join("")}</div><p class="hand-hint">Pick a card for a closer look.</p>`:""}
+  ${st.risks?`<ol class="diff risks">${st.risks.map(([h,t])=>`<li><b>${esc(h)}</b> ${esc(t)}</li>`).join("")}</ol>`:""}
+  ${st.experiments?`<span class="label feat-label">${esc(st.expLabel)}</span><p>${esc(st.expIntro)}</p><div class="flips">${st.experiments.map((x,i)=>`<button type="button" class="flip" aria-pressed="false" aria-label="${esc(x.kind)} experiment. Show result"><span class="flip-in"><span class="face ffront"><span class="label">Experiment ${i+1} · ${esc(x.kind)}</span><b class="fq">${esc(x.q)}</b><span class="ft">${esc(x.test)}</span><span class="fhint">See result ↻</span></span><span class="face fback"><span class="ok-tag">✓ Target met</span><span class="fn">${esc(x.n)}</span><span class="fr">${esc(x.r)}</span><span class="fs">“${esc(x.said)}”</span></span></span></button>`).join("")}</div>`:""}
   ${(st.paras2||[]).map(t=>`<p>${esc(t)}</p>`).join("")}
   ${st.features?`<span class="label feat-label">${esc(st.featuresLabel||"")}</span><ol class="features">${st.features.map(([h,t])=>`<li><b>${esc(h)}</b><p>${esc(t)}</p></li>`).join("")}</ol>`:""}
   ${st.tile?`<div class="diff-tile t-${c.tint}"><h3 class="learn-sub">${esc(st.subhead)}</h3><ol class="diff">${st.bullets.map(t=>`<li>${rich(t)}</li>`).join("")}</ol></div>`:`${st.subhead?`<h3 class="learn-sub">${esc(st.subhead)}</h3>`:""}
@@ -1187,7 +1216,7 @@ function route(){
   if(VIEWS[h]){app.innerHTML=VIEWS[h]();page=h}
   else if(h.startsWith("case-")&&CASES.some(c=>"case-"+c.id===h)){const c=CASES.find(x=>"case-"+x.id===h);app.innerHTML=caseView(c.id);page=c.kind==="work"?"work":"projects"}
   else {app.innerHTML=aboutView();page="about"}
-  setNav(page); window.scrollTo(0,0); bindResume(); bindPath(); bindStack(); bindCarousel(); bindDecks(); bindHand();
+  setNav(page); window.scrollTo(0,0); bindResume(); bindPath(); bindStack(); bindCarousel(); bindDecks(); bindHand(); bindFlips();
 }
 function setNav(page){document.querySelectorAll("[data-nav]").forEach(a=>a.toggleAttribute("aria-current",false));const cur=document.querySelector(`[data-nav="${page}"]`);if(cur)cur.setAttribute("aria-current","page")}
 
