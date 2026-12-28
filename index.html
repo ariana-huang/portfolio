@@ -456,6 +456,7 @@ button.knob:hover{transform:rotate(40deg)}
 .diff{list-style:none;counter-reset:d;margin:0!important;padding:0;display:grid;gap:12px}
 .diff li{counter-increment:d;position:relative;padding-left:42px;line-height:1.5}
 .diff li::before{content:counter(d);position:absolute;left:0;top:-1px;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;font-size:14px;display:grid;place-items:center}
+.head-facts{max-width:720px;margin-top:4px}.head-facts>div{align-content:start}
 /* Home doors */
 .door{text-decoration:none;display:grid;gap:10px;align-content:start}
 .door h3{font-size:22px}
@@ -639,7 +640,7 @@ const CASES = [
    results:[["$615K","ARR in Q4 2021"],["140%","of lead generation target"],["10+","co-sell opportunities"]]},
   {id:"sleeppillow", kind:"project", tint:"lilac", name:"SleepPillow", hook:"How might we improve sleep?",
    stat:"Product Studio", role:"Product Studio team member", when:"Fall 2026", where:"Cornell Tech Product Studio",
-   link:["Try the app prototype","https://sleeppillow.vercel.app/app"], domain:"sleeppillow.vercel.app", noCover:true, problem:["Our problem statement","One moment kept standing out: the hand-off before bed, where screens and a busy mind keep people from switching off."],
+   link:["Try the app prototype","https://sleeppillow.vercel.app/app"], domain:"sleeppillow.vercel.app", noCover:true, facts:[["Role","Business & Market Lead; team of 3"],["Duration","4 months"],["Where","Cornell Tech"]], problem:["Our problem statement","One moment kept standing out: the hand-off before bed, where screens and a busy mind keep people from switching off."],
    shots:[["images/sleeppillow-site.jpg","SleepPillow landing page: From screen time to dream time"],["images/sleeppillow-app.jpg","SleepPillow app: wind-down timer, tonight’s settings, and soundscapes"],["images/sleeppillow-problem.jpg","Customer problem: we know how to sleep better, we struggle to do it"],["images/sleeppillow-experiments.jpg","Maker Day 3: three simple tests built on real user actions"],["images/sleeppillow-evidence.jpg","Demo Day evidence: all three experiments hit their targets"]],
    summary:"Students and young professionals know how to sleep better, but screens follow them to bed and a busy mind keeps them up. Today’s fixes, like app blockers, meditation apps, and cooling pillows, each solve one piece. SleepPillow turns the whole wind-down into one routine that starts on its own: lie down, and the pillow begins cooling, calming audio and gentle haptics while locking distracting apps.",
    highlights:[["20","interviews with students and young professionals"],["3","steps: set your preferences, rest your head, let your routine begin"]],
@@ -868,7 +869,8 @@ function caseView(id){
     <header class="case-head${c.noCover?" solo":""}">
       <div style="display:grid;gap:16px"><span class="label">${esc(c.name)}</span><h1>${esc(c.hook)}</h1>
         <div class="tags">${c.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>
-        ${c.problem?`<div class="callout t-${c.tint}"><span class="label">${esc(c.problem[0])}</span><p>${esc(c.problem[1])}</p></div>`:""}</div>
+        ${c.problem?`<div class="callout t-${c.tint}"><span class="label">${esc(c.problem[0])}</span><p>${esc(c.problem[1])}</p></div>`:""}
+        ${c.facts?`<div class="facts head-facts">${c.facts.map(([l,v])=>`<div><span class="label">${esc(l)}</span><b>${esc(v)}</b></div>`).join("")}</div>`:""}</div>
       ${c.noCover?"":`<div class="cover t-${c.tint}">${c.shots?`<img src="${c.shots[1]?c.shots[1][0]:c.shots[0][0]}" alt="${esc((c.shots[1]||c.shots[0])[1])}">`:coverHTML(c)}</div>`}
     </header>
     ${c.story?"":`<div class="facts"><div><span class="label">Role</span><b>${esc(c.role)}</b></div><div><span class="label">When</span><b>${esc(c.when)}</b></div><div><span class="label">Where</span><b>${orgLink(c,esc(c.where))}</b></div></div>`}
