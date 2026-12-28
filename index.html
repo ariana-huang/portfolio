@@ -544,6 +544,23 @@ button.knob:hover{transform:rotate(40deg)}
 .rj-tag svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .rj-tag.none{text-align:center;line-height:1.3;background:none;border:1.5px dashed #E9B79C;color:var(--ro);font-size:12px;font-weight:500}
 @media (max-width:760px){.rj-grid{grid-template-columns:1fr}.rj-ph,.rj-tag{display:none}.rj-card{grid-row:auto!important;grid-column:1!important;flex-direction:row;flex-wrap:wrap;text-align:left;align-items:center;column-gap:12px;padding:14px 16px}.rj-card b{flex:1}.rj-q{flex-basis:100%;padding-left:52px}.rj-m{display:block;flex-basis:100%;padding-left:52px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--rb)}.rj-card.during .rj-m{color:var(--ro)}.rj-card.last .rj-m{color:#C9D0FF}}
+.features li.has-ic{padding-left:70px}
+.features li.has-ic::before{display:none}
+.f-ic{position:absolute;left:16px;top:16px;width:38px;height:38px;border-radius:12px;background:var(--accent);display:grid;place-items:center}
+.f-ic svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.proc{list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;width:min(calc(100vw - 32px),1000px);counter-reset:none}
+.proc li{position:relative;display:flex;flex-direction:column;gap:8px;padding:0 18px 0 0}
+.pr-head{display:flex;align-items:center;gap:0;position:relative;margin-bottom:6px}
+.pr-head::after{content:"";position:absolute;left:0;right:6px;top:50%;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--accent),var(--sky))}
+.proc li:last-child .pr-head::after{display:none}
+.proc li:not(:last-child) .pr-head::before{content:"";position:absolute;right:-6px;top:50%;width:10px;height:10px;border-top:3px solid var(--accent);border-right:3px solid var(--accent);transform:translateY(-50%) rotate(45deg);opacity:.6}
+.pr-n{flex:none;width:36px;height:36px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;display:grid;place-items:center;position:relative;z-index:1;box-shadow:0 0 0 5px var(--bg)}
+.pr-k{position:relative;z-index:1;background:var(--bg);padding:0 8px 0 10px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.proc b{font-size:18px;line-height:1.25;color:var(--ink)}
+.pr-how{margin:0!important;font-size:14px;line-height:1.5;color:var(--muted)}
+.pr-msg{margin:6px 0 0!important;font-size:14px;line-height:1.5;color:var(--ink);font-weight:500;background:var(--sky);border-radius:14px;padding:12px 14px;flex:1}
+.proc li:last-child .pr-msg{background:var(--accent);color:#fff}
+@media (max-width:860px){.proc{grid-template-columns:1fr;gap:22px;padding-left:0}.proc li{padding:0 0 0 52px}.pr-head{position:static;margin:0}.pr-n{position:absolute;left:0;top:0}.pr-head::after,.proc li:not(:last-child) .pr-head::before{display:none}.proc li:not(:last-child)::after{content:"";position:absolute;left:17px;top:42px;bottom:-18px;width:3px;border-radius:3px;background:linear-gradient(180deg,var(--accent),var(--sky))}}
 /* Home doors */
 .door{text-decoration:none;display:grid;gap:10px;align-content:start}
 .door h3{font-size:22px}
@@ -807,14 +824,13 @@ const CASES = [
      slides:[["images/resilus-workspace.jpg","Resilus workspace: portfolio overview and financial recovery application"]]},
     {title:"Understanding our customers",
      paras:["We mapped three customer segments and how each one buys. These were working hypotheses to validate, not interview findings."],
-     featuresLabel:"Our customer priorities", leadFirst:true,
+     featuresLabel:"Our ICPs", leadFirst:true,
      features:[
       ["Multifamily asset managers · First priority","Risk and asset managers at regional investment firms and family offices with 5 to 30 apartment properties. They champion the purchase, and the CFO or owners approve it."],
       ["Institutional owners and REITs","Bigger contracts, but they already use established analytics providers and require long vendor reviews."],
       ["Small independent landlords","They feel the pain but tend to buy only after a loss and are price-sensitive. Better reached later through broker and lender partners."]
      ],
      after:["We chose to launch with professionally managed multifamily owners holding 5 to 30 properties in Tampa Bay and Southwest Florida. They own enough properties to grow with, plan capital and renew insurance every year, and sit in a tight local network of brokers, lenders, and owner associations.","Our customer insight, in their words: “Every renewal, our insurer and lender ask what we’ve done to protect our buildings. I need a defensible plan that shows which properties to fix first and how to pay for it.”"],
-     stats:[["3","customer segments mapped"],["5–30","properties per owner in our launch market"]],
      journey:true},
     {title:"Mapping the competition",
      paras:["Property resilience is a fragmented category. We mapped the alternatives on two dimensions: how deep their support goes, from risk information to scoped action, and how much of the lifecycle they cover, before and after a disaster."],
@@ -826,18 +842,18 @@ const CASES = [
      paras:["We planned a founder-led launch for a small, close-knit community where owners trust peers and advisors more than ads."],
      featuresLabel:"Channels and pricing",
      features:[
-      ["Industry events first","Local apartment associations, Urban Land Institute programs, and small owner roundtables, instead of costly booth sponsorships."],
-      ["LinkedIn and email","Twice-weekly founder posts and personal follow-ups timed to insurance renewals and capital planning."],
-      ["Partners and referrals","Insurance brokers, lenders, and property managers, each with a reason to recommend Resilus."],
-      ["A low-risk way to start","A $3,000 pilot for 3 to 5 properties, leading into a $6,000 annual subscription for up to five."]
+      ["Industry events first","Local apartment associations, Urban Land Institute programs, and small owner roundtables, instead of costly booth sponsorships.","people"],
+      ["LinkedIn and email","Twice-weekly founder posts and personal follow-ups timed to insurance renewals and capital planning.","mail"],
+      ["Partners and referrals","Insurance brokers, lenders, and property managers, each with a reason to recommend Resilus.","handshake"],
+      ["A low-risk way to start","A $3,000 pilot for 3 to 5 properties, leading into a $6,000 annual subscription for up to five.","tag"]
      ],
-     expAfter:true, expLabel:"Messaging by stage",
-     expIntro:"Our big idea was “From Risk to Action”: know what to protect, what to do, and how to pay for it. Hover or tap a stage to see its message.",
-     experiments:[
-      {kind:"Consider",q:"Reach owners before renewals",test:"Broker introductions, local associations, founder LinkedIn posts, and targeted email.",tag:"Message",hint:"See message ↻",r:"“Before your next capital meeting, know which buildings need attention and what to do first.”"},
-      {kind:"Evaluate",q:"Show the plan behind the numbers",test:"A live walkthrough and sample property plan for CFOs, owners, and property managers.",tag:"Message",hint:"See message ↻",r:"“See how a property’s exposure translates into a project your team can evaluate and budget for.”"},
-      {kind:"Buy",q:"Make it easy to say yes",test:"A fixed-fee pilot on three to five properties, timed to a budget meeting or insurance renewal.",tag:"Message",hint:"See message ↻",r:"“Start with a few properties and bring a prioritized improvement plan to your next budget review.”"},
-      {kind:"Post-purchase",q:"Earn the renewal and referrals",test:"Account reviews before renewals, case studies, and referral asks once customers see results.",tag:"Message",hint:"See message ↻",r:"“Keep your mitigation plan current for the next capital planning cycle.”"}
+     processLabel:"Messaging strategy",
+     processIntro:"Our big idea was “From Risk to Action”: know what to protect, what to do, and how to pay for it. Each stage of the buyer’s journey got its own message.",
+     process:[
+      ["Consider","Reach owners before renewals","Broker introductions, local associations, founder LinkedIn posts, and targeted email.","Before your next capital meeting, know which buildings need attention and what to do first."],
+      ["Evaluate","Show the plan behind the numbers","A live walkthrough and sample property plan for CFOs, owners, and property managers.","See how a property’s exposure translates into a project your team can evaluate and budget for."],
+      ["Buy","Make it easy to say yes","A fixed-fee pilot on three to five properties, timed to a budget meeting or insurance renewal.","Start with a few properties and bring a prioritized improvement plan to your next budget review."],
+      ["Post-purchase","Earn the renewal and referrals","Account reviews before renewals, case studies, and referral asks once customers see results.","Keep your mitigation plan current for the next capital planning cycle."]
      ],
      after:["Our 90-day goal:"],
      stats:[["~50","discovery calls"],["6–8","qualified opportunities"],["1–3","paid pilots"]],
@@ -997,11 +1013,11 @@ const carouselHTML=(label,tint,slides)=>`<div class="carousel${slides.length===1
     <button class="car-btn" type="button" data-dir="1" aria-label="Next slide">→</button>
   </div></div>`;
 const JI={"search": "<circle cx=\"11\" cy=\"11\" r=\"6\"/><path d=\"M20 20l-4.5-4.5M11 8v3M11 13.5h.01\"/>", "dollar": "<path d=\"M12 3v18M16.5 7.5c0-1.7-2-3-4.5-3s-4.5 1.3-4.5 3 2 2.6 4.5 3 4.5 1.3 4.5 3-2 3-4.5 3-4.5-1.3-4.5-3\"/>", "waves": "<path d=\"M3 8c2-1.5 4-1.5 6 0s4 1.5 6 0 4-1.5 6 0M3 12.5c2-1.5 4-1.5 6 0s4 1.5 6 0 4-1.5 6 0M3 17c2-1.5 4-1.5 6 0s4 1.5 6 0 4-1.5 6 0\"/>", "camera": "<path d=\"M4 8h3l2-2.5h6L17 8h3v11H4z\"/><circle cx=\"12\" cy=\"13\" r=\"3.2\"/>", "shield": "<path d=\"M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z\"/><path d=\"M9 12l2 2 4-4\"/>", "home": "<path d=\"M4 11l8-7 8 7v9H4z\"/><path d=\"M10 20v-5h4v5\"/>", "pin": "<path d=\"M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z\"/><circle cx=\"12\" cy=\"10\" r=\"2.2\"/>", "wrench": "<path d=\"M14.5 5.5a4 4 0 0 0 5 5L12 18l-3 3-3-3 3-3 7.5-7.5z\"/>", "clip": "<rect x=\"6\" y=\"4\" width=\"12\" height=\"17\" rx=\"2\"/><path d=\"M9 4h6v3H9zM9 12l2 2 4-4\"/>", "bldg": "<rect x=\"6\" y=\"3\" width=\"12\" height=\"18\" rx=\"1\"/><path d=\"M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2M11 21v-3h2v3\"/>"};
+const FI={"people": "<circle cx=\"9\" cy=\"8\" r=\"3\"/><path d=\"M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6\"/><circle cx=\"17\" cy=\"9\" r=\"2.5\"/><path d=\"M16 14c2.8 0 5 2.2 5 5\"/>", "mail": "<rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"/><path d=\"M3 7l9 6 9-6\"/>", "handshake": "<path d=\"M3 12l4-4 4 2 3-2 3 1 4 3\"/><path d=\"M7 8l-4 4 6 6 2-2 2 2 2-2 2 2 3-3-4-4\"/><path d=\"M11 16l-2-2M13 14l-2-2\"/>", "tag": "<path d=\"M3 12V4h8l10 10-8 8z\"/><circle cx=\"7.5\" cy=\"8.5\" r=\"1.5\"/>"};
 const jIco=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${JI[k]}</svg>`;
 const JSTEPS=[["before","search","Spot the risk","Which building is most exposed?","Discovery","pin"],["before","dollar","Select risk solution","How do I pay for this upgrade?","Mitigation","wrench"],["during","waves","Flood hits","Where are all our documents?","No tools during the event",""],["after","camera","Log the damage","Do I have to send this again?","Recovery","clip"],["after","shield","Secure your financial support","What won’t insurance cover?","Recovery","clip"],["after","home","Rebuild","When can our units reopen?","Recovery","clip"]];
 const journeyHTML=()=>`<div class="rj" role="group" aria-label="Resilus customer journey">
-  <div class="rj-top"><b class="rj-title">Our customer journey</b><span class="rj-sub">One property record, from planning to recovery.</span>
-  <span class="rj-who"><span class="rj-ic">${jIco("bldg")}</span><span><em>Primary customer:</em> Multifamily asset managers</span></span></div>
+  <div class="rj-top"><b class="rj-title">Our customer journey</b></div>
   <div class="rj-grid">
     <span class="rj-ph before" style="grid-column:1/3">Before</span><span class="rj-ph during" style="grid-column:3/4">During</span><span class="rj-ph after" style="grid-column:4/7">After</span>
     ${JSTEPS.map(([ph,ic,t,q,tag],i)=>`<div class="rj-card ${ph}${i===5?" last":""}" style="grid-column:${i+1}"><span class="rj-ic">${jIco(ic)}</span><b>${esc(t)}</b><span class="rj-q">“${esc(q)}”</span><span class="rj-m">${esc(ph)} · ${esc(tag)}</span></div>`).join("")}
@@ -1019,7 +1035,8 @@ const storyHTML=c=>c.story.map((st,i)=>`<section class="story-step">
   ${st.risks?`<ol class="diff risks">${st.risks.map(([h,t])=>`<li><b>${esc(h)}</b> ${esc(t)}</li>`).join("")}</ol>`:""}
   ${st.experiments&&!st.expAfter?`<span class="label feat-label">${esc(st.expLabel)}</span><p>${esc(st.expIntro)}</p><div class="flips">${st.experiments.map((x,i)=>`<button type="button" class="flip" aria-pressed="false" aria-label="${esc(x.kind)}. ${x.tag?"Show message":"Show result"}"><span class="flip-in"><span class="face ffront"><span class="label">${x.tag?`${String(i+1).padStart(2,"0")} · `:`Experiment ${i+1} · `}${esc(x.kind)}</span><b class="fq">${esc(x.q)}</b><span class="ft">${esc(x.test)}</span><span class="fhint">${esc(x.hint||"See result ↻")}</span></span><span class="face fback"><span class="ok-tag">${esc(x.tag||"✓ Target met")}</span>${x.n?`<span class="fn">${esc(x.n)}</span>`:""}<span class="fr${x.n?"":" big"}">${esc(x.r)}</span>${x.said?`<span class="fs">“${esc(x.said)}”</span>`:""}</span></span></button>`).join("")}</div>`:""}
   ${(st.paras2||[]).map(t=>`<p>${esc(t)}</p>`).join("")}
-  ${st.features?`<span class="label feat-label">${esc(st.featuresLabel||"")}</span><ol class="features${st.leadFirst?" lead":""}">${st.features.map(([h,t])=>`<li><b>${esc(h)}</b><p>${esc(t)}</p></li>`).join("")}</ol>`:""}
+  ${st.features?`<span class="label feat-label">${esc(st.featuresLabel||"")}</span><ol class="features${st.leadFirst?" lead":""}">${st.features.map(([h,t,ic])=>`<li${ic?' class="has-ic"':""}>${ic?`<span class="f-ic"><svg viewBox="0 0 24 24" aria-hidden="true">${FI[ic]}</svg></span>`:""}<b>${esc(h)}</b><p>${esc(t)}</p></li>`).join("")}</ol>`:""}
+  ${st.process?`<span class="label feat-label">${esc(st.processLabel)}</span><p>${esc(st.processIntro)}</p><ol class="proc">${st.process.map(([k,h,how,msg],i)=>`<li><span class="pr-head"><span class="pr-n">${i+1}</span><span class="pr-k">${esc(k)}</span></span><b>${esc(h)}</b><p class="pr-how">${esc(how)}</p><p class="pr-msg">“${esc(msg)}”</p></li>`).join("")}</ol>`:""}
   ${st.experiments&&st.expAfter?`<span class="label feat-label">${esc(st.expLabel)}</span><p>${esc(st.expIntro)}</p><div class="flips">${st.experiments.map((x,i)=>`<button type="button" class="flip" aria-pressed="false" aria-label="${esc(x.kind)}. ${x.tag?"Show message":"Show result"}"><span class="flip-in"><span class="face ffront"><span class="label">${x.tag?`${String(i+1).padStart(2,"0")} · `:`Experiment ${i+1} · `}${esc(x.kind)}</span><b class="fq">${esc(x.q)}</b><span class="ft">${esc(x.test)}</span><span class="fhint">${esc(x.hint||"See result ↻")}</span></span><span class="face fback"><span class="ok-tag">${esc(x.tag||"✓ Target met")}</span>${x.n?`<span class="fn">${esc(x.n)}</span>`:""}<span class="fr${x.n?"":" big"}">${esc(x.r)}</span>${x.said?`<span class="fs">“${esc(x.said)}”</span>`:""}</span></span></button>`).join("")}</div>`:""}
   ${st.tile?`<div class="diff-tile t-${c.tint}"><h3 class="learn-sub">${esc(st.subhead)}</h3><ol class="diff">${st.bullets.map(t=>`<li>${rich(t)}</li>`).join("")}</ol></div>`:`${st.subhead?`<h3 class="learn-sub">${esc(st.subhead)}</h3>`:""}
   ${st.bullets?`<ul>${st.bullets.map(t=>`<li>${rich(t)}</li>`).join("")}</ul>`:""}`}
