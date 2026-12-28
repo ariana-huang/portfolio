@@ -457,7 +457,7 @@ button.knob:hover{transform:rotate(40deg)}
 .diff li{counter-increment:d;position:relative;padding-left:42px;line-height:1.5}
 .diff li::before{content:counter(d);position:absolute;left:0;top:-1px;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;font-size:14px;display:grid;place-items:center}
 .head-facts{max-width:720px;margin-top:4px}.head-facts>div{align-content:start}
-@media (min-width:621px){.head-facts{grid-template-columns:max-content 1fr 1fr;width:max-content;min-width:min(100%,720px);max-width:100%}.head-facts b{white-space:nowrap}}
+@media (min-width:860px){.head-facts{grid-template-columns:max-content max-content 1fr;width:max-content;min-width:min(100%,720px);max-width:100%}.head-facts b{white-space:nowrap}}
 .exec{max-width:720px;display:grid;gap:6px;padding:4px 0 0 18px;border-left:3px solid var(--accent)}
 .exec p{margin:0;font-size:clamp(17px,1.6vw,19px);line-height:1.55;color:var(--ink)}
 .mine{max-width:720px;margin:0!important;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px;font-weight:500;color:var(--ink)}
@@ -836,7 +836,7 @@ const CASES = [
      next:["Plan for the real timeline: hardware that passes compliance checks and is safe to use takes longer than a semester","Choose a solution we can build and test, not one that depends on a physical product","Narrow to one segment with sharper sleep needs, like athletes or travelers"]}},
   {id:"resilus", kind:"project", tint:"sky", name:"Resilus", brandTheme:true, hook:"How might we improve disaster recovery?",
    stat:"Go-to-market", role:"Product Marketing & Launch Lead", when:"Fall 2026", where:"Resilus · Remote", domain:"resilus.ai", noCover:true,
-   facts:[["Role","Product Marketing & Launch Lead"],["Duration","3 months"],["Where","Resilus · Remote"]],
+   facts:[["Role","Product Marketing & Launch Lead"],["Duration","3+ months · Ongoing"],["Where","Resilus · Remote"]],
    problem:["Our problem statement","Owners can’t see the next disaster coming, or how hard it could hit their property and its recovery. Without that forecast, they can’t decide what to protect first or how to pay for it."],
    shots:[["images/resilus-campaign.jpg","Launch campaign slide: From risk to action"],["images/resilus-workspace.jpg","Resilus workspace: portfolio overview and financial recovery application"],["images/resilus-journey.jpg","Customer journey: before, during, and after a disaster"],["images/resilus-90-day-plan.jpg","90-day launch plan: awareness, consideration, conversion"]],
    summary:"Resilus is an AI-powered platform that helps property owners protect their buildings before a disaster and fund their recovery after one. On a five-person team, I built its go-to-market strategy: who to sell to first, how to stand out, and how to reach them.",
