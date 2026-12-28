@@ -481,6 +481,18 @@ button.knob:hover{transform:rotate(40deg)}
 .fr{font-size:16px;line-height:1.4;opacity:.95}
 .fs{font-size:14px;line-height:1.5;opacity:.85;border-top:1px solid rgba(255,255,255,.3);padding-top:10px;margin-top:4px}
 @media (prefers-reduced-motion:reduce){.flip-in{transition:none}}
+.tl-go{all:unset;cursor:pointer;display:grid;gap:6px;align-content:start}
+.tline li:has(.tl-go){padding-top:0}
+.tl-go{padding-top:34px;position:relative}
+.tl-go .tl-dot{left:0}
+.tl-go:hover .tl-dot,.tl-go:focus-visible .tl-dot{transform:scale(1.35);background:var(--accent)}
+.tl-go:hover b,.tl-go:focus-visible b{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.tl-jump{font-size:13px;font-weight:600;color:var(--accent);opacity:0;transform:translateY(-4px);transition:opacity .2s,transform .2s}
+.tl-go:hover .tl-jump,.tl-go:focus-visible .tl-jump{opacity:1;transform:none}
+@media (hover:none){.tl-jump{opacity:1;transform:none}}
+.tl-go:focus-visible{outline:3px solid var(--accent);outline-offset:4px;border-radius:8px}
+.story-step{scroll-margin-top:90px}
+@media (max-width:760px){.tl-go{padding-top:0}.tl-go .tl-dot{left:-34px}}
 /* Home doors */
 .door{text-decoration:none;display:grid;gap:10px;align-content:start}
 .door h3{font-size:22px}
@@ -716,7 +728,7 @@ const CASES = [
      ],
      after:["All three tests hit their targets."]},
     {title:"Reflecting on our process", mine:"Made the case for why the product would not succeed.",
-     timeline:[["September","Research","20 interviews, secondary research, and a whiteboard of everything that shapes sleep."],["October","Design","Explored three concepts, chose SleepPillow, and built the landing page and prototype."],["November","Test","Tested choice, payment, and continued use with real users."],["December","Reflect","Presented the full project to Cornell professors and industry advisors, and decided what to do next."]],
+     timeline:[["September","Research","20 interviews, secondary research, and a whiteboard of everything that shapes sleep.",0],["October","Design","Explored three concepts, chose SleepPillow, and built the landing page and prototype.",2],["November","Test","Tested choice, payment, and continued use with real users.",3],["December","Reflect","Presented the full project to Cornell professors and industry advisors, and decided what to do next."]],
      quote:"People wanted the routine, not the pillow.",
      paras:["We started out thinking non-wearable was our edge. The experiments changed that: people chose, paid for, and kept using the wind-down routine, not the pillow. Since non-wearable tracking and wind-down routines already exist, a pillow would add cost and risk without enough new value.","Our verdict: the problem is real, but the pillow isn’t worth building until a no-hardware test shows people would pick it over tools they already use."],
      subhead:"What we’d do differently", tile:true,
@@ -794,6 +806,9 @@ function bindCarousel(){
     let t;track.addEventListener("scroll",()=>{clearTimeout(t);t=setTimeout(sync,60)},{passive:true});
     sync();
   });
+}
+function bindTimeline(){
+  document.querySelectorAll(".tl-go").forEach(b=>b.addEventListener("click",()=>{const t=document.querySelectorAll(".story-step")[+b.dataset.go];if(!t)return;const n=document.querySelector("body > nav, nav");const h=n&&getComputedStyle(n).position==="sticky"?n.getBoundingClientRect().height:0;window.scrollTo({top:t.getBoundingClientRect().top+scrollY-h-8,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});}));
 }
 function bindFlips(){
   document.querySelectorAll(".flip").forEach(b=>b.addEventListener("click",()=>{const on=b.classList.toggle("flipped");b.setAttribute("aria-pressed",on);}));
@@ -880,7 +895,7 @@ const rich=t=>esc(t).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>");
 const storyHTML=c=>c.story.map((st,i)=>`<section class="story-step">
   <div class="step-head"><span class="step-num">${String(i+1).padStart(2,"0")}</span><h2>${esc(st.title)}</h2></div>
   ${st.mine?`<p class="mine"><span class="label">My part</span>${esc(st.mine)}</p>`:""}
-  ${st.timeline?`<ol class="tline">${st.timeline.map(([m,h,t],i)=>`<li${i===st.timeline.length-1?' class="now"':""}><span class="tl-dot"></span><span class="label">${esc(m)}</span><b>${esc(h)}</b><p>${esc(t)}</p></li>`).join("")}</ol>`:""}
+  ${st.timeline?`<ol class="tline">${st.timeline.map(([m,h,t,go],i)=>`<li${i===st.timeline.length-1?' class="now"':""}>${go!=null?`<button type="button" class="tl-go" data-go="${go}" aria-label="Go to section ${String(go+1).padStart(2,"0")}: ${esc(c.story[go].title)}">`:""}<span class="tl-dot"></span><span class="label">${esc(m)}</span><b>${esc(h)}</b><p>${esc(t)}</p>${go!=null?`<span class="tl-jump">Go to ${String(go+1).padStart(2,"0")} ${esc(c.story[go].title)} ↑</span></button>`:""}</li>`).join("")}</ol>`:""}
   ${st.quote?`<p class="learn-head">${esc(st.quote)}</p>`:""}
   ${(st.paras||[]).map(t=>`<p>${esc(t)}</p>`).join("")}
   ${st.concepts?`<div class="hand" data-case="${c.id}">${st.concepts.map((k,i)=>`<button type="button" class="pcard${k.chosen?" chosen":""}" style="--i:${i-(st.concepts.length-1)/2}" data-k="${i}" aria-label="Open ${esc(k.name)}"><span class="pcard-img"><img src="${k.img}" alt="" loading="lazy"></span><span class="pcard-body"><span class="label">${esc(k.kind)}${k.chosen?` · <b class="chosen-tag">Chosen</b>`:""}</span><b class="pcard-name">${esc(k.name)}</b></span></button>`).join("")}</div><p class="hand-hint">Pick a card for a closer look.</p>`:""}
@@ -1216,7 +1231,7 @@ function route(){
   if(VIEWS[h]){app.innerHTML=VIEWS[h]();page=h}
   else if(h.startsWith("case-")&&CASES.some(c=>"case-"+c.id===h)){const c=CASES.find(x=>"case-"+x.id===h);app.innerHTML=caseView(c.id);page=c.kind==="work"?"work":"projects"}
   else {app.innerHTML=aboutView();page="about"}
-  setNav(page); window.scrollTo(0,0); bindResume(); bindPath(); bindStack(); bindCarousel(); bindDecks(); bindHand(); bindFlips();
+  setNav(page); window.scrollTo(0,0); bindResume(); bindPath(); bindStack(); bindCarousel(); bindDecks(); bindHand(); bindFlips(); bindTimeline();
 }
 function setNav(page){document.querySelectorAll("[data-nav]").forEach(a=>a.toggleAttribute("aria-current",false));const cur=document.querySelector(`[data-nav="${page}"]`);if(cur)cur.setAttribute("aria-current","page")}
 
