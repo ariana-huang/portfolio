@@ -2112,7 +2112,7 @@ const SCENE=`<svg viewBox="0 0 1000 560" xmlns="http://www.w3.org/2000/svg" role
 </svg>`;
 function homeView(){
   return `<div class="view mhome">
-  <header class="mh-welcome"><h1>Welcome!</h1><p>Ariana is a marketer focused on creating thoughtful customer experiences, from product to digital to events. Over the past five years at AWS and startups, she’s built B2B experience across marketing and sales, from launches to campaigns.</p><p class="mh-learn"><span class="mh-learn-h">Hover over</span><span class="mh-learn-t">Tap</span> items to learn more.</p></header>
+  <header class="mh-welcome"><h1>Welcome!</h1><p>Ariana is a marketer focused on creating thoughtful customer experiences, from product to digital to events. Over the past five years at AWS and startups, she’s built B2B experience across marketing and sales, from launches to campaigns.</p><p class="mh-learn"><span class="mh-learn-h">Hover over</span><span class="mh-learn-t">Tap</span> items to get to know me.</p></header>
   <div class="mh-scene2">${SCENE}<div class="mh-tip" id="mhTip" role="status" aria-live="polite"></div></div>
   <section class="mh-works" aria-labelledby="mhWorksH"><h2 id="mhWorksH">Selected works</h2>
     <div class="mw-grid">${["executive","solutions","resilus","growth"].map(id=>CASES.find(c=>c.id===id)).filter(Boolean).map(c=>{const img=c.shots?c.shots[0]:null; const kick=c.kind==="project"?"Project":(c.org?c.org.name:"Work");
