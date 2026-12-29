@@ -1566,6 +1566,7 @@ const SCENE=`<svg viewBox="0 0 1000 560" xmlns="http://www.w3.org/2000/svg" role
 
  <linearGradient id="clockBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F1EA"/><stop offset="1" stop-color="#D9D3C6"/></linearGradient>
  <linearGradient id="clockFace" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A2F2A"/><stop offset="1" stop-color="#151915"/></linearGradient>
+ <linearGradient id="clockFaceW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#EEF3F8"/></linearGradient>
  <filter id="ledGlow" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation=".7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 </defs>
 <g class="fd" style="--d:0s"><g filter="url(#woodGrain)">
@@ -1592,7 +1593,7 @@ const SCENE=`<svg viewBox="0 0 1000 560" xmlns="http://www.w3.org/2000/svg" role
  <g fill="#5A4430"><circle cx="94.3" cy="106.1" r=".7"/><circle cx="119.4" cy="106.1" r=".7"/><circle cx="98.5" cy="105.9" r=".7"/><circle cx="91.4" cy="105.4" r=".7"/><circle cx="90.8" cy="105.5" r=".7"/><circle cx="117.3" cy="104.8" r=".7"/><circle cx="109.0" cy="105.7" r=".7"/><circle cx="99.1" cy="105.6" r=".7"/><circle cx="97.1" cy="106.0" r=".7"/><circle cx="121.9" cy="105.3" r=".7"/></g>
  <path d="M81.0 104A23.0 3.2 0 0 0 127.0 104A20.8 2.4 0 0 1 81.0 104Z" fill="#FAFAF8" stroke="#D6D3CD" stroke-width=".6"/>
 </g></g>
-<g class="tip" data-tip="Monstera" tabindex="0"><g class="fd obj" style="--d:2.1s">
+<g class="tip" data-tip="Monstera" tabindex="0"><g class="fd obj" style="--d:2.1s"><g transform="translate(8 0)">
  <ellipse cx="218" cy="78" rx="62" ry="62" fill="#4d3b25" opacity=".08" filter="url(#wsh)"/>
  <ellipse cx="210" cy="150.6" rx="28" ry="2.6" fill="#2a2012" opacity=".3" filter="url(#soft2)"/>
  <path d="M181 146h54l-2 4h-50z" fill="url(#potSp)"/><path d="M181 146h54l-2 4h-50z" fill="url(#speck2)" opacity=".8"/><ellipse cx="208" cy="146" rx="27" ry="2.4" fill="#F3ECE0" stroke="#D3C8B8" stroke-width=".5"/>
@@ -1683,17 +1684,16 @@ const SCENE=`<svg viewBox="0 0 1000 560" xmlns="http://www.w3.org/2000/svg" role
  <ellipse cx="-12" cy="12" rx="6" ry="3.4" transform="rotate(-30 -12 12)" fill="#fff" opacity=".18" filter="url(#blur3)"/>
  </g></g></g>
  <path d="M184.0 104A24.0 3.4 0 0 0 232.0 104A21.8 2.6 0 0 1 184.0 104Z" fill="#F5EFE4" stroke="#D3C8B8" stroke-width=".6"/>
-</g></g>
+</g></g></g>
 <g transform="translate(155.5 150) scale(1.32) translate(-155 -150)"><g class="fd obj" style="--d:2.2s">
  <ellipse cx="156" cy="150.6" rx="22" ry="2.2" fill="#2a2012" opacity=".32" filter="url(#soft2)"/>
- <path d="M176 129l4-3v19l-4 3z" fill="#C9C2B4"/><path d="M134 129l4-3h42l-4 3z" fill="#FBF9F4"/>
- <rect x="134" y="129" width="42" height="21" rx="3" fill="url(#clockBody)" stroke="#C9C2B4" stroke-width=".6"/>
- <rect x="137" y="132" width="36" height="14" rx="1.6" fill="url(#clockFace)"/>
- <text id="nyClock" x="151.6" y="142.2" text-anchor="middle" font-family="'Courier New',ui-monospace,monospace" font-weight="700" font-size="9" letter-spacing=".1" fill="#C2F7C8" filter="url(#ledGlow)">10:30</text>
- <text id="nyAmPm" x="169.6" y="137.4" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="3.2" fill="#C2F7C8">PM</text>
- <text x="169.6" y="142" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="2.6" fill="#C2F7C8" opacity=".75">NYC</text>
- <path d="M138 133h20" stroke="#fff" stroke-width=".8" opacity=".12"/>
- <rect x="138" y="148.8" width="5" height="1.6" rx=".6" fill="#B9B2A4"/><rect x="167" y="148.8" width="5" height="1.6" rx=".6" fill="#B9B2A4"/>
+ <path d="M176 129l4-3v19l-4 3z" fill="#7FA3C6"/><path d="M134 129l4-3h42l-4 3z" fill="#DCEBF8"/>
+ <rect x="134" y="129" width="42" height="21" rx="3" fill="url(#pblue)" stroke="#7FA3C6" stroke-width=".6"/>
+ <rect x="137" y="132" width="36" height="14" rx="1.6" fill="url(#clockFaceW)" stroke="#9DBBD8" stroke-width=".5"/>
+ <text id="nyClock" x="151.6" y="142.2" text-anchor="middle" font-family="'Courier New',ui-monospace,monospace" font-weight="700" font-size="9" letter-spacing=".1" fill="#4E78A8">10:30</text>
+ <text id="nyAmPm" x="169.6" y="137.4" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="3.2" fill="#4E78A8">PM</text>
+ <path d="M138 133.4h22" stroke="#fff" stroke-width="1" opacity=".9"/>
+ <rect x="138" y="148.8" width="5" height="1.6" rx=".6" fill="#6E92B8"/><rect x="167" y="148.8" width="5" height="1.6" rx=".6" fill="#6E92B8"/>
 </g></g>
 <g class="tip" data-tip="New York" tabindex="0"><g transform="translate(819.5 121) scale(1.2) translate(-847 -121)"><g class="fd obj" style="--d:2.9s">
  <ellipse cx="847" cy="121.2" rx="22" ry="2.2" fill="#2a2012" opacity=".42" filter="url(#soft2)"/>
@@ -2112,10 +2112,17 @@ const STATIONS=[
  {fm:"104.3",song:"Sundays",artist:"Emotional Oranges",id:"2yj8xbWxfrW8azD7VDQBER"}];
 STATIONS.forEach(x=>x.url="https://open.spotify.com/track/"+x.id);
 let spAPI=null, spCtl=null, spPending=null, spTried=false;
-function spFallback(){ const box=document.getElementById("spotEmbed"); if(!box||!spPending) return;
+function spFallback(){ let box=document.getElementById("spotEmbed"); const w=document.getElementById("spot"); if(!box&&w){ w.innerHTML='<div id="spotEmbed"></div>'; box=document.getElementById("spotEmbed"); } if(!box||!spPending) return;
   box.innerHTML=`<iframe title="Spotify player" src="https://open.spotify.com/embed/track/${spPending.split(":").pop()}?utm_source=generator" width="100%" height="80" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>`; }
-function spMake(){ const el=document.getElementById("spotEmbed"); if(!el||!spAPI) return;
+function spMake(){ let el=document.getElementById("spotEmbed"); const w=document.getElementById("spot"); if(!el&&w){ w.innerHTML='<div id="spotEmbed"></div>'; el=document.getElementById("spotEmbed"); } if(!el||!spAPI) return;
   spAPI.createController(el,{uri:spPending,width:"100%",height:80},c=>{ spCtl=c; c.addListener("ready",()=>{ try{c.play();}catch(e){} }); }); }
+function stopRadio(){
+  try{ if(spCtl){ spCtl.pause&&spCtl.pause(); spCtl.destroy&&spCtl.destroy(); } }catch(e){}
+  spCtl=null; spPending=null;
+  document.querySelectorAll("#spotEmbed").forEach(el=>el.innerHTML="");
+  document.querySelectorAll("#spot").forEach(el=>el.classList.remove("on"));
+}
+window.addEventListener("hashchange",()=>{ const h=location.hash.replace("#",""); if(h&&h!=="home") stopRadio(); });
 function playSong(id){
   const wrap=document.getElementById("spot"); if(wrap) wrap.classList.add("on");
   spPending="spotify:track:"+id;
@@ -2132,11 +2139,15 @@ function bindMatcha(){
   const r=document.getElementById("radio"),np=document.getElementById("np"); if(!r||!np) return;
   const pos=[0,24,48]; let i=-1, ac=null;
   const crackle=()=>{ try{ ac=ac||new (window.AudioContext||window.webkitAudioContext)(); const len=Math.floor(ac.sampleRate*.28), buf=ac.createBuffer(1,len,ac.sampleRate), d=buf.getChannelData(0); for(let k=0;k<len;k++) d[k]=(Math.random()*2-1)*(1-k/len); const src=ac.createBufferSource(), g=ac.createGain(); g.gain.value=.05; src.buffer=buf; src.connect(g).connect(ac.destination); src.start(); }catch(e){} };
-  const tune=()=>{ i=(i+1)%STATIONS.length; const st=STATIONS[i];
+  const tune=()=>{ i=(i+1)%(STATIONS.length+1);
+    if(i===STATIONS.length){ stopRadio(); document.querySelectorAll("#radio .led").forEach(l=>l.classList.remove("lit"));
+      document.getElementById("rknob").style.transform="rotate(-120deg)"; r.classList.remove("on"); crackle();
+      np.innerHTML='<span>Radio off. Click again to tune back in.</span>'; np.classList.add("show"); return; }
+    const st=STATIONS[i];
     document.querySelectorAll("#radio .led").forEach((l,k)=>l.classList.toggle("lit",k===i));
     document.getElementById("rknob").style.transform=`rotate(${[-75,0,75][i]}deg)`;
     r.classList.add("on"); crackle();
-    np.innerHTML='<span>'+(st.song?`Now playing on Ari FM ${st.fm}: <b>${esc(st.song)}</b> · ${esc(st.artist)}${st.url?` <a href="${st.url}" target="_blank" rel="noopener">Listen on Spotify ↗</a>`:""}`:`📻 Ari FM ${st.fm} · <b>${st.band}</b>`)+'</span>';
+    np.innerHTML='<span>'+`Now playing on Ari FM ${st.fm}: <b>${esc(st.song)}</b> · ${esc(st.artist)} <a href="${st.url}" target="_blank" rel="noopener">Listen on Spotify ↗</a>`+'</span>';
     np.classList.add("show"); playSong(st.id); };
   bindTips(); bindClock();
   r.addEventListener("click",tune);
