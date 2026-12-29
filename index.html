@@ -2104,7 +2104,7 @@ function homeView(){
   <header class="mh-welcome"><h1>Welcome!</h1><p>Ariana is a marketer focused on creating thoughtful customer experiences, from product to digital to events.</p><p class="mh-learn"><span class="mh-learn-h">Hover over</span><span class="mh-learn-t">Tap</span> the items to learn more about me.</p></header>
   <div class="mh-scene2">${SCENE}<div class="mh-tip" id="mhTip" role="status" aria-live="polite"></div></div>
   <p class="mh-np" id="np" aria-live="polite"></p><div class="mh-spot" id="spot"><div id="spotEmbed"></div></div><section class="mh-works" aria-labelledby="mhWorksH"><h2 id="mhWorksH">Selected works</h2>
-    <div class="mw-grid">${["resilus","executive","sleeppillow","growth"].map(id=>CASES.find(c=>c.id===id)).filter(Boolean).map(c=>{const img=c.shots?c.shots[0]:null; const kick=c.kind==="project"?"Project":(c.org?c.org.name:"Work");
+    <div class="mw-grid">${["executive","solutions","resilus","growth"].map(id=>CASES.find(c=>c.id===id)).filter(Boolean).map(c=>{const img=c.shots?c.shots[0]:null; const kick=c.kind==="project"?"Project":(c.org?c.org.name:"Work");
       return `<a class="mw-card" href="#case-${c.id}"><span class="mw-media t-${c.tint}">${img?`<img src="${img[0]}" alt="${esc(img[1])}" loading="lazy">`:`<span class="mw-stat">${esc(c.stat||c.name)}</span>`}</span><span class="mw-body"><span class="mw-kick">${esc(kick)} · ${esc(c.name)}</span><span class="mw-hook">${esc(c.hook)}</span><span class="mw-go">Read the case study →</span></span></a>`;}).join("")}</div>
     <div class="mw-more"><a href="#projects">All projects →</a><a href="#work">All work →</a></div></section>
 </div>`;
