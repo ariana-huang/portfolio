@@ -718,7 +718,7 @@ html,body{cursor:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/200
 .mh-scene2 .tip:hover,.mh-scene2 .tip:focus-visible,.mh-scene2 #radio:hover{filter:brightness(1.05) drop-shadow(0 0 6px rgba(255,236,170,.55))}
 .mh-tip{position:absolute;z-index:3;max-width:200px;padding:7px 10px;border-radius:10px;background:#E3EED2;color:#2F4424;border:1px solid #C9DCAE;font-size:12px;line-height:1.45;pointer-events:none;opacity:0;transform:translateY(4px);transition:opacity .25s ease,transform .25s ease;box-shadow:0 10px 28px rgba(86,110,60,.16)}
 .mh-tip.on{opacity:1;transform:none}.mh-tip b{display:block;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#5E7F45;margin-bottom:3px}
-.mh-spot{position:absolute;left:-10000px;top:0;width:300px;height:80px;opacity:0;pointer-events:none;overflow:hidden}.mh-spot.on{display:block}.mh-spot iframe{display:block;border:0;border-radius:12px}
+.mh-spot{position:fixed;left:0;bottom:0;width:300px;height:80px;opacity:.01;pointer-events:none;z-index:-1;overflow:hidden}.mh-spot.show{position:static;width:auto;height:auto;max-width:360px;margin:10px auto 0;opacity:1;pointer-events:auto;z-index:auto}.mh-spot iframe{display:block;border:0;border-radius:12px}.mh-spot-tip{display:none;margin:0 0 6px;text-align:center;font-size:13px;color:var(--muted)}.mh-spot.show .mh-spot-tip{display:block}
 .mh-exp{max-width:920px;margin:56px auto 0;width:100%}
 .mh-exp h2{margin:0 0 14px;font-size:clamp(22px,2.4vw,28px);letter-spacing:-.01em}
 .mh-exp-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
@@ -2141,29 +2141,36 @@ const STATIONS=[
  {fm:"101.5",song:"This Is What It Feels Like",artist:"Armin van Buuren & Trevor Guthrie",id:"5GjnIpUlLGEIYk052ISOw9"},
  {fm:"104.3",song:"Sundays",artist:"Emotional Oranges",id:"2yj8xbWxfrW8azD7VDQBER"}];
 STATIONS.forEach(x=>x.url="https://open.spotify.com/track/"+x.id);
-let spAPI=null, spCtl=null, spPending=null, spTried=false;
-function spFallback(){ let box=document.getElementById("spotEmbed"); const w=document.getElementById("spot"); if(!box&&w){ w.innerHTML='<div id="spotEmbed"></div>'; box=document.getElementById("spotEmbed"); } if(!box||!spPending) return;
-  box.innerHTML=`<iframe title="Spotify player" src="https://open.spotify.com/embed/track/${spPending.split(":").pop()}?utm_source=generator" width="100%" height="80" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>`; }
-function spMake(){ let el=document.getElementById("spotEmbed"); const w=document.getElementById("spot"); if(!el&&w){ w.innerHTML='<div id="spotEmbed"></div>'; el=document.getElementById("spotEmbed"); } if(!el||!spAPI) return;
-  spAPI.createController(el,{uri:spPending,width:"100%",height:80},c=>{ spCtl=c; c.addListener("ready",()=>{ try{c.play();}catch(e){} }); }); }
+let spAPI=null, spCtl=null, spReady=false, spPending=null, spLoading=false, spPlaying=false, spRevealT=null;
+const spWrap=()=>document.getElementById("spot");
+function spHost(){ const w=spWrap(); if(!w) return null; let el=document.getElementById("spotEmbed"); if(!el){ w.innerHTML='<p class="mh-spot-tip">Tap play to start the song.</p><div id="spotEmbed"></div>'; el=document.getElementById("spotEmbed"); } return el; }
+function spReveal(){ const w=spWrap(); if(w&&spPending&&!spPlaying) w.classList.add("show"); }
+function spFallback(){ const el=spHost(); if(!el||!spPending) return;
+  el.innerHTML=`<iframe title="Spotify player" src="https://open.spotify.com/embed/track/${spPending.split(":").pop()}?utm_source=generator" width="100%" height="80" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>`;
+  spReveal(); }
+function spCreate(uri){ const el=spHost(); if(!el||!spAPI||spCtl) return;
+  spAPI.createController(el,{uri:uri||"spotify:track:"+STATIONS[0].id,width:"100%",height:80},c=>{
+    spCtl=c;
+    c.addListener("ready",()=>{ spReady=true; if(spPending){ c.loadUri(spPending); c.play(); } });
+    c.addListener("playback_update",e=>{ const d=e&&e.data; spPlaying=!!(d&&!d.isPaused); if(spPlaying){ const w=spWrap(); if(w) w.classList.remove("show"); } });
+  }); }
+function spLoad(){ if(spAPI){ if(!spCtl) spCreate(); return; } if(spLoading) return; spLoading=true;
+  window.onSpotifyIframeApiReady=api=>{ spAPI=api; spCreate(spPending); };
+  const sc=document.createElement("script"); sc.src="https://open.spotify.com/embed/iframe-api/v1"; sc.async=true;
+  sc.onerror=()=>{ spLoading=false; spFallback(); }; document.head.appendChild(sc); }
 function stopRadio(){
-  try{ if(spCtl){ spCtl.pause&&spCtl.pause(); spCtl.destroy&&spCtl.destroy(); } }catch(e){}
-  spCtl=null; spPending=null;
-  document.querySelectorAll("#spotEmbed").forEach(el=>el.innerHTML="");
-  document.querySelectorAll("#spot").forEach(el=>el.classList.remove("on"));
+  spPending=null; spPlaying=false; clearTimeout(spRevealT);
+  try{ if(spCtl) spCtl.pause(); }catch(e){}
+  const w=spWrap(); if(w) w.classList.remove("show");
+  const f=document.querySelector("#spotEmbed iframe:not([data-api])"); if(f && !spCtl) f.remove();
 }
-window.addEventListener("hashchange",()=>{ const h=location.hash.replace("#",""); if(h&&h!=="home") stopRadio(); });
+window.addEventListener("hashchange",()=>{ const h=location.hash.replace("#",""); if(h&&h!=="home"){ stopRadio(); try{ spCtl&&spCtl.destroy&&spCtl.destroy(); }catch(e){} spCtl=null; spReady=false; } });
 function playSong(id){
-  const wrap=document.getElementById("spot"); if(wrap) wrap.classList.add("on");
-  spPending="spotify:track:"+id;
-  if(spCtl && document.body.contains(spCtl.iframeElement||document.querySelector("#spot iframe"))){ spCtl.loadUri(spPending); try{spCtl.play();}catch(e){} return; }
-  spCtl=null;
-  if(spAPI){ spMake(); return; }
-  if(!spTried){ spTried=true;
-    window.onSpotifyIframeApiReady=api=>{ spAPI=api; spMake(); };
-    const sc=document.createElement("script"); sc.src="https://open.spotify.com/embed/iframe-api/v1"; sc.async=true; sc.onerror=spFallback; document.head.appendChild(sc);
-    setTimeout(()=>{ if(!spAPI) spFallback(); },5000);
-  } else if(!spAPI) spFallback();
+  spPending="spotify:track:"+id; spPlaying=false;
+  if(spCtl && spReady && document.body.contains(document.querySelector("#spot iframe"))){ spCtl.loadUri(spPending); spCtl.play(); }
+  else if(spAPI && !spCtl){ spCreate(spPending); }
+  else if(!spAPI){ spLoad(); setTimeout(()=>{ if(!spAPI) spFallback(); },4000); }
+  clearTimeout(spRevealT); spRevealT=setTimeout(spReveal,3500);
 }
 function bindMatcha(){
   const r=document.getElementById("radio"),np=document.getElementById("np"); if(!r||!np) return;
@@ -2180,6 +2187,8 @@ function bindMatcha(){
     np.innerHTML='<span>'+`Now playing on Ari FM ${st.fm}: <b>${esc(st.song)}</b> · ${esc(st.artist)} <a href="${st.url}" target="_blank" rel="noopener">Listen on Spotify ↗</a>`+'</span>';
     np.classList.add("show"); playSong(st.id); };
   bindTips(); bindClock();
+  ["pointerenter","focus","touchstart"].forEach(ev=>r.addEventListener(ev,spLoad,{once:true,passive:true}));
+  if(spCtl&&!document.body.contains(document.querySelector("#spot iframe"))){ spCtl=null; spReady=false; }
   r.addEventListener("click",tune);
   r.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); tune(); } });
 }
