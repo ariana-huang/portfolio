@@ -680,7 +680,10 @@ html,body{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org
 .mh-scene .mh-hint{top:4%;bottom:auto;height:auto;inset:auto 0 auto 0;color:rgba(90,60,30,.5)}
 .mh-scene .mh-tool{width:calc(var(--w) * .82)!important;z-index:2}
 @media (max-width:760px){.mh-scene{height:320px!important}.mh-scene .mh-tool{width:calc(var(--w) * .5)!important}.sc-frame{display:none}}
-.mh-scene2{border-radius:24px;overflow:hidden;line-height:0;box-shadow:0 10px 30px rgba(60,40,20,.08)}
+.mh-scene2{line-height:0;margin-inline:calc(clamp(0px,2vw,24px) * -1)}
+.mh-scene2 .steam path{animation:steam 4s ease-in-out infinite;transform-box:fill-box;transform-origin:bottom}.mh-scene2 .steam path:nth-child(2){animation-delay:1.2s}.mh-scene2 .steam path:nth-child(3){animation-delay:2.2s}
+@keyframes steam{0%,100%{opacity:.15;transform:translateY(2px) scaleY(.9)}50%{opacity:.85;transform:translateY(-4px) scaleY(1.05)}}
+@media (prefers-reduced-motion:reduce){.mh-scene2 .steam path{animation:none}}
 .mh-scene2 svg{display:block;width:100%;height:auto}
 .mh-scene2 .fd{opacity:0;animation:fdIn 1.1s ease forwards;animation-delay:var(--d)}
 .mh-scene2 .obj{animation-duration:1.6s}
@@ -1360,31 +1363,62 @@ const SCENE=`<svg viewBox="0 0 1000 520" xmlns="http://www.w3.org/2000/svg" role
  <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8DB15A"/><stop offset="1" stop-color="#4F7A2E"/></linearGradient>
  <linearGradient id="leaf2" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A3C26C"/><stop offset="1" stop-color="#5D8A36"/></linearGradient>
  <linearGradient id="scoop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E5C793"/><stop offset="1" stop-color="#B98E57"/></linearGradient>
+<radialGradient id="pilea" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#A9CB6E"/><stop offset="1" stop-color="#5C8A32"/></radialGradient>
+ <radialGradient id="pilea2" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#9DC062"/><stop offset="1" stop-color="#4F7C2A"/></radialGradient>
+ <linearGradient id="terracotta" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#B4734A"/><stop offset=".45" stop-color="#D9976A"/><stop offset="1" stop-color="#A8673F"/></linearGradient>
+ <radialGradient id="china" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".6" stop-color="#F3F2EE"/><stop offset="1" stop-color="#D5D7DC"/></radialGradient>
+ <radialGradient id="tea" cx=".5" cy=".5" r=".6"><stop offset="0" stop-color="#9CC24A"/><stop offset=".7" stop-color="#5E9A2A"/><stop offset="1" stop-color="#3F7420"/></radialGradient>
+ <linearGradient id="glass" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".25"/><stop offset=".3" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity=".2"/></linearGradient>
+ <linearGradient id="fadeB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+ <linearGradient id="fadeX" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".06" stop-color="#fff"/><stop offset=".94" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+ <mask id="cabMask"><rect x="0" y="400" width="1000" height="120" fill="url(#fadeB)"/></mask>
+ <mask id="ctrMask"><rect x="0" y="400" width="1000" height="60" fill="url(#fadeX)"/></mask>
 </defs>
-<rect width="1000" height="560" fill="url(#wall)"/><rect width="1000" height="560" fill="url(#wallglow)"/>
+
 <!-- floating shelf + plant -->
 <g class="fd" style="--d:0s">
  <ellipse cx="160" cy="168" rx="100" ry="6" fill="#6b5435" opacity=".18" filter="url(#soft)"/>
  <rect x="62" y="150" width="200" height="12" rx="2" fill="url(#wood)"/><rect x="62" y="160" width="200" height="4" fill="#B48B57"/>
 </g>
-<g class="fd" style="--d:1.9s">
+<g class="fd obj" style="--d:1.9s">
  <ellipse cx="160" cy="150" rx="34" ry="4" fill="#4a3a22" opacity=".22" filter="url(#soft2)"/>
- <path d="M134 98h52l-5 52h-42z" fill="url(#porcelain)" stroke="#C9C0AF" stroke-width="1"/><path d="M132 98h56v6h-56z" fill="#ECE7DC"/>
- <g fill="none" stroke="#5E8436" stroke-width="2"><path d="M160 100c-4-24-20-40-40-46"/><path d="M162 100c6-26 22-42 44-48"/><path d="M160 100c0-30-2-48-8-66"/><path d="M164 100c12 10 20 30 22 52"/></g>
- <path d="M120 54c-18 2-26 18-18 28 14 0 24-12 18-28z" fill="url(#leaf)"/><path d="M206 52c18 2 24 18 16 28-14 0-22-12-16-28z" fill="url(#leaf2)"/>
- <path d="M152 34c-14 6-16 22-6 28 12-4 14-20 6-28z" fill="url(#leaf)"/><path d="M186 152c16 4 22 20 14 28-14-2-20-16-14-28z" fill="url(#leaf2)"/>
- <path d="M138 70c-12 4-14 16-6 22 10-2 12-14 6-22z" fill="url(#leaf2)"/><path d="M180 66c12 2 16 14 10 20-10-2-14-12-10-20z" fill="url(#leaf)"/>
+ <path d="M136 112h48l-5 38h-38z" fill="url(#terracotta)"/><rect x="133" y="106" width="54" height="9" rx="2" fill="#C98A5E"/>
+ <g fill="none" stroke="#6B8F3C" stroke-width="1.8" stroke-linecap="round">
+  <path d="M160 108c-2-22-4-40-2-58"/><path d="M158 104c-12-12-28-18-44-18"/><path d="M162 104c10-14 26-22 44-22"/><path d="M160 100c-8-24-22-36-36-44"/><path d="M161 100c8-22 20-34 34-40"/><path d="M159 106c-16-2-30 4-40 14"/><path d="M162 106c16 0 28 8 36 18"/>
+ </g>
+ <g>
+  <circle cx="158" cy="44" r="15" fill="url(#pilea)"/><circle cx="110" cy="84" r="13" fill="url(#pilea2)"/><circle cx="210" cy="80" r="14" fill="url(#pilea)"/>
+  <circle cx="122" cy="54" r="12" fill="url(#pilea2)"/><circle cx="197" cy="56" r="12" fill="url(#pilea)"/><circle cx="116" cy="122" r="10" fill="url(#pilea)"/><circle cx="200" cy="126" r="11" fill="url(#pilea2)"/>
+  <g fill="#E4EFC8" opacity=".9"><circle cx="158" cy="44" r="1.6"/><circle cx="110" cy="84" r="1.4"/><circle cx="210" cy="80" r="1.5"/><circle cx="122" cy="54" r="1.3"/><circle cx="197" cy="56" r="1.3"/><circle cx="116" cy="122" r="1.1"/><circle cx="200" cy="126" r="1.2"/></g>
+ </g>
 </g>
-<!-- frame -->
+<!-- right floating shelves -->
 <g class="fd" style="--d:0s">
- <rect x="842" y="60" width="86" height="110" rx="2" fill="#D9B98A"/><rect x="850" y="68" width="70" height="94" fill="#FAF7F0"/>
- <path d="M885 150v-50" stroke="#7E9A5A" stroke-width="2"/><path d="M885 118c-14-2-20-12-20-24 12 2 20 12 20 24zM885 108c14-2 20-12 20-24-12 2-20 12-20 24z" fill="#A6BE82"/>
- <circle cx="904" cy="86" r="7" fill="#EBCBA2"/>
+ <ellipse cx="860" cy="138" rx="96" ry="6" fill="#6b5435" opacity=".16" filter="url(#soft)"/>
+ <rect x="764" y="120" width="190" height="12" rx="2" fill="url(#wood)"/><rect x="764" y="130" width="190" height="4" fill="#B48B57"/>
+ <ellipse cx="120" cy="288" rx="80" ry="6" fill="#6b5435" opacity=".16" filter="url(#soft)"/>
+ <rect x="40" y="270" width="170" height="12" rx="2" fill="url(#wood)"/><rect x="40" y="280" width="170" height="4" fill="#B48B57"/>
+</g>
+<g class="fd obj" style="--d:2.5s">
+ <ellipse cx="812" cy="121" rx="24" ry="3" fill="#3a2e1a" opacity=".25" filter="url(#soft2)"/>
+ <rect x="790" y="70" width="44" height="50" rx="6" fill="#7FA34A" opacity=".85"/><rect x="790" y="70" width="44" height="50" rx="6" fill="url(#glass)"/>
+ <rect x="788" y="60" width="48" height="12" rx="3" fill="url(#bamboo)"/>
+ <path d="M790 92c10-4 34-4 44 0v22a6 6 0 0 1-6 6h-32a6 6 0 0 1-6-6z" fill="#6C9440"/>
+ <ellipse cx="896" cy="121" rx="22" ry="3" fill="#3a2e1a" opacity=".25" filter="url(#soft2)"/>
+ <path d="M884 120c-6-10-6-24 2-32 4-4 4-10 4-14h12c0 4 0 10 4 14 8 8 8 22 2 32z" fill="url(#porcelain)" stroke="#C9C0AF" stroke-width="1"/>
+ <path d="M896 74c-2-14 4-26 12-34M897 70c-8-10-18-12-24-10" fill="none" stroke="#6B8F3C" stroke-width="1.6"/>
+ <ellipse cx="909" cy="40" rx="5" ry="8" transform="rotate(30 909 40)" fill="#9DC062"/><ellipse cx="872" cy="60" rx="4" ry="7" transform="rotate(-60 872 60)" fill="#86B04F"/>
+</g>
+<g class="fd obj" style="--d:2.8s">
+ <ellipse cx="110" cy="271" rx="44" ry="3.5" fill="#3a2e1a" opacity=".25" filter="url(#soft2)"/>
+ <path d="M78 236h40l-4 34H82z" fill="url(#glaze)"/><ellipse cx="98" cy="236" rx="20" ry="4" fill="url(#glazeIn)"/>
+ <path d="M124 246h34l-3 24h-28z" fill="url(#china)" stroke="#D2D4D8" stroke-width="1"/><path d="M125 252h32" stroke="#3B55A6" stroke-width="3"/><ellipse cx="141" cy="246" rx="17" ry="3.5" fill="#F6F6F2" stroke="#D2D4D8" stroke-width="1"/>
+ <path d="M170 270v-26c0-4 4-6 8-6s8 2 8 6v26z" fill="url(#metal)"/>
 </g>
 <!-- counter + cabinet -->
 <g class="fd" style="--d:0s">
- <rect x="20" y="446" width="960" height="114" fill="url(#flute)"/><rect x="20" y="446" width="960" height="114" fill="url(#cabShade)"/>
- <rect x="0" y="420" width="1000" height="28" rx="14" fill="url(#wood)"/><rect x="0" y="438" width="1000" height="10" rx="5" fill="url(#woodEdge)"/>
+ <g mask="url(#cabMask)"><rect x="20" y="446" width="960" height="114" fill="url(#flute)"/><rect x="20" y="446" width="960" height="114" fill="url(#cabShade)"/></g>
+ <g mask="url(#ctrMask)"><rect x="0" y="420" width="1000" height="28" rx="14" fill="url(#wood)"/><rect x="0" y="438" width="1000" height="10" rx="5" fill="url(#woodEdge)"/></g>
 </g>
 <!-- bamboo rack -->
 <g class="fd" style="--d:0s">
@@ -1418,13 +1452,22 @@ const SCENE=`<svg viewBox="0 0 1000 520" xmlns="http://www.w3.org/2000/svg" role
 </g>
 <!-- matcha bowl (bottom shelf) -->
 <g class="fd obj" style="--d:.3s">
- <ellipse cx="420" cy="338" rx="58" ry="5" fill="#3a2e1a" opacity=".32" filter="url(#soft2)"/>
- <path d="M362 276h116c0 34-22 60-58 60s-58-26-58-60z" fill="url(#glaze)"/>
- <path d="M400 330h40l-3 8h-34z" fill="url(#clay)"/>
- <ellipse cx="420" cy="276" rx="58" ry="10" fill="url(#glazeIn)"/><ellipse cx="420" cy="278" rx="50" ry="7" fill="url(#froth)"/>
- <ellipse cx="412" cy="277" rx="20" ry="2.5" fill="#D3E2A2" opacity=".8"/>
- <g fill="#3E4F2C" opacity=".35"><circle cx="384" cy="298" r="1.2"/><circle cx="402" cy="312" r="1"/><circle cx="440" cy="304" r="1.3"/><circle cx="455" cy="292" r="1"/><circle cx="418" cy="320" r="1.1"/><circle cx="430" cy="296" r=".9"/><circle cx="395" cy="290" r=".8"/></g>
- <path d="M370 288c6 18 18 32 34 38" stroke="#fff" stroke-width="3" opacity=".25" fill="none" stroke-linecap="round"/>
+ <ellipse cx="420" cy="338" rx="56" ry="5" fill="#3a2e1a" opacity=".32" filter="url(#soft2)"/>
+ <path d="M366 270h108c0 38-20 64-54 64s-54-26-54-64z" fill="url(#china)"/>
+ <path d="M398 328h44l-3 9h-38z" fill="#EEEEEA"/><path d="M398 330h44" stroke="#C9A24B" stroke-width="1.5"/>
+ <path d="M368 284c6 2 9 8 13 8s7-6 13-6 9 6 13 6 7-6 13-6 9 6 13 6 7-6 13-6 9 6 13 6 7-6 13-8" fill="none" stroke="#3B55A6" stroke-width="3.4"/>
+ <g fill="#3B55A6"><circle cx="381" cy="295" r="1.6"/><circle cx="407" cy="295" r="1.6"/><circle cx="433" cy="295" r="1.6"/><circle cx="459" cy="295" r="1.6"/></g>
+ <path d="M369 278h102" stroke="#C9A24B" stroke-width="1.6"/>
+ <g transform="translate(392 312)"><g fill="#3B55A6"><ellipse cx="0" cy="-6" rx="3.5" ry="6"/><ellipse cx="6" cy="0" rx="6" ry="3.5"/><ellipse cx="0" cy="6" rx="3.5" ry="6"/><ellipse cx="-6" cy="0" rx="6" ry="3.5"/></g><circle r="2.2" fill="#C9A24B"/></g>
+ <g transform="translate(448 314) scale(.85)"><g fill="#4B66B8"><ellipse cx="0" cy="-6" rx="3.5" ry="6"/><ellipse cx="6" cy="0" rx="6" ry="3.5"/><ellipse cx="0" cy="6" rx="3.5" ry="6"/><ellipse cx="-6" cy="0" rx="6" ry="3.5"/></g><circle r="2.2" fill="#C9A24B"/></g>
+ <g stroke="#C9A24B" stroke-width="1" fill="none"><path d="M420 318v-10M420 310l-6-5M420 310l6-5M420 312l-8 0M420 312l8 0"/></g>
+ <path d="M410 300c3 6 8 8 14 6" stroke="#7FB6A4" stroke-width="1.4" fill="none"/>
+ <ellipse cx="420" cy="270" rx="54" ry="9.5" fill="#F6F6F2" stroke="#D2D4D8" stroke-width="1"/>
+ <ellipse cx="420" cy="271.5" rx="47" ry="6.5" fill="url(#tea)"/>
+ <path d="M398 271c8-5 30-6 44 0-10 4-30 4-44 0z" fill="#C3DD7E" opacity=".75"/>
+ <ellipse cx="420" cy="271" rx="10" ry="2.4" fill="#E6F0BE" opacity=".9"/>
+ <path d="M372 290c6 20 18 34 36 40" stroke="#fff" stroke-width="4" opacity=".55" fill="none" stroke-linecap="round"/>
+ <g class="steam" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".8"><path d="M408 262c-6-10 6-14 0-26"/><path d="M424 262c-6-12 8-16 0-30"/><path d="M438 262c-5-9 5-13 0-22"/></g>
 </g>
 <!-- chashaku scoop (bottom shelf) -->
 <g class="fd obj" style="--d:1.8s">
