@@ -719,6 +719,13 @@ html,body{cursor:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/200
 .mh-tip{position:absolute;z-index:3;max-width:200px;padding:7px 10px;border-radius:10px;background:#E3EED2;color:#2F4424;border:1px solid #C9DCAE;font-size:12px;line-height:1.45;pointer-events:none;opacity:0;transform:translateY(4px);transition:opacity .25s ease,transform .25s ease;box-shadow:0 10px 28px rgba(86,110,60,.16)}
 .mh-tip.on{opacity:1;transform:none}.mh-tip b{display:block;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#5E7F45;margin-bottom:3px}
 .mh-spot{position:absolute;left:-10000px;top:0;width:300px;height:80px;opacity:0;pointer-events:none;overflow:hidden}.mh-spot.on{display:block}.mh-spot iframe{display:block;border:0;border-radius:12px}
+.mh-exp{max-width:920px;margin:56px auto 0;width:100%}
+.mh-exp h2{margin:0 0 14px;font-size:clamp(22px,2.4vw,28px);letter-spacing:-.01em}
+.mh-exp-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.mh-exp-list li{display:grid;grid-template-columns:210px 1fr 140px;gap:16px;align-items:baseline;padding:14px 2px;border-bottom:1px solid var(--line)}
+.mx-co{font-weight:600}.mx-role{color:var(--muted)}.mx-when{color:var(--muted);font-size:14px;white-space:nowrap;text-align:right}
+.mh-exp-more{display:inline-block;margin-top:14px;font-weight:600;font-size:15px}
+@media (max-width:640px){.mh-exp-list li{grid-template-columns:1fr auto;gap:4px 12px}.mx-role{grid-column:1/-1;grid-row:2}.mx-when{grid-row:1;grid-column:2}}
 .mh-welcome{text-align:center;display:grid;gap:12px;justify-items:center;max-width:760px;margin:0 auto;opacity:0;animation:fdIn 1.2s ease .2s forwards}
 .mh-welcome h1{margin:0;font-size:clamp(28px,3.6vw,46px);line-height:1.1;letter-spacing:-.02em}
 .mh-welcome p{margin:0;font-size:clamp(16px,1.6vw,19px);line-height:1.55;color:var(--muted);max-width:52ch}
@@ -2081,7 +2088,9 @@ function homeView(){
   return `<div class="view mhome">
   <header class="mh-welcome"><h1>Welcome!</h1><p>Ariana is a marketer focused on creating thoughtful customer experiences, from product to digital to events.</p><p class="mh-learn"><span class="mh-learn-h">Hover over</span><span class="mh-learn-t">Tap</span> the items to learn more about me.</p></header>
   <div class="mh-scene2">${SCENE}<div class="mh-tip" id="mhTip" role="status" aria-live="polite"></div></div>
-  <p class="mh-np" id="np" aria-live="polite"></p><div class="mh-spot" id="spot"><div id="spotEmbed"></div></div>
+  <p class="mh-np" id="np" aria-live="polite"></p><div class="mh-spot" id="spot"><div id="spotEmbed"></div></div><section class="mh-exp" aria-labelledby="mhExpH"><h2 id="mhExpH">Experience</h2>
+    <ul class="mh-exp-list">${RESUME.map(([co,title,where,when])=>`<li><span class="mx-co">${co==="Boostability"?`<a class="org-link" href="https://www.boostability.live/" target="_blank" rel="noopener">Boostability</a>`:co==="Amazon Web Services"?`<a class="org-link" href="https://aws.amazon.com/" target="_blank" rel="noopener">Amazon Web Services</a>`:esc(co)}</span><span class="mx-role">${esc(title)}</span><span class="mx-when">${esc(when)}</span></li>`).join("")}</ul>
+    <a class="mh-exp-more" href="#resume">See full résumé →</a></section>
 </div>`;
 }
 const TIPS={
