@@ -1568,7 +1568,13 @@ const SCENE=`<svg viewBox="0 0 1000 560" xmlns="http://www.w3.org/2000/svg" role
  <linearGradient id="clockFace" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A2F2A"/><stop offset="1" stop-color="#151915"/></linearGradient>
  <linearGradient id="clockFaceW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#EEF3F8"/></linearGradient>
  <filter id="ledGlow" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation=".7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-<clipPath id="ballClip"><circle cx="180" cy="257" r="9.4"/></clipPath></defs>
+<clipPath id="ballClip"><circle cx="180" cy="257" r="9.4"/></clipPath>
+ <linearGradient id="clkB2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D8E9F8"/><stop offset=".45" stop-color="#B5D2EE"/><stop offset="1" stop-color="#8FB2D6"/></linearGradient>
+ <linearGradient id="clkTop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EAF4FC"/><stop offset="1" stop-color="#C6DDF2"/></linearGradient>
+ <linearGradient id="lcd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F7F2"/><stop offset="1" stop-color="#E2E9DF"/></linearGradient>
+ <linearGradient id="lcdGloss" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset=".45" stop-color="#fff" stop-opacity=".1"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+ <filter id="inset" x="-10%" y="-20%" width="120%" height="140%"><feOffset dy=".6"/><feGaussianBlur stdDeviation=".5" result="o"/><feComposite in="SourceGraphic" in2="o" operator="over"/></filter>
+</defs>
 <g class="fd" style="--d:0s"><g filter="url(#woodGrain)">
  <rect x="72" y="164" width="196" height="16" fill="#4d3b25" opacity=".16" filter="url(#wsh)"/>
  <path d="M62 150h200l-5-6H67z" fill="#EDD6AE"/>
@@ -1689,14 +1695,22 @@ const SCENE=`<svg viewBox="0 0 1000 560" xmlns="http://www.w3.org/2000/svg" role
  <g fill="#5A4430"><circle cx="195.0" cy="105.7" r=".6"/><circle cx="221.1" cy="105.8" r=".6"/><circle cx="220.0" cy="105.4" r=".6"/><circle cx="212.3" cy="104.5" r=".6"/><circle cx="193.8" cy="104.3" r=".6"/><circle cx="210.2" cy="105.7" r=".6"/><circle cx="201.4" cy="105.1" r=".6"/><circle cx="220.6" cy="105.5" r=".6"/><circle cx="215.6" cy="105.0" r=".6"/><circle cx="213.3" cy="105.0" r=".6"/></g>
 </g></g></g>
 <g transform="translate(155.5 150) scale(1.32) translate(-155 -150)"><g class="fd obj" style="--d:2.2s">
- <ellipse cx="156" cy="150.6" rx="22" ry="2.2" fill="#2a2012" opacity=".32" filter="url(#soft2)"/>
- <path d="M176 129l4-3v19l-4 3z" fill="#7FA3C6"/><path d="M134 129l4-3h42l-4 3z" fill="#DCEBF8"/>
- <rect x="134" y="129" width="42" height="21" rx="3" fill="url(#pblue)" stroke="#7FA3C6" stroke-width=".6"/>
- <rect x="137" y="132" width="36" height="14" rx="1.6" fill="url(#clockFaceW)" stroke="#9DBBD8" stroke-width=".5"/>
- <text id="nyClock" x="151.6" y="142.2" text-anchor="middle" font-family="'Courier New',ui-monospace,monospace" font-weight="700" font-size="9" letter-spacing=".1" fill="#4E78A8">10:30</text>
- <text id="nyAmPm" x="169.6" y="137.4" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="3.2" fill="#4E78A8">PM</text>
- <path d="M138 133.4h22" stroke="#fff" stroke-width="1" opacity=".9"/>
- <rect x="138" y="148.8" width="5" height="1.6" rx=".6" fill="#6E92B8"/><rect x="167" y="148.8" width="5" height="1.6" rx=".6" fill="#6E92B8"/>
+ <ellipse cx="156.5" cy="150.8" rx="23" ry="2.4" fill="#2a2012" opacity=".38" filter="url(#soft2)"/>
+ <path d="M176 128.5l4.5-3.4v19.4l-4.5 3.5z" fill="#7FA3C6"/>
+ <path d="M134 128.5l4.5-3.4h41.5l-4.5 3.4z" fill="url(#clkTop)"/>
+ <rect x="146" y="124.4" width="7" height="1.8" rx=".8" fill="#9FBFDF" stroke="#7FA3C6" stroke-width=".3"/><rect x="157" y="124.4" width="4" height="1.8" rx=".8" fill="#9FBFDF" stroke="#7FA3C6" stroke-width=".3"/>
+ <rect x="134" y="128.5" width="42" height="21" rx="3.4" fill="url(#clkB2)" stroke="#7FA3C6" stroke-width=".6"/>
+ <rect x="134" y="128.5" width="42" height="21" rx="3.4" fill="url(#sideShade)" opacity=".25"/>
+ <path d="M136 129.6h38" stroke="#fff" stroke-width=".8" opacity=".7" stroke-linecap="round"/>
+ <rect x="136.6" y="131.4" width="36.8" height="14.6" rx="2" fill="#6E92B8" opacity=".55"/>
+ <rect x="137.4" y="132.2" width="35.2" height="13.4" rx="1.6" fill="url(#lcd)"/>
+ <path d="M137.4 133.4h35.2" stroke="#000" stroke-width="1" opacity=".08"/>
+ <text x="151.6" y="142.1" text-anchor="middle" font-family="'Courier New',ui-monospace,monospace" font-weight="700" font-size="9" letter-spacing=".1" fill="#4E78A8" opacity=".09">88:88</text>
+ <text id="nyClock" x="151.6" y="142.1" text-anchor="middle" font-family="'Courier New',ui-monospace,monospace" font-weight="700" font-size="9" letter-spacing=".1" fill="#3E6A9C">10:30</text>
+ <text id="nyAmPm" x="169.4" y="137.2" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="3" fill="#3E6A9C">PM</text>
+ <rect x="137.4" y="132.2" width="35.2" height="13.4" rx="1.6" fill="url(#lcdGloss)"/>
+ <circle cx="140" cy="147.4" r=".7" fill="#E3F1FC"/><circle cx="170" cy="147.4" r=".7" fill="#E3F1FC"/>
+ <rect x="138" y="148.8" width="6" height="1.8" rx=".8" fill="#5E7E9E"/><rect x="166" y="148.8" width="6" height="1.8" rx=".8" fill="#5E7E9E"/>
 </g></g>
 <g class="tip" data-tip="New York" tabindex="0"><g transform="translate(819.5 121) scale(1.2) translate(-847 -121)"><g class="fd obj" style="--d:2.9s">
  <ellipse cx="847" cy="121.2" rx="22" ry="2.2" fill="#2a2012" opacity=".42" filter="url(#soft2)"/>
@@ -1945,7 +1959,7 @@ const SCENE=`<svg viewBox="0 0 1000 560" xmlns="http://www.w3.org/2000/svg" role
  <ellipse cx="420" cy="259" rx="18.0" ry="3" fill="url(#blackL)"/><ellipse cx="415.92" cy="258.6" rx="7.48" ry="1" fill="#fff" opacity=".35"/>
  <path d="M406.0 270V291" stroke="#fff" stroke-width="2.4" opacity=".35" stroke-linecap="round"/>
 </g></g></g>
-<g class="tip" data-tip="Café" tabindex="0"><g class="fd obj" style="--d:1.3s"><g transform="translate(538 279) scale(0.7) translate(-206 -446)"> <ellipse cx="210" cy="447" rx="46" ry="3.6" fill="#2a2012" opacity=".36" filter="url(#soft2)"/>
+<g class="tip" data-tip="Mugs" tabindex="0"><g class="fd obj" style="--d:1.3s"><g transform="translate(538 279) scale(0.7) translate(-206 -446)"> <ellipse cx="210" cy="447" rx="46" ry="3.6" fill="#2a2012" opacity=".36" filter="url(#soft2)"/>
  <path d="M240 404c18-6 26 4 24 16s-12 20-24 18" fill="none" stroke="#6F83A6" stroke-width="9.5" stroke-linecap="round"/>
  <path d="M240 404c18-6 26 4 24 16s-12 20-24 18" fill="none" stroke="url(#mugBlue)" stroke-width="7.5" stroke-linecap="round"/>
  <g fill="#8FA3CF"><circle cx="250" cy="401" r="2"/><circle cx="254.5" cy="403" r="2"/><circle cx="252.6" cy="407.5" r="2"/><circle cx="247.4" cy="407.5" r="2"/><circle cx="245.5" cy="403" r="2"/></g><circle cx="250" cy="404.4" r="1.2" fill="#E3C46A"/>
@@ -2013,7 +2027,8 @@ const SCENE=`<svg viewBox="0 0 1000 560" xmlns="http://www.w3.org/2000/svg" role
  <path d="M356 371.4a64 6.4 0 0 1 128 0c-22-5-106-5-128 0z" fill="#000" opacity=".16"/>
  <path d="M352 371.5a68 8.2 0 0 0 136 0" stroke="#fff" stroke-width="1.3" opacity=".75" fill="none"/>
  <ellipse cx="438" cy="374" rx="18" ry="1.8" fill="#fff" opacity=".4"/>
- </g></g><g class="fd obj" style="--d:1.2s"><g transform="translate(628 403) scale(.74 .98)">
+ </g></g></g>
+<g class="fd obj" style="--d:1.2s"><g transform="translate(628 403) scale(.74 .98)">
  <ellipse cx="0" cy="1" rx="26" ry="3.4" fill="#2a2012" opacity=".35" filter="url(#soft2)"/>
  <path d="M-19 0c-3-2-4-6-1-8 1-1 1-3 0-5-2-3-2-6 1-8h38c3 2 3 5 1 8-1 2-1 4 0 5 3 2 2 6-1 8z" fill="url(#babyB)" stroke="#86AED6" stroke-width=".6"/>
  <path d="M-20 -1.5h40" stroke="#E2D6BC" stroke-width="1.4" opacity=".8"/>
@@ -2028,12 +2043,12 @@ const SCENE=`<svg viewBox="0 0 1000 560" xmlns="http://www.w3.org/2000/svg" role
  <rect x="-6.6" y="-100" width="13.2" height="39" rx="2" fill="url(#darkBam)"/>
  <path d="M-6.6 -80h13.2" stroke="#2A170A" stroke-width="1.2"/><path d="M-6.6 -79h13.2" stroke="#9A6E48" stroke-width=".5" opacity=".7"/>
  <ellipse cx="0" cy="-100" rx="6.6" ry="2" fill="#4A2E1A"/><path d="M-3.6 -97v32" stroke="#B08458" stroke-width="1.2" opacity=".5"/>
-</g></g></g></g>
+</g></g></g>
 <g class="fd" style="--d:0s"><g transform="translate(0 -18)">
  <path d="M374.6 274L389.6 274L357.5 446L342.5 446z" fill="url(#bamboo)"/><ellipse cx="382.1" cy="274" rx="7.5" ry="2.2" fill="#C9A26A"/><path d="M644.4 274L659.4 274L691.5 446L676.5 446z" fill="url(#bamboo)"/><ellipse cx="651.9" cy="274" rx="7.5" ry="2.2" fill="#C9A26A"/>
  <path d="M379.1 280L347 440M654.9 280L687 440" stroke="#F6E6C2" stroke-width="2" opacity=".6"/>
 </g></g>
-<g class="tip" data-tip="Matcha" tabindex="0"><g transform="translate(830 424) scale(.92) translate(-855 -441)"><g transform="translate(855 441) scale(.84 1) translate(-855 -441)"><g class="fd" style="--d:2s">
+<g class="tip" data-tip="Coffee" tabindex="0"><g transform="translate(830 424) scale(.92) translate(-855 -441)"><g transform="translate(855 441) scale(.84 1) translate(-855 -441)"><g class="fd" style="--d:2s">
  <ellipse cx="855" cy="447" rx="86" ry="7" fill="#2a2012" opacity=".3" filter="url(#soft2)"/>
  <path d="M771 441v4a84 7.5 0 0 0 168 0v-4z" fill="#A07A4E"/>
  <ellipse cx="855" cy="441" rx="84" ry="7.5" fill="url(#cork)"/>
@@ -2073,12 +2088,13 @@ const TIPS={
  "Teas":"It’s so much fun trying different teas and types of matcha (if only the import tax wasn’t so expensive).",
  "New York at night":"Walking in New York at night is like a new adventure. You see regular things in a different light.",
  "Matcha":"I love my matcha station at home, and I’ve learned to make different syrups that pair well with my daily drink.",
- "Café":"I love finding hidden-gem cafés in every city I’ve lived in.",
+ "Mugs":"I love finding hidden-gem cafés in every city I’ve lived in.",
+ "Coffee":"I’ve started on my coffee journey and have been enjoying making different cold brews.",
  "Snake plant":"Who doesn’t love a snake plant?",
  "Monstera":"One time I saw a little mushroom grow from the dirt of my monstera and immediately had to make sure it was harmless.",
  "Pothos":"Seeing my plants grow gives me so much happiness.",
  "Flowers":"A new set of flowers really brightens up the room, doesn’t it?",
- "Music":"I get easily lost in the beats and rhythm of so many genres, from pop to country to EDM. Click the radio to tune in to a few songs I love.",
+ "Music":"I get easily lost in the beats and rhythm of so many genres, from pop to country to EDM.|Click the radio to tune in to a few songs I love.",
  "Baseball":"I’m a big Red Sox fan, and I’m not afraid to show up in my jersey to a game at Yankee Stadium.",
  "Boston":"Boston is home, and so is Dunkin’ (even when there’s better coffee out there).",
  "New York":"I love New York for all its chaos, beauty, and amazing food.",
@@ -2094,7 +2110,7 @@ function bindClock(){
 }
 function bindTips(){
   const box=document.querySelector(".mh-scene2"), t=document.getElementById("mhTip"); if(!box||!t) return;
-  const show=(el,x,y)=>{const k=el.dataset.tip; t.innerHTML=`<b>${esc(k)}</b><span>${esc(TIPS[k]||"")}</span>`; t.classList.add("on");
+  const show=(el,x,y)=>{const k=el.dataset.tip; const [txt,note]=(TIPS[k]||"").split("|"); t.innerHTML=`<b>${esc(k)}</b><span>${esc(txt)}${note?` <i>${esc(note)}</i>`:""}</span>`; t.classList.add("on");
     const r=box.getBoundingClientRect(), w=t.offsetWidth, h=t.offsetHeight;
     let L=x-r.left-w/2, T=y-r.top-h-14; L=Math.max(6,Math.min(L,r.width-w-6)); if(T<6) T=y-r.top+18;
     t.style.left=L+"px"; t.style.top=T+"px"; };
