@@ -690,6 +690,10 @@ html,body{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org
 @keyframes fdIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .mh-cta{opacity:0;animation:fdIn 1s ease 2.8s forwards}
 @media (prefers-reduced-motion:reduce){.mh-scene2 .fd,.mh-cta{animation:none;opacity:1}}
+.mh-welcome{text-align:center;display:grid;gap:12px;justify-items:center;max-width:760px;margin:0 auto;opacity:0;animation:fdIn 1.2s ease .2s forwards}
+.mh-welcome h1{margin:0;font-size:clamp(28px,3.6vw,46px);line-height:1.1;letter-spacing:-.02em}
+.mh-welcome p{margin:0;font-size:clamp(16px,1.6vw,19px);line-height:1.55;color:var(--muted);max-width:52ch}
+@media (prefers-reduced-motion:reduce){.mh-welcome{animation:none;opacity:1}}
 /* Home doors */
 .door{text-decoration:none;display:grid;gap:10px;align-content:start}
 .door h3{font-size:22px}
@@ -1338,7 +1342,7 @@ const SPOTS={tin:["top",39],holder:["top",51],whisk:["top",62],bowl:["low",45],s
 const KETTLE='<svg viewBox="0 0 150 150" aria-hidden="true"><rect x="22" y="128" width="110" height="16" rx="5" fill="#EDE7DA" stroke="#2F3A1C" stroke-width="2"/><circle cx="104" cy="136" r="3" fill="#2F3A1C"/><path d="M50 40h56l12 86H38z" fill="#F7F3EA" stroke="#2F3A1C" stroke-width="2" stroke-linejoin="round"/><path d="M48 40c0-8 12-12 30-12s30 4 30 12" fill="#F7F3EA" stroke="#2F3A1C" stroke-width="2"/><rect x="70" y="18" width="16" height="10" rx="4" fill="#C9A36F" stroke="#2F3A1C" stroke-width="2"/><path d="M106 52c22 0 30 10 30 30s-6 34-18 40" fill="none" stroke="#C9A36F" stroke-width="9" stroke-linecap="round"/><path d="M44 100C30 96 22 70 10 50" fill="none" stroke="#F7F3EA" stroke-width="7" stroke-linecap="round"/><path d="M44 100C30 96 22 70 10 50" fill="none" stroke="#2F3A1C" stroke-width="2" stroke-dasharray="0" opacity=".9"/></svg>';
 const PLANT='<svg viewBox="0 0 120 170" aria-hidden="true"><path d="M60 110C56 80 40 60 18 52M60 104c4-28 18-48 40-56M60 96C62 70 60 40 56 14" fill="none" stroke="#5E7F3A" stroke-width="2.5"/><path d="M18 52c4-14 20-18 28-10-4 12-18 16-28 10zM100 48c-4-14-20-18-28-10 4 12 18 16 28 10zM56 14c-10 6-12 20-4 28 10-4 12-18 4-28zM34 76c-2-12 10-20 20-16-2 10-10 16-20 16zM82 72c2-12-10-20-20-16 2 10 10 16 20 16zM58 46c-10 2-14 12-10 20 10 0 14-10 10-20z" fill="#7FA34A" stroke="#3F6B22" stroke-width="1.5"/><path d="M34 110h52l-6 54H40z" fill="#F4F2EA" stroke="#2F3A1C" stroke-width="2" stroke-linejoin="round"/><path d="M38 126h44" stroke="#9FC16A" stroke-width="4"/></svg>';
 const FRAME='<svg viewBox="0 0 90 110" aria-hidden="true"><rect x="3" y="3" width="84" height="104" rx="3" fill="#C9A36F" stroke="#2F3A1C" stroke-width="2"/><rect x="12" y="12" width="66" height="86" fill="#F7F3EA"/><path d="M45 88V44M45 60c-10-2-16-10-16-20 10 2 16 10 16 20zM45 52c10-2 16-10 16-20-10 2-16 10-16 20z" fill="#9FC16A" stroke="#3F6B22" stroke-width="1.4"/><circle cx="62" cy="30" r="6" fill="#E9C9A0"/></svg>';
-const SCENE=`<svg viewBox="0 0 1000 520" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A matcha station on bamboo shelves: a pink matcha bowl, a bamboo whisk on a pink holder, an open matcha tin, a sieve, and a bamboo scoop, with a gooseneck kettle and a money plant">
+const SCENE=`<svg viewBox="0 0 1000 520" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A matcha station on bamboo shelves: a ceramic matcha bowl, bamboo whisk, whisk holder, matcha tin, and bamboo scoop, with a gooseneck kettle and a pothos plant">
 <defs>
  <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F0E8"/><stop offset="1" stop-color="#E9E2D4"/></linearGradient>
  <radialGradient id="wallglow" cx=".35" cy=".25" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
@@ -1378,6 +1382,10 @@ const SCENE=`<svg viewBox="0 0 1000 520" xmlns="http://www.w3.org/2000/svg" role
  <linearGradient id="tinW" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#D9DADA"/><stop offset=".3" stop-color="#FBFBFA"/><stop offset=".7" stop-color="#F1F1EF"/><stop offset="1" stop-color="#C9CACA"/></linearGradient>
  <radialGradient id="powder" cx=".45" cy=".4" r=".7"><stop offset="0" stop-color="#A6CB4E"/><stop offset="1" stop-color="#6E9A2B"/></radialGradient>
  <linearGradient id="kettle2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#C9C3B8"/><stop offset=".22" stop-color="#F3F0EA"/><stop offset=".45" stop-color="#FFFFFF"/><stop offset=".78" stop-color="#E4DFD6"/><stop offset="1" stop-color="#B9B2A6"/></linearGradient>
+<linearGradient id="bambooD" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#A9824C"/><stop offset=".5" stop-color="#C6A16A"/><stop offset="1" stop-color="#A07A45"/></linearGradient>
+ <linearGradient id="slatTop" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#E6CB98"/><stop offset="1" stop-color="#CFAE77"/></linearGradient>
+ <pattern id="slatLines" width="408" height="4" patternUnits="userSpaceOnUse"><rect width="408" height="1" y="3" fill="#A88049"/></pattern>
+ <linearGradient id="plankFront" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D2AE74"/><stop offset="1" stop-color="#A9824C"/></linearGradient>
 </defs>
 
 <!-- floating shelf + plant -->
@@ -1430,11 +1438,23 @@ const SCENE=`<svg viewBox="0 0 1000 520" xmlns="http://www.w3.org/2000/svg" role
 </g>
 <!-- bamboo rack -->
 <g class="fd" style="--d:0s">
- <ellipse cx="500" cy="424" rx="200" ry="6" fill="#4a3a22" opacity=".25" filter="url(#soft)"/>
- <rect x="300" y="150" width="14" height="272" rx="4" fill="url(#bamboo)"/><rect x="686" y="150" width="14" height="272" rx="4" fill="url(#bamboo)"/>
- <g stroke="#A07A45" stroke-width="1" opacity=".55"><path d="M300 210h14M300 290h14M300 370h14M686 210h14M686 290h14M686 370h14"/></g>
- <rect x="296" y="232" width="408" height="12" rx="2" fill="url(#slats)"/><rect x="296" y="242" width="408" height="4" fill="#A88049"/>
- <rect x="296" y="336" width="408" height="12" rx="2" fill="url(#slats)"/><rect x="296" y="346" width="408" height="4" fill="#A88049"/>
+ <ellipse cx="510" cy="424" rx="215" ry="8" fill="#4a3a22" opacity=".25" filter="url(#soft)"/>
+ <!-- back legs -->
+ <rect x="318" y="138" width="12" height="272" rx="4" fill="url(#bambooD)"/><rect x="704" y="138" width="12" height="272" rx="4" fill="url(#bambooD)"/>
+ <!-- side braces -->
+ <path d="M308 236l16-14M308 340l16-14M694 236l16-14M694 340l16-14" stroke="#B48B57" stroke-width="5" stroke-linecap="round"/>
+ <!-- top shelf -->
+ <path d="M296 232h408l18-16H314z" fill="url(#slatTop)"/>
+ <path d="M296 232h408l18-16H314z" fill="url(#slatLines)" opacity=".55"/>
+ <rect x="296" y="232" width="408" height="9" rx="1.5" fill="url(#plankFront)"/>
+ <!-- bottom shelf -->
+ <path d="M296 336h408l18-16H314z" fill="url(#slatTop)"/>
+ <path d="M296 336h408l18-16H314z" fill="url(#slatLines)" opacity=".55"/>
+ <rect x="296" y="336" width="408" height="9" rx="1.5" fill="url(#plankFront)"/>
+ <!-- front legs -->
+ <rect x="296" y="150" width="15" height="272" rx="4" fill="url(#bamboo)"/><rect x="690" y="150" width="15" height="272" rx="4" fill="url(#bamboo)"/>
+ <g stroke="#9E7A45" stroke-width="1.2" opacity=".6"><path d="M296 200h15M296 290h15M296 380h15M690 200h15M690 290h15M690 380h15"/></g>
+ <path d="M300 156v260M694 156v260" stroke="#F3E2BC" stroke-width="2" opacity=".6"/>
 </g>
 <!-- matcha tin (top shelf) -->
 <g class="fd obj" style="--d:.9s">
@@ -1481,11 +1501,11 @@ const SCENE=`<svg viewBox="0 0 1000 520" xmlns="http://www.w3.org/2000/svg" role
  <g class="steam" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".8"><path d="M408 266c-6-10 6-14 0-26"/><path d="M424 266c-6-12 8-16 0-30"/><path d="M438 266c-5-9 5-13 0-22"/></g>
 </g>
 <!-- chashaku scoop (bottom shelf) -->
-<g class="fd obj" style="--d:1.8s">
+<g class="fd obj" style="--d:1.8s"><g transform="translate(0 -7)">
  <ellipse cx="575" cy="339" rx="62" ry="3" fill="#3a2e1a" opacity=".28" filter="url(#soft2)"/>
  <path d="M512 334c38-4 74-7 112-10 6-1 13 1 14 4s-4 6-10 7c-38 3-76 4-116 4-3 0-3-4 0-5z" fill="url(#scoop)"/>
  <path d="M566 329l3 5" stroke="#9E7A45" stroke-width="1.2"/>
-</g>
+</g></g>
 <!-- kettle on counter -->
 <g class="fd obj" style="--d:2.2s">
  <ellipse cx="828" cy="424" rx="80" ry="6" fill="#3a2e1a" opacity=".32" filter="url(#soft)"/>
@@ -1505,9 +1525,8 @@ const SCENE=`<svg viewBox="0 0 1000 520" xmlns="http://www.w3.org/2000/svg" role
 `;
 function homeView(){
   return `<div class="view mhome">
-  <header class="mh-head"><span class="label">Welcome in</span><h1>Pull up a seat, I’m Ari.</h1><p>A marketer and strategist in New York.</p></header>
+  <header class="mh-welcome"><h1>Welcome! This is Ariana’s matcha station.</h1><p>Ariana is a marketer focused on creating thoughtful customer experiences, from product to digital to events.</p></header>
   <div class="mh-scene2">${SCENE}</div>
-  <div class="row mh-cta"><a class="btn solid" href="#projects">See my projects</a><a class="btn" href="#work">See my work</a><a class="btn" href="#about">Meet Ari</a></div>
 </div>`;
 }
 function bindMatcha(){}
