@@ -1370,7 +1370,7 @@ const SPOTS={tin:["top",39],holder:["top",51],whisk:["top",62],bowl:["low",45],s
 const KETTLE='<svg viewBox="0 0 150 150" aria-hidden="true"><rect x="22" y="128" width="110" height="16" rx="5" fill="#EDE7DA" stroke="#2F3A1C" stroke-width="2"/><circle cx="104" cy="136" r="3" fill="#2F3A1C"/><path d="M50 40h56l12 86H38z" fill="#F7F3EA" stroke="#2F3A1C" stroke-width="2" stroke-linejoin="round"/><path d="M48 40c0-8 12-12 30-12s30 4 30 12" fill="#F7F3EA" stroke="#2F3A1C" stroke-width="2"/><rect x="70" y="18" width="16" height="10" rx="4" fill="#C9A36F" stroke="#2F3A1C" stroke-width="2"/><path d="M106 52c22 0 30 10 30 30s-6 34-18 40" fill="none" stroke="#C9A36F" stroke-width="9" stroke-linecap="round"/><path d="M44 100C30 96 22 70 10 50" fill="none" stroke="#F7F3EA" stroke-width="7" stroke-linecap="round"/><path d="M44 100C30 96 22 70 10 50" fill="none" stroke="#2F3A1C" stroke-width="2" stroke-dasharray="0" opacity=".9"/></svg>';
 const PLANT='<svg viewBox="0 0 120 170" aria-hidden="true"><path d="M60 110C56 80 40 60 18 52M60 104c4-28 18-48 40-56M60 96C62 70 60 40 56 14" fill="none" stroke="#5E7F3A" stroke-width="2.5"/><path d="M18 52c4-14 20-18 28-10-4 12-18 16-28 10zM100 48c-4-14-20-18-28-10 4 12 18 16 28 10zM56 14c-10 6-12 20-4 28 10-4 12-18 4-28zM34 76c-2-12 10-20 20-16-2 10-10 16-20 16zM82 72c2-12-10-20-20-16 2 10 10 16 20 16zM58 46c-10 2-14 12-10 20 10 0 14-10 10-20z" fill="#7FA34A" stroke="#3F6B22" stroke-width="1.5"/><path d="M34 110h52l-6 54H40z" fill="#F4F2EA" stroke="#2F3A1C" stroke-width="2" stroke-linejoin="round"/><path d="M38 126h44" stroke="#9FC16A" stroke-width="4"/></svg>';
 const FRAME='<svg viewBox="0 0 90 110" aria-hidden="true"><rect x="3" y="3" width="84" height="104" rx="3" fill="#C9A36F" stroke="#2F3A1C" stroke-width="2"/><rect x="12" y="12" width="66" height="86" fill="#F7F3EA"/><path d="M45 88V44M45 60c-10-2-16-10-16-20 10 2 16 10 16 20zM45 52c10-2 16-10 16-20-10 2-16 10-16 20z" fill="#9FC16A" stroke="#3F6B22" stroke-width="1.4"/><circle cx="62" cy="30" r="6" fill="#E9C9A0"/></svg>';
-const SCENE=`<svg viewBox="0 0 1000 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A matcha station: a compact two-tier bamboo stand against the wall with glass jars of loose-leaf, chrysanthemum, and rose tea behind two matcha tins and two mugs on top, and a celadon bowl, a cream bowl with a hand-painted blue grid, and a whisk on a baby blue holder below; a glass vase of pink and yellow tulips and a floral enamel kettle on a cork coaster on the counter; a snake plant and a young monstera, a trailing pothos, a pastel blue radio, a toy taxi with a lit roof light, a framed New York print, a glowing BOS sign lamp, a teddy bear in a red Cornell shirt, and a baseball on the walls">
+const SCENE=`<svg viewBox="0 0 1000 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A matcha station: a compact two-tier bamboo stand against the wall with glass jars of loose-leaf, chrysanthemum, and rose tea behind two matcha tins and two mugs on top, and a celadon bowl, a cream bowl with a hand-painted blue grid, and a whisk on a baby blue holder below; a glass vase of pink and yellow tulips and a floral enamel kettle on a cork coaster on the counter; a snake plant, a digital clock showing New York time, and a young monstera, a trailing pothos, a pastel blue radio, a toy taxi with a lit roof light, a framed New York print, a glowing BOS sign lamp, a teddy bear in a red Cornell shirt, and a baseball on the walls">
 <defs>
  <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F0E8"/><stop offset="1" stop-color="#E9E2D4"/></linearGradient>
  <radialGradient id="wallglow" cx=".35" cy=".25" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
@@ -1563,6 +1563,10 @@ const SCENE=`<svg viewBox="0 0 1000 560" xmlns="http://www.w3.org/2000/svg" role
   <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="g"/></feMerge>
  </filter>
  <radialGradient id="lightPool" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFF4D8" stop-opacity=".45"/><stop offset="1" stop-color="#FFF4D8" stop-opacity="0"/></radialGradient>
+
+ <linearGradient id="clockBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F1EA"/><stop offset="1" stop-color="#D9D3C6"/></linearGradient>
+ <linearGradient id="clockFace" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A2F2A"/><stop offset="1" stop-color="#151915"/></linearGradient>
+ <filter id="ledGlow" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation=".7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 </defs>
 <g class="fd" style="--d:0s"><g filter="url(#woodGrain)">
  <rect x="72" y="164" width="196" height="16" fill="#4d3b25" opacity=".16" filter="url(#wsh)"/>
@@ -1680,6 +1684,17 @@ const SCENE=`<svg viewBox="0 0 1000 560" xmlns="http://www.w3.org/2000/svg" role
  </g></g></g>
  <path d="M184.0 104A24.0 3.4 0 0 0 232.0 104A21.8 2.6 0 0 1 184.0 104Z" fill="#F5EFE4" stroke="#D3C8B8" stroke-width=".6"/>
 </g></g>
+<g class="fd obj" style="--d:2.2s">
+ <ellipse cx="156" cy="150.6" rx="22" ry="2.2" fill="#2a2012" opacity=".32" filter="url(#soft2)"/>
+ <path d="M176 129l4-3v19l-4 3z" fill="#C9C2B4"/><path d="M134 129l4-3h42l-4 3z" fill="#FBF9F4"/>
+ <rect x="134" y="129" width="42" height="21" rx="3" fill="url(#clockBody)" stroke="#C9C2B4" stroke-width=".6"/>
+ <rect x="137" y="132" width="36" height="14" rx="1.6" fill="url(#clockFace)"/>
+ <text id="nyClock" x="151.6" y="142.2" text-anchor="middle" font-family="'Courier New',ui-monospace,monospace" font-weight="700" font-size="8.4" letter-spacing=".2" fill="#9FE0A8" filter="url(#ledGlow)">10:30</text>
+ <text id="nyAmPm" x="169.6" y="137.4" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="2.8" fill="#9FE0A8" opacity=".9">PM</text>
+ <text x="169.6" y="142" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="2.4" fill="#9FE0A8" opacity=".6">NYC</text>
+ <path d="M138 133h20" stroke="#fff" stroke-width=".8" opacity=".12"/>
+ <rect x="138" y="148.8" width="5" height="1.6" rx=".6" fill="#B9B2A4"/><rect x="167" y="148.8" width="5" height="1.6" rx=".6" fill="#B9B2A4"/>
+</g>
 <g class="tip" data-tip="New York" tabindex="0"><g transform="translate(819.5 121) scale(1.2) translate(-847 -121)"><g class="fd obj" style="--d:2.9s">
  <ellipse cx="847" cy="121.2" rx="22" ry="2.2" fill="#2a2012" opacity=".42" filter="url(#soft2)"/>
  <ellipse class="taxiglow" cx="847" cy="95.6" rx="12" ry="7" fill="url(#taxiGlow)"/>
@@ -2066,6 +2081,14 @@ const TIPS={
  "New York":"I love New York for all its chaos, beauty, and amazing food.",
  "Cornell":"MBA candidate at Johnson Cornell Tech, class of 2027."
 };
+let nyTimer=null;
+function bindClock(){
+  const t=document.getElementById("nyClock"), ap=document.getElementById("nyAmPm"); if(!t) return;
+  const fmt=new Intl.DateTimeFormat("en-US",{timeZone:"America/New_York",hour:"numeric",minute:"2-digit",hour12:true});
+  const tick=()=>{ const parts=fmt.formatToParts(new Date()); const h=parts.find(x=>x.type==="hour").value, m=parts.find(x=>x.type==="minute").value, d=(parts.find(x=>x.type==="dayPeriod")||{value:""}).value;
+    if(!document.body.contains(t)){ clearInterval(nyTimer); return; } t.textContent=`${h}:${m}`; if(ap) ap.textContent=d.toUpperCase(); };
+  clearInterval(nyTimer); tick(); nyTimer=setInterval(tick,10000);
+}
 function bindTips(){
   const box=document.querySelector(".mh-scene2"), t=document.getElementById("mhTip"); if(!box||!t) return;
   const show=(el,x,y)=>{const k=el.dataset.tip; t.innerHTML=`<b>${esc(k)}</b><span>${esc(TIPS[k]||"")}</span>`; t.classList.add("on");
@@ -2115,7 +2138,7 @@ function bindMatcha(){
     r.classList.add("on"); crackle();
     np.innerHTML='<span>'+(st.song?`Now playing on Ari FM ${st.fm}: <b>${esc(st.song)}</b> · ${esc(st.artist)}${st.url?` <a href="${st.url}" target="_blank" rel="noopener">Listen on Spotify ↗</a>`:""}`:`📻 Ari FM ${st.fm} · <b>${st.band}</b>`)+'</span>';
     np.classList.add("show"); playSong(st.id); };
-  bindTips();
+  bindTips(); bindClock();
   r.addEventListener("click",tune);
   r.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); tune(); } });
 }
