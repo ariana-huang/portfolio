@@ -754,7 +754,7 @@ html,body{cursor:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/200
 @media (max-width:640px){.mh-exp-list li{grid-template-columns:1fr;gap:8px}.mx-r{grid-template-columns:1fr auto;gap:10px}}
 .mh-welcome{text-align:center;display:grid;gap:12px;justify-items:center;max-width:760px;margin:0 auto;opacity:0;animation:fdIn 1.2s ease .2s forwards}
 .mh-welcome h1{margin:0;font-size:clamp(28px,3.6vw,46px);line-height:1.1;letter-spacing:-.02em}
-.mh-welcome p{margin:0;font-size:clamp(16px,1.6vw,19px);line-height:1.55;color:var(--muted);max-width:52ch}
+.mh-welcome p{margin:0;font-size:clamp(16px,1.6vw,19px);line-height:1.55;color:var(--muted);max-width:64ch}
 @media (prefers-reduced-motion:reduce){.mh-welcome{animation:none;opacity:1}}
 /* Home doors */
 .door{text-decoration:none;display:grid;gap:10px;align-content:start}
@@ -2112,7 +2112,7 @@ const SCENE=`<svg viewBox="0 0 1000 560" xmlns="http://www.w3.org/2000/svg" role
 </svg>`;
 function homeView(){
   return `<div class="view mhome">
-  <header class="mh-welcome"><h1>Welcome!</h1><p>Ariana is a marketer focused on creating thoughtful customer experiences, from product to digital to events.</p><p class="mh-learn"><span class="mh-learn-h">Hover over</span><span class="mh-learn-t">Tap</span> the items to learn more about me.</p></header>
+  <header class="mh-welcome"><h1>Welcome!</h1><p>Ariana is a marketer focused on creating thoughtful customer experiences, from product to digital to events. Over the past five years at AWS and startups, she’s built B2B experience across marketing and sales, from launches to campaigns.</p><p class="mh-learn"><span class="mh-learn-h">Hover over</span><span class="mh-learn-t">Tap</span> the items to learn more about me.</p></header>
   <div class="mh-scene2">${SCENE}<div class="mh-tip" id="mhTip" role="status" aria-live="polite"></div></div>
   <section class="mh-works" aria-labelledby="mhWorksH"><h2 id="mhWorksH">Selected works</h2>
     <div class="mw-grid">${["executive","solutions","resilus","growth"].map(id=>CASES.find(c=>c.id===id)).filter(Boolean).map(c=>{const img=c.shots?c.shots[0]:null; const kick=c.kind==="project"?"Project":(c.org?c.org.name:"Work");
