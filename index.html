@@ -894,9 +894,14 @@ const STICKER = `<svg class="sticker" viewBox="0 0 300 300" role="img" aria-labe
 const CASES = [
   {id:"executive", kind:"work", tint:"sky", name:"Executive Marketing", hook:"Getting 5,000 busy executives to actually show up.",
    stat:"$10B+ pipeline", role:"Digital Marketing Program Manager", when:"Jul 2023–Aug 2025", where:"AWS Global Executive Marketing · New York", org:{name:"AWS",url:"https://aws.amazon.com/"},
-   tags:["Enterprise B2B","Digital marketing","Event marketing","ABM"],
+   tags:["Digital marketing","Event marketing","ABM","Enterprise B2B"],
    setup:"Executives have very full calendars, and re:Invent is AWS’s biggest event of the year. My job was to move the right leaders from “invited” to “in the room,” while running digital campaigns for executive and pan-Amazon engagements, account-based marketing, and sports marketing.",
    did:["Built the re:Invent demand generation strategy in Marketo, aimed at 5,000+ executives","Managed end-to-end digital campaigns for executive and pan-Amazon engagements, ABM, and sports marketing","Shaped audience targeting and personalized engagement for executive events and briefings","Tuned live campaigns in Salesforce and AI-enabled analytics tools on deliverability, open rate, CTR, and unsubscribes","Ran social for the AWS Executive Insights LinkedIn page","Scoped and piloted new event-tech vendors to cut manual work and get real-time feedback"],
+   secs:[["Overview","Executives have very full calendars, and re:Invent is AWS’s biggest event of the year. My job was to move the right leaders from “invited” to “in the room,” while running digital campaigns for executive and pan-Amazon engagements, account-based marketing, and sports marketing.",[]],
+     ["Designing the executive customer journey","",["Built the re:Invent demand generation strategy in Marketo, aimed at 5,000+ executives","Shaped audience targeting and personalized engagement for executive events and briefings"]],
+     ["Strategizing internal and external operations","",["Managed end-to-end digital campaigns for executive and pan-Amazon engagements, ABM, and sports marketing","Scoped and piloted new event-tech vendors to cut manual work and get real-time feedback"]],
+     ["Crafting communication strategy","",["Tuned live campaigns in Salesforce and AI-enabled analytics tools on deliverability, open rate, CTR, and unsubscribes","Ran social for the AWS Executive Insights LinkedIn page"]]],
+   resultsTitle:"Wrapping up",
    results:[["$10B+","marketing pipeline revenue contributed"],["+10%","re:Invent invite-to-attended conversion"],["5,000+","executives targeted"]]},
   {id:"startup", kind:"work", tint:"peach", name:"Startup Marketing", hook:"Getting founders to build on AWS from day one.",
    stat:"AWS Activate", role:"Channels Marketing Manager", when:"Aug 2025–Jun 2026", where:"AWS Integrated Demand Center · New York", org:{name:"AWS",url:"https://aws.amazon.com/"},
@@ -1275,9 +1280,9 @@ function caseView(id){
     ${c.link&&!c.story?`<div class="row"><a class="btn solid" href="${c.link[1]}" target="_blank" rel="noopener">${esc(c.link[0])} ↗</a></div>`:""}
     <div class="prose">
 ${c.story?storyHTML(c):`
-      <section><h2>The setup</h2><p>${orgLink(c,esc(c.setup))}</p></section>
+      ${c.secs?c.secs.map(([h,p,ul])=>`<section><h2>${esc(h)}</h2>${p?`<p>${orgLink(c,esc(p))}</p>`:""}${ul&&ul.length?`<ul>${ul.map(d=>`<li>${esc(d)}</li>`).join("")}</ul>`:""}</section>`).join(""):`<section><h2>The setup</h2><p>${orgLink(c,esc(c.setup))}</p></section>`}
       ${c.map?`<section><h2>Mapping the problem</h2><p>${esc(c.map.text)}</p><figure class="richpic"><img src="${c.map.src}" alt="${esc(c.map.alt)}" loading="lazy"><figcaption>Our rich picture: a broad systems view of sleep for early-stage exploration</figcaption></figure></section>`:""}
-      <section><h2>What I did</h2><ul>${c.did.map(d=>`<li>${esc(d)}</li>`).join("")}</ul></section>
+      ${c.secs?"":`<section><h2>What I did</h2><ul>${c.did.map(d=>`<li>${esc(d)}</li>`).join("")}</ul></section>`}
       ${c.decks?`<section class="decks"><h2>Strategy decks</h2>
         <div class="deck-tabs" role="tablist" aria-label="Strategy decks">${c.decks.map((d,i)=>`<button type="button" role="tab" class="deck-tab" id="dt-${i}" aria-controls="dp-${i}" aria-selected="${i===0}">${esc(d.name)}</button>`).join("")}</div>
         ${c.decks.map((d,i)=>`<div class="deck-panel" role="tabpanel" id="dp-${i}" aria-labelledby="dt-${i}" ${i?"hidden":""}><p class="deck-desc">${esc(d.desc)}</p>${carouselHTML(d.name,c.tint,d.slides)}</div>`).join("")}
@@ -1292,7 +1297,7 @@ ${c.story?storyHTML(c):`
             <button class="car-btn" type="button" data-dir="1" aria-label="Next slide">→</button>
           </div>
         </div></section>`:""}
-      ${c.results.length?`<section><h2>${c.learned?"What we tested":"How it went"}</h2><div class="results">${c.results.map(([n,l])=>`<div class="t-${c.tint}"><span class="n">${esc(n)}</span><span class="l">${esc(l)}</span></div>`).join("")}</div></section>`:""}
+      ${c.results.length?`<section><h2>${c.resultsTitle||(c.learned?"What we tested":"How it went")}</h2><div class="results">${c.results.map(([n,l])=>`<div class="t-${c.tint}"><span class="n">${esc(n)}</span><span class="l">${esc(l)}</span></div>`).join("")}</div></section>`:""}
       ${c.learned?`<section><h2>What we learned</h2><p class="learn-head">${esc(c.learned.head)}</p>${c.learned.body.map(t=>`<p>${esc(t)}</p>`).join("")}<h3 class="learn-sub">What we’d do differently</h3><ul>${c.learned.next.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></section>`:""}
 `}
     </div>
