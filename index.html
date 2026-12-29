@@ -663,6 +663,23 @@ html,body{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org
 .mh-done b{font-size:19px}
 @keyframes mhpop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media (max-width:760px){.mh-stage{grid-template-columns:1fr}.mh-tray{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;padding:10px}.mh-tray>.label{grid-column:1/-1}.mh-slot{grid-template-columns:1fr;justify-items:center;text-align:center;padding:6px 2px;min-height:84px}.mh-slot span{font-size:11px;line-height:1.2}.mh-slot .mh-tool{width:min(48px,calc(var(--w) * .42))}.mh-table{height:300px}.mh-table .mh-tool{width:calc(var(--w) * .72)}}
+.mh-scene{height:clamp(340px,36vw,460px)!important;border-radius:24px!important;box-shadow:none!important;background:linear-gradient(180deg,#F5F0E6 0%,#EFE8DA 70%)!important;overflow:hidden!important}
+.mh-scene.over{box-shadow:0 0 0 4px var(--accent)!important}
+.mh-scene>span[aria-hidden]{position:absolute;pointer-events:none}
+.sc-wallshelf{left:6%;top:21%;width:22%;height:10px;background:#D2B184;border-radius:3px;box-shadow:0 6px 0 -2px #A9824F}
+.sc-wallplant{left:12%;top:2%;width:9%}.sc-wallplant svg,.sc-frame svg,.sc-kettle svg{display:block;width:100%;height:auto}
+.sc-frame{right:8%;top:10%;width:8%}
+.sc-counter{left:2%;right:2%;top:73%;height:5%;background:linear-gradient(180deg,#DDBF92,#C9A36F);border-radius:999px 999px 6px 6px;box-shadow:0 4px 0 #B48B57}
+.sc-cabinet{left:4%;right:4%;top:78%;bottom:0;background:repeating-linear-gradient(90deg,#D8B88A 0 10px,#C9A36F 10px 12px,#D3B183 12px 22px);border-radius:0 0 8px 8px}
+.sc-rack{left:31%;width:38%;top:22%;height:51%}
+.sc-side{position:absolute;bottom:0;width:4%;height:100%;background:repeating-linear-gradient(180deg,#D7B77F 0 14px,#C9A36F 14px 16px);border:1.5px solid #8E6A3A;border-radius:4px}
+.sc-side.l{left:0}.sc-side.r{right:0}
+.sc-plank{position:absolute;left:0;right:0;height:5%;background:repeating-linear-gradient(90deg,#E0C08C 0 18px,#C9A36F 18px 20px);border:1.5px solid #8E6A3A;border-radius:3px}
+.sc-plank.t{top:27%}.sc-plank.b{top:70%}
+.sc-kettle{left:76%;width:14%;bottom:26.6%}
+.mh-scene .mh-hint{top:4%;bottom:auto;height:auto;inset:auto 0 auto 0;color:rgba(90,60,30,.5)}
+.mh-scene .mh-tool{width:calc(var(--w) * .82)!important;z-index:2}
+@media (max-width:760px){.mh-scene{height:320px!important}.mh-scene .mh-tool{width:calc(var(--w) * .5)!important}.sc-frame{display:none}}
 /* Home doors */
 .door{text-decoration:none;display:grid;gap:10px;align-content:start}
 .door h3{font-size:22px}
@@ -1306,19 +1323,29 @@ const TOOLS=[
  {id:"tin",n:"Matcha tin",w:72,svg:'<svg viewBox="0 0 72 104"><ellipse cx="36" cy="99" rx="26" ry="4" fill="rgba(60,40,20,.18)"/><rect x="10" y="26" width="52" height="70" rx="5" fill="#5E7F3A" stroke="#2F3A1C" stroke-width="2"/><rect x="8" y="10" width="56" height="20" rx="5" fill="#3F6B22" stroke="#2F3A1C" stroke-width="2"/><rect x="18" y="44" width="36" height="34" rx="3" fill="#F1E6C4" stroke="#2F3A1C" stroke-width="1.5"/><path d="M26 56h20M26 64h14" stroke="#5E7F3A" stroke-width="3" stroke-linecap="round"/><circle cx="36" cy="18" r="3" fill="#C4DA97"/></svg>'},
  {id:"spoon",n:"Wooden spoon",w:150,svg:'<svg viewBox="0 0 150 40"><ellipse cx="80" cy="34" rx="60" ry="3" fill="rgba(60,40,20,.16)"/><path d="M8 22c40-6 80-10 118-14 6-1 14 0 16 4s-4 8-12 9c-38 3-80 5-122 6-4 0-4-4 0-5z" fill="#D9B07A" stroke="#2F3A1C" stroke-width="2" stroke-linejoin="round"/><path d="M120 12c6 0 14 1 16 4" fill="none" stroke="#2F3A1C" stroke-width="1.2"/><circle cx="133" cy="15" r="3" fill="#9FC16A"/><path d="M52 20l4 6" stroke="#2F3A1C" stroke-width="1.2"/></svg>'}
 ];
-const SPOTS={bowl:[46,64],whisk:[64,52],holder:[78,56],tin:[22,54],spoon:[46,88]};
+const SHELVES=[{id:"top",y:36,x0:33,x1:67},{id:"low",y:58.5,x0:33,x1:67},{id:"counter",y:73,x0:14,x1:74}];
+const SPOTS={tin:["top",39],holder:["top",51],whisk:["top",62],bowl:["low",45],spoon:["counter",22]};
+const KETTLE='<svg viewBox="0 0 150 150" aria-hidden="true"><rect x="22" y="128" width="110" height="16" rx="5" fill="#EDE7DA" stroke="#2F3A1C" stroke-width="2"/><circle cx="104" cy="136" r="3" fill="#2F3A1C"/><path d="M50 40h56l12 86H38z" fill="#F7F3EA" stroke="#2F3A1C" stroke-width="2" stroke-linejoin="round"/><path d="M48 40c0-8 12-12 30-12s30 4 30 12" fill="#F7F3EA" stroke="#2F3A1C" stroke-width="2"/><rect x="70" y="18" width="16" height="10" rx="4" fill="#C9A36F" stroke="#2F3A1C" stroke-width="2"/><path d="M106 52c22 0 30 10 30 30s-6 34-18 40" fill="none" stroke="#C9A36F" stroke-width="9" stroke-linecap="round"/><path d="M44 100C30 96 22 70 10 50" fill="none" stroke="#F7F3EA" stroke-width="7" stroke-linecap="round"/><path d="M44 100C30 96 22 70 10 50" fill="none" stroke="#2F3A1C" stroke-width="2" stroke-dasharray="0" opacity=".9"/></svg>';
+const PLANT='<svg viewBox="0 0 120 170" aria-hidden="true"><path d="M60 110C56 80 40 60 18 52M60 104c4-28 18-48 40-56M60 96C62 70 60 40 56 14" fill="none" stroke="#5E7F3A" stroke-width="2.5"/><path d="M18 52c4-14 20-18 28-10-4 12-18 16-28 10zM100 48c-4-14-20-18-28-10 4 12 18 16 28 10zM56 14c-10 6-12 20-4 28 10-4 12-18 4-28zM34 76c-2-12 10-20 20-16-2 10-10 16-20 16zM82 72c2-12-10-20-20-16 2 10 10 16 20 16zM58 46c-10 2-14 12-10 20 10 0 14-10 10-20z" fill="#7FA34A" stroke="#3F6B22" stroke-width="1.5"/><path d="M34 110h52l-6 54H40z" fill="#F4F2EA" stroke="#2F3A1C" stroke-width="2" stroke-linejoin="round"/><path d="M38 126h44" stroke="#9FC16A" stroke-width="4"/></svg>';
+const FRAME='<svg viewBox="0 0 90 110" aria-hidden="true"><rect x="3" y="3" width="84" height="104" rx="3" fill="#C9A36F" stroke="#2F3A1C" stroke-width="2"/><rect x="12" y="12" width="66" height="86" fill="#F7F3EA"/><path d="M45 88V44M45 60c-10-2-16-10-16-20 10 2 16 10 16 20zM45 52c10-2 16-10 16-20-10 2-16 10-16 20z" fill="#9FC16A" stroke="#3F6B22" stroke-width="1.4"/><circle cx="62" cy="30" r="6" fill="#E9C9A0"/></svg>';
 function homeView(){
   return `<div class="view mhome">
-  <header class="mh-head"><span class="label">Welcome in</span><h1>Pull up a seat, I’m Ari.</h1><p>A marketer and strategist in New York. While you’re here, build your matcha station: drag the tools onto the table.</p></header>
+  <header class="mh-head"><span class="label">Welcome in</span><h1>Pull up a seat, I’m Ari.</h1><p>A marketer and strategist in New York. While you’re here, build your matcha station: drag the tools onto the shelves or the counter.</p></header>
   <div class="mh-stage">
     <aside class="mh-tray" aria-label="Matcha tools">
       <span class="label">Your tools</span>
       ${TOOLS.map(t=>`<div class="mh-slot" data-slot="${t.id}"><button type="button" class="mh-tool" data-id="${t.id}" style="--w:${t.w}px" aria-label="${t.n}. Click or drag to place on the table">${t.svg}</button><span>${t.n}</span></div>`).join("")}
     </aside>
     <div class="mh-tablewrap">
-      <div class="mh-table" aria-label="Table"><span class="mh-hint" id="mhHint">Drop tools here</span></div>
-      <div class="mh-legs" aria-hidden="true"><i></i><i></i></div>
-      <div class="mh-status"><span id="mhCount">0 of ${TOOLS.length} on the table</span><button type="button" class="mh-reset" id="mhReset">Clear the table</button></div>
+      <div class="mh-table mh-scene" aria-label="Matcha station: two bamboo shelves on a counter">
+        <span class="sc-wallshelf" aria-hidden="true"></span><span class="sc-wallplant" aria-hidden="true">${PLANT}</span>
+        <span class="sc-frame" aria-hidden="true">${FRAME}</span>
+        <span class="sc-counter" aria-hidden="true"></span><span class="sc-cabinet" aria-hidden="true"></span>
+        <span class="sc-rack" aria-hidden="true"><i class="sc-side l"></i><i class="sc-side r"></i><i class="sc-plank t"></i><i class="sc-plank b"></i></span>
+        <span class="sc-kettle" aria-hidden="true">${KETTLE}</span>
+        <span class="mh-hint" id="mhHint">Stock the shelves</span>
+      </div>
+      <div class="mh-status"><span id="mhCount">0 of ${TOOLS.length} on the station</span><button type="button" class="mh-reset" id="mhReset">Clear the station</button></div>
     </div>
   </div>
   <div class="mh-done" id="mhDone" hidden><b>Your matcha station is ready. Pour yourself a cup and look around.</b><div class="row"><a class="btn solid" href="#projects">See my projects</a><a class="btn" href="#work">See my work</a><a class="btn" href="#about">Meet Ari</a></div></div>
@@ -1327,8 +1354,8 @@ function homeView(){
 function bindMatcha(){
   const table=document.querySelector(".mh-table"); if(!table) return;
   const count=document.getElementById("mhCount"),done=document.getElementById("mhDone"),hint=document.getElementById("mhHint");
-  const update=()=>{const n=table.querySelectorAll(".mh-tool").length;count.textContent=`${n} of ${TOOLS.length} on the table`;hint.style.opacity=n?0:1;done.hidden=n<TOOLS.length;};
-  const place=(el,x,y)=>{table.appendChild(el);el.classList.add("placed");const minY=el.offsetHeight/table.clientHeight*100+3;el.style.left=x+"%";el.style.top=Math.min(96,Math.max(minY,y))+"%";el.setAttribute("aria-label",el.getAttribute("aria-label").replace("Click or drag to place on the table","On the table. Drag to move, or click to put back"));update();};
+  const update=()=>{const n=table.querySelectorAll(".mh-tool").length;count.textContent=`${n} of ${TOOLS.length} on the station`;hint.style.opacity=n?0:1;done.hidden=n<TOOLS.length;};
+  const place=(el,x,y)=>{table.appendChild(el);el.classList.add("placed");el.style.left=x+"%";el.style.top=y+"%";el.setAttribute("aria-label",el.getAttribute("aria-label").replace("Click or drag to place on the table","On the table. Drag to move, or click to put back"));update();};
   const back=el=>{const slot=document.querySelector(`.mh-slot[data-slot="${el.dataset.id}"]`);el.classList.remove("placed");el.style.left=el.style.top="";slot.prepend(el);el.setAttribute("aria-label",el.getAttribute("aria-label").replace("On the table. Drag to move, or click to put back","Click or drag to place on the table"));update();};
   document.querySelectorAll(".mh-tool").forEach(el=>{
     let sx,sy,moved=false,ghost=null,ox,oy;
@@ -1339,9 +1366,9 @@ function bindMatcha(){
       const tr=table.getBoundingClientRect();table.classList.toggle("over",e.clientX>tr.left&&e.clientX<tr.right&&e.clientY>tr.top&&e.clientY<tr.bottom);});
     el.addEventListener("pointerup",e=>{if(sx==null)return;const wasMoved=moved;sx=null;el.classList.remove("lifting");table.classList.remove("over");
       if(wasMoved){const gr=ghost.getBoundingClientRect();ghost.remove();ghost=null;const tr=table.getBoundingClientRect();const cx=gr.left+gr.width/2,cy=gr.bottom-6;
-        if(cx>tr.left&&cx<tr.right&&cy>tr.top&&cy<tr.bottom+40){const x=Math.min(92,Math.max(8,(cx-tr.left)/tr.width*100)),y=Math.min(94,Math.max(14,(cy-tr.top)/tr.height*100));place(el,x,y);} else if(el.classList.contains("placed")) back(el);
-      } else { if(el.classList.contains("placed")) back(el); else {const [x,y]=SPOTS[el.dataset.id];place(el,x,y);} }});
-    el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();if(el.classList.contains("placed")) back(el); else {const [x,y]=SPOTS[el.dataset.id];place(el,x,y);}}});
+        const px=(cx-tr.left)/tr.width*100,py=(cy-tr.top)/tr.height*100;let best=null,bd=99;SHELVES.forEach(sh=>{if(px>=sh.x0-6&&px<=sh.x1+6){const d=Math.abs(py-sh.y);if(d<bd){bd=d;best=sh}}});if(best&&bd<16&&cx>tr.left&&cx<tr.right){place(el,Math.min(best.x1,Math.max(best.x0,px)),best.y);} else if(el.classList.contains("placed")) back(el);
+      } else { if(el.classList.contains("placed")) back(el); else {const [sid,x]=SPOTS[el.dataset.id];place(el,x,SHELVES.find(q=>q.id===sid).y);} }});
+    el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();if(el.classList.contains("placed")) back(el); else {const [sid,x]=SPOTS[el.dataset.id];place(el,x,SHELVES.find(q=>q.id===sid).y);}}});
     el.addEventListener("click",e=>e.preventDefault());
   });
   document.getElementById("mhReset").addEventListener("click",()=>table.querySelectorAll(".mh-tool").forEach(back));
