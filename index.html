@@ -718,6 +718,7 @@ html,body{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org
 .mh-scene2 .tip:hover,.mh-scene2 .tip:focus-visible,.mh-scene2 #radio:hover{filter:brightness(1.05) drop-shadow(0 0 6px rgba(255,236,170,.55))}
 .mh-tip{position:absolute;z-index:3;max-width:200px;padding:7px 10px;border-radius:10px;background:#E3EED2;color:#2F4424;border:1px solid #C9DCAE;font-size:12px;line-height:1.45;pointer-events:none;opacity:0;transform:translateY(4px);transition:opacity .25s ease,transform .25s ease;box-shadow:0 10px 28px rgba(86,110,60,.16)}
 .mh-tip.on{opacity:1;transform:none}.mh-tip b{display:block;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#5E7F45;margin-bottom:3px}
+.mh-spot{display:none;max-width:420px;margin:10px auto 0;border-radius:12px;overflow:hidden}.mh-spot.on{display:block}.mh-spot iframe{display:block;border:0;border-radius:12px}
 .mh-welcome{text-align:center;display:grid;gap:12px;justify-items:center;max-width:760px;margin:0 auto;opacity:0;animation:fdIn 1.2s ease .2s forwards}
 .mh-welcome h1{margin:0;font-size:clamp(28px,3.6vw,46px);line-height:1.1;letter-spacing:-.02em}
 .mh-welcome p{margin:0;font-size:clamp(16px,1.6vw,19px);line-height:1.55;color:var(--muted);max-width:52ch}
@@ -2047,7 +2048,7 @@ function homeView(){
   return `<div class="view mhome">
   <header class="mh-welcome"><h1>Welcome!</h1><p>Ariana is a marketer focused on creating thoughtful customer experiences, from product to digital to events.</p><p class="mh-learn"><span class="mh-learn-h">Hover over</span><span class="mh-learn-t">Tap</span> the items to learn more about me.</p></header>
   <div class="mh-scene2">${SCENE}<div class="mh-tip" id="mhTip" role="status" aria-live="polite"></div></div>
-  <p class="mh-np" id="np" aria-live="polite"></p>
+  <p class="mh-np" id="np" aria-live="polite"></p><div class="mh-spot" id="spot"><div id="spotEmbed"></div></div>
 </div>`;
 }
 const TIPS={
@@ -2082,7 +2083,28 @@ function bindTips(){
   });
   document.addEventListener("click",e=>{ if(!e.target.closest(".tip,#radio")) hide(); });
 }
-const STATIONS=[{fm:"98.1",song:"Empire State of Mind (Part II) Broken Down",artist:"Alicia Keys",url:"https://open.spotify.com/search/Empire%20State%20of%20Mind%20Part%20II%20Broken%20Down%20Alicia%20Keys"},{fm:"101.5",song:"Just a Dream",artist:"Nelly",url:"https://open.spotify.com/search/Just%20a%20Dream%20Nelly"},{fm:"104.3",song:"Mockingbird",artist:"Eminem",url:"https://open.spotify.com/search/Mockingbird%20Eminem"}];
+const STATIONS=[
+ {fm:"98.1",song:"ごめんね (Gomenne)",artist:"AYANE",id:"2IO8EYYxhOVbvgCFlOq3ol"},
+ {fm:"101.5",song:"This Is What It Feels Like",artist:"Armin van Buuren & Trevor Guthrie",id:"5GjnIpUlLGEIYk052ISOw9"},
+ {fm:"104.3",song:"Sundays",artist:"Emotional Oranges",id:"2yj8xbWxfrW8azD7VDQBER"}];
+STATIONS.forEach(x=>x.url="https://open.spotify.com/track/"+x.id);
+let spAPI=null, spCtl=null, spPending=null, spTried=false;
+function spFallback(){ const box=document.getElementById("spotEmbed"); if(!box||!spPending) return;
+  box.innerHTML=`<iframe title="Spotify player" src="https://open.spotify.com/embed/track/${spPending.split(":").pop()}?utm_source=generator" width="100%" height="80" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>`; }
+function spMake(){ const el=document.getElementById("spotEmbed"); if(!el||!spAPI) return;
+  spAPI.createController(el,{uri:spPending,width:"100%",height:80},c=>{ spCtl=c; c.addListener("ready",()=>{ try{c.play();}catch(e){} }); }); }
+function playSong(id){
+  const wrap=document.getElementById("spot"); if(wrap) wrap.classList.add("on");
+  spPending="spotify:track:"+id;
+  if(spCtl && document.body.contains(spCtl.iframeElement||document.querySelector("#spot iframe"))){ spCtl.loadUri(spPending); try{spCtl.play();}catch(e){} return; }
+  spCtl=null;
+  if(spAPI){ spMake(); return; }
+  if(!spTried){ spTried=true;
+    window.onSpotifyIframeApiReady=api=>{ spAPI=api; spMake(); };
+    const sc=document.createElement("script"); sc.src="https://open.spotify.com/embed/iframe-api/v1"; sc.async=true; sc.onerror=spFallback; document.head.appendChild(sc);
+    setTimeout(()=>{ if(!spAPI) spFallback(); },5000);
+  } else if(!spAPI) spFallback();
+}
 function bindMatcha(){
   const r=document.getElementById("radio"),np=document.getElementById("np"); if(!r||!np) return;
   const pos=[0,24,48]; let i=-1, ac=null;
@@ -2092,7 +2114,7 @@ function bindMatcha(){
     document.getElementById("rknob").style.transform=`rotate(${[-75,0,75][i]}deg)`;
     r.classList.add("on"); crackle();
     np.innerHTML='<span>'+(st.song?`Now playing on Ari FM ${st.fm}: <b>${esc(st.song)}</b> · ${esc(st.artist)}${st.url?` <a href="${st.url}" target="_blank" rel="noopener">Listen on Spotify ↗</a>`:""}`:`📻 Ari FM ${st.fm} · <b>${st.band}</b>`)+'</span>';
-    np.classList.add("show"); };
+    np.classList.add("show"); playSong(st.id); };
   bindTips();
   r.addEventListener("click",tune);
   r.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); tune(); } });
