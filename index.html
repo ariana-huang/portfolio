@@ -719,6 +719,20 @@ html,body{cursor:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/200
 .mh-tip{position:absolute;z-index:3;max-width:200px;padding:7px 10px;border-radius:10px;background:#E3EED2;color:#2F4424;border:1px solid #C9DCAE;font-size:12px;line-height:1.45;pointer-events:none;opacity:0;transform:translateY(4px);transition:opacity .25s ease,transform .25s ease;box-shadow:0 10px 28px rgba(86,110,60,.16)}
 .mh-tip.on{opacity:1;transform:none}.mh-tip b{display:block;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#5E7F45;margin-bottom:3px}
 .mh-spot{position:fixed;left:0;bottom:0;width:300px;height:80px;opacity:.01;pointer-events:none;z-index:-1;overflow:hidden}.mh-spot.show{position:static;width:auto;height:auto;max-width:360px;margin:10px auto 0;opacity:1;pointer-events:auto;z-index:auto}.mh-spot iframe{display:block;border:0;border-radius:12px}.mh-spot-tip{display:none;margin:0 0 6px;text-align:center;font-size:13px;color:var(--muted)}.mh-spot.show .mh-spot-tip{display:block}
+.mh-works{max-width:980px;margin:56px auto 0;width:100%}
+.mh-works h2{margin:0 0 16px;font-size:clamp(22px,2.4vw,28px);letter-spacing:-.01em}
+.mw-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.mw-card{display:flex;flex-direction:column;text-decoration:none;color:inherit;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:rgba(255,255,255,.45);transition:transform .25s ease,box-shadow .25s ease}
+.mw-card:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(86,110,60,.14)}
+.mw-media{aspect-ratio:16/10;display:grid;place-items:center;overflow:hidden}
+.mw-media img{width:100%;height:100%;object-fit:cover;display:block}
+.mw-stat{font-size:clamp(26px,3vw,38px);font-weight:700;letter-spacing:-.02em;padding:0 20px;text-align:center}
+.mw-body{display:grid;gap:6px;padding:16px 18px 18px}
+.mw-kick{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.mw-hook{font-size:17px;font-weight:600;line-height:1.35}
+.mw-go{font-size:14px;font-weight:600;color:var(--accent);margin-top:4px}
+.mw-more{display:flex;gap:20px;margin-top:16px;font-weight:600;font-size:15px}
+@media (max-width:640px){.mw-grid{grid-template-columns:1fr}}
 .mh-exp{max-width:920px;margin:56px auto 0;width:100%}
 .mh-exp h2{margin:0 0 14px;font-size:clamp(22px,2.4vw,28px);letter-spacing:-.01em}
 .mh-exp-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
@@ -2089,9 +2103,10 @@ function homeView(){
   return `<div class="view mhome">
   <header class="mh-welcome"><h1>Welcome!</h1><p>Ariana is a marketer focused on creating thoughtful customer experiences, from product to digital to events.</p><p class="mh-learn"><span class="mh-learn-h">Hover over</span><span class="mh-learn-t">Tap</span> the items to learn more about me.</p></header>
   <div class="mh-scene2">${SCENE}<div class="mh-tip" id="mhTip" role="status" aria-live="polite"></div></div>
-  <p class="mh-np" id="np" aria-live="polite"></p><div class="mh-spot" id="spot"><div id="spotEmbed"></div></div><section class="mh-exp" aria-labelledby="mhExpH"><h2 id="mhExpH">Experience</h2>
-    <ul class="mh-exp-list">${RESUME.reduce((g,r)=>{const l=g[g.length-1]; if(l&&l.co===r[0]) l.roles.push(r); else g.push({co:r[0],roles:[r]}); return g;},[]).map(({co,roles})=>`<li><span class="mx-co">${co==="Boostability"?`<a class="org-link" href="https://www.boostability.live/" target="_blank" rel="noopener">Boostability</a>`:co==="Amazon Web Services"?`<a class="org-link" href="https://aws.amazon.com/" target="_blank" rel="noopener">Amazon Web Services</a>`:esc(co)}</span><span class="mx-roles">${roles.map(([,title,,when])=>`<span class="mx-r"><span class="mx-role">${esc(title.split(",")[0])}</span><span class="mx-when">${esc(when)}</span></span>`).join("")}</span></li>`).join("")}</ul>
-    <a class="mh-exp-more" href="#resume">See full résumé →</a></section>
+  <p class="mh-np" id="np" aria-live="polite"></p><div class="mh-spot" id="spot"><div id="spotEmbed"></div></div><section class="mh-works" aria-labelledby="mhWorksH"><h2 id="mhWorksH">Selected works</h2>
+    <div class="mw-grid">${["resilus","executive","sleeppillow","growth"].map(id=>CASES.find(c=>c.id===id)).filter(Boolean).map(c=>{const img=c.shots?c.shots[0]:null; const kick=c.kind==="project"?"Project":(c.org?c.org.name:"Work");
+      return `<a class="mw-card" href="#case-${c.id}"><span class="mw-media t-${c.tint}">${img?`<img src="${img[0]}" alt="${esc(img[1])}" loading="lazy">`:`<span class="mw-stat">${esc(c.stat||c.name)}</span>`}</span><span class="mw-body"><span class="mw-kick">${esc(kick)} · ${esc(c.name)}</span><span class="mw-hook">${esc(c.hook)}</span><span class="mw-go">Read the case study →</span></span></a>`;}).join("")}</div>
+    <div class="mw-more"><a href="#projects">All projects →</a><a href="#work">All work →</a></div></section>
 </div>`;
 }
 const TIPS={
