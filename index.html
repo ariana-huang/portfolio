@@ -2059,7 +2059,7 @@ const TIPS={
  "Monstera":"One time I saw a little mushroom grow from the dirt of my monstera and immediately had to make sure it was harmless.",
  "Pothos":"Seeing my plants grow gives me so much happiness.",
  "Flowers":"A new set of flowers really brightens up the room, doesn’t it?",
- "Music":"I get easily lost in the beats and rhythm of so many genres, from pop to country to EDM. Click the radio to change the station.",
+ "Music":"I get easily lost in the beats and rhythm of so many genres, from pop to country to EDM. Click the radio to tune in to a few songs I love.",
  "Baseball":"I’m a big Red Sox fan, and I’m not afraid to show up in my jersey to a game at Yankee Stadium.",
  "Boston":"Boston is home, and so is Dunkin’ (even when there’s better coffee out there).",
  "New York":"I love New York for all its chaos, beauty, and amazing food.",
@@ -2082,7 +2082,7 @@ function bindTips(){
   });
   document.addEventListener("click",e=>{ if(!e.target.closest(".tip,#radio")) hide(); });
 }
-const STATIONS=[{fm:"98.1",band:"Pop"},{fm:"101.5",band:"Country"},{fm:"104.3",band:"EDM"}];
+const STATIONS=[{fm:"98.1",song:"Empire State of Mind (Part II) Broken Down",artist:"Alicia Keys",url:"https://open.spotify.com/search/Empire%20State%20of%20Mind%20Part%20II%20Broken%20Down%20Alicia%20Keys"},{fm:"101.5",song:"Just a Dream",artist:"Nelly",url:"https://open.spotify.com/search/Just%20a%20Dream%20Nelly"},{fm:"104.3",song:"Mockingbird",artist:"Eminem",url:"https://open.spotify.com/search/Mockingbird%20Eminem"}];
 function bindMatcha(){
   const r=document.getElementById("radio"),np=document.getElementById("np"); if(!r||!np) return;
   const pos=[0,24,48]; let i=-1, ac=null;
@@ -2091,7 +2091,7 @@ function bindMatcha(){
     document.querySelectorAll("#radio .led").forEach((l,k)=>l.classList.toggle("lit",k===i));
     document.getElementById("rknob").style.transform=`rotate(${[-75,0,75][i]}deg)`;
     r.classList.add("on"); crackle();
-    np.innerHTML='<span>'+(st.song?`Now playing on Ari FM ${st.fm}: <b>${esc(st.song)}</b> · ${esc(st.artist)}${st.url?` <a href="${st.url}" target="_blank" rel="noopener">Listen ↗</a>`:""}`:`📻 Ari FM ${st.fm} · <b>${st.band}</b>`)+'</span>';
+    np.innerHTML='<span>'+(st.song?`Now playing on Ari FM ${st.fm}: <b>${esc(st.song)}</b> · ${esc(st.artist)}${st.url?` <a href="${st.url}" target="_blank" rel="noopener">Listen on Spotify ↗</a>`:""}`:`📻 Ari FM ${st.fm} · <b>${st.band}</b>`)+'</span>';
     np.classList.add("show"); };
   bindTips();
   r.addEventListener("click",tune);
