@@ -609,6 +609,11 @@ button.knob:hover{transform:rotate(40deg)}
 .btn.ghost-soon{border-style:dashed;color:var(--muted);cursor:default}
 .show-media.blank{place-items:center}.blank-in{display:grid;justify-items:center;gap:14px}.blank-txt{font-size:14px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
 .blank-heart{width:clamp(64px,9vw,96px);height:auto;fill:var(--accent)}
+.about-top{padding-top:clamp(32px,6vw,72px)}
+.offclock{display:grid;gap:12px;padding-bottom:8px}
+@media (max-width:760px){.about-top .photostack{height:240px}}
+.oc{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.oc li{border-radius:999px;padding:10px 18px;font-size:16px;font-weight:500;color:var(--ink)}
 /* Home doors */
 .door{text-decoration:none;display:grid;gap:10px;align-content:start}
 .door h3{font-size:22px}
@@ -1233,10 +1238,7 @@ function povView(){
 }
 function aboutView(){
   return `<div class="view">
-  <header class="hello">
-    ${BOWL}
-  </header>
-  <section class="about-intro" aria-label="About me">
+  <section class="about-intro about-top" aria-label="About me">
     <div class="about-copy">
       <h2 class="serif-h">Marketer. Strategist.<span>Customer champion.</span></h2>
       <p>Hey! I’m Ari, a marketer from Boston, Massachusetts, focused on creating exceptional experiences for customers. My career started in tech sales and grew into digital marketing and channels marketing roles.</p>
@@ -1244,21 +1246,7 @@ function aboutView(){
     </div>
     <div class="photostack" aria-label="Seattle, Boston, and New York">${[[4,"Seattle","xMaxYMid","l"],[5,"New York","xMidYMid","r"],[0,"Boston","xMidYMid","c"]].map(([i,city,al,pos])=>`<figure class="pcard p-${pos}">${LANDMARK[i][1].replace(/<text[\s\S]*?<\/text>/g,"").replace('<svg viewBox="0 0 800 420"',`<svg viewBox="0 0 800 420" preserveAspectRatio="${al} slice"`)}<figcaption>${city}</figcaption></figure>`).join("")}</div>
   </section>
-  <section class="sh" aria-labelledby="h-h"><span class="label">Off the clock</span><h2 id="h-h">When I’m not <span class="hi">working</span>.</h2></section>
-  <div class="nowgrid four">${HOBBIES.map(([t,h,p])=>`<section class="panel t-${t}"><h3 style="font-size:22px">${h}</h3><p style="margin:0">${p}</p></section>`).join("")}</div>
-  <section class="journey" aria-labelledby="p-h">
-    <div class="sh"><span class="label">The path so far</span><h2 id="p-h">Boston to New York, <span class="hi">the scenic route</span>.</h2>
-      <p class="note">Press play for the full trip, or tap any stop to jump there.</p></div>
-    <div class="jgrid">
-      <div class="cinema">
-        <div class="bar top"><span class="t">Boston → New York <i>the scenic route</i></span><span id="reel">Scene 1 / 6</span></div>
-        <div class="map t-sky">${mapSVG()}<div class="lm" id="lm" aria-hidden="true"></div></div>
-        <div class="bar bot"><p class="sub" id="sub">Boston · Hometown</p><button class="playbtn" id="playtrip" type="button">▶ Play the trip</button></div>
-      </div>
-      <div class="stop" id="stop" aria-live="polite"></div>
-    </div>
-    <div class="stops" role="tablist" aria-label="Stops">${PATH.map((p,i)=>`<button class="stopbtn" type="button" role="tab" data-i="${i}"><span>${i+1}</span>${p.city}</button>`).join("")}</div>
-  </section>
+  <section class="offclock" aria-label="Off the clock"><span class="label">Off the clock</span><ul class="oc">${HOBBIES.map(([t,h])=>`<li class="t-${t}">${h}</li>`).join("")}</ul></section>
 </div>`;
 }
 
