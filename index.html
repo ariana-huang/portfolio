@@ -145,6 +145,22 @@ html.cc-on,html.cc-on *{cursor:none!important}
  .fly-list li::before{content:counter(f);grid-row:span 2;width:24px;height:24px;border-radius:50%;background:#2F4A2A;color:#F3F7EC;font:700 11px/24px ui-monospace,Menlo,monospace;text-align:center}
  .prose-clean .fly-list b{color:#2F3A2C;font-weight:600}.prose-clean .fly-list span{color:#4C7A2A;font-size:13.5px}
  .em-mails.n4{gap:14px}}
+
+/* phase layout v2: flywheel left (bigger, re:Invent palette), emails right (smaller) */
+.em-ph-body,.em-ph-body.multi{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px;align-items:center}
+.em-ph-body:not(.multi){grid-template-columns:minmax(0,1.35fr) minmax(0,250px)}
+.em-mails.n4{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.em-ph-body:not(.multi) .em-item .em-card{height:330px}
+.em-item .em-kick{margin-top:6px;font-size:10.5px}.em-item .em-subj{font-size:13px;line-height:1.35}.em-item .em-aud{font-size:12.5px;line-height:1.45}
+.fly{padding:22px 18px 16px;border-radius:18px;position:relative;overflow:hidden;
+ background:radial-gradient(120% 90% at 92% 0%,rgba(65,110,239,.55),transparent 55%),radial-gradient(90% 70% at 0% 100%,rgba(233,54,219,.28),transparent 60%),linear-gradient(160deg,#20072E 0%,#232059 100%)}
+.fly::before{content:"";position:absolute;left:18px;right:18px;top:12px;height:1px;background:linear-gradient(90deg,transparent,#B6AD90 20%,#B6AD90 80%,transparent);opacity:.55}
+.fly svg{max-width:600px}
+.fly-cap{color:#B6AD90}
+@media (max-width:900px){.em-ph-body,.em-ph-body.multi,.em-ph-body:not(.multi){grid-template-columns:1fr}}
+@media (max-width:640px){.fly{padding:18px}.prose-clean .fly-list li{color:#fff}.prose-clean .fly-list b{color:#fff}.prose-clean .fly-list span{color:#B9C6FF}.fly-list li::before{background:#5452E3!important}}
+.em-ph-body.multi{align-items:stretch}.em-ph-body.multi .em-item .em-card{aspect-ratio:1/1}.em-ph-body.multi .fly{align-content:center}
+.em-ph-body.multi .em-item .em-aud{display:none}
 </style>
 <title>Ari Huang Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1474,22 +1490,25 @@ const storyHTML=c=>c.story.map((st,i)=>`<section class="story-step">
 </section>`).join("");
 const WORKPLAN={executive:{aud:[2],test:[3]},startup:{test:[2]},solutions:{aud:[2]},growth:{aud:[0]},digital:{test:[3]},sales:{res:[1]}};
 const emWrap=(str,max)=>{const w=String(str).split(" "),out=[];let l="";w.forEach(x=>{if((l+" "+x).trim().length>max&&l){out.push(l);l=x}else l=(l+" "+x).trim()});if(l)out.push(l);return out};
-function flyHTML(ph){const st=ph.fly,n=st.length,cx=260,cy=190,R=104,L=R+26,d2r=Math.PI/180;
+function flyHTML(ph,q){const st=ph.fly,n=st.length,cx=260,cy=190,R=104,L=R+26,d2r=Math.PI/180,u="f"+q;
   const ang=i=>(-90+i*360/n)*d2r;let g="";
   for(let i=0;i<n;i++){const a1=ang(i)+.30,a2=ang(i+1)-.30;
-    g+=`<path d="M${cx+R*Math.cos(a1)} ${cy+R*Math.sin(a1)} A${R} ${R} 0 0 1 ${cx+R*Math.cos(a2)} ${cy+R*Math.sin(a2)}" fill="none" stroke="#4C7A2A" stroke-width="1.6" marker-end="url(#flyArr)"/>`}
+    g+=`<path d="M${cx+R*Math.cos(a1)} ${cy+R*Math.sin(a1)} A${R} ${R} 0 0 1 ${cx+R*Math.cos(a2)} ${cy+R*Math.sin(a2)}" fill="none" stroke="url(#${u}g)" stroke-width="2" stroke-linecap="round" marker-end="url(#${u}a)"/>`}
   st.forEach(([dec,team],i)=>{const a=ang(i),x=cx+R*Math.cos(a),y=cy+R*Math.sin(a),c=Math.cos(a),sn=Math.sin(a);
     const lx=cx+L*c,ly=cy+L*sn,anc=c>.3?"start":c<-.3?"end":"middle";
     const lines=[...emWrap(dec,20).map(t=>[t,1]),...emWrap(team,24).map(t=>[t,0])],lh=14.5;
     let y0=sn<-.6?ly-(lines.length-1)*lh-4:sn>.6?ly+12:ly-(lines.length-1)*lh/2+4;
-    g+=`<circle cx="${x}" cy="${y}" r="14" fill="#2F4A2A"/><text x="${x}" y="${y+4}" text-anchor="middle" font-size="11" font-weight="700" fill="#F3F7EC" font-family="ui-monospace,Menlo,monospace">${i+1}</text>`;
-    g+=`<text text-anchor="${anc}">${lines.map(([t,b],j)=>`<tspan x="${lx}" y="${y0+j*lh}" ${b?'font-size="12.5" font-weight="600" fill="#2F3A2C"':'font-size="11.5" fill="#4C7A2A"'}>${esc(t)}</tspan>`).join("")}</text>`});
+    g+=`<circle cx="${x}" cy="${y}" r="16" fill="#E936DB" opacity=".18"/><circle cx="${x}" cy="${y}" r="13" fill="url(#${u}n)" stroke="#B6AD90" stroke-width=".8"/><text x="${x}" y="${y+4}" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" font-family="ui-monospace,Menlo,monospace">${i+1}</text>`;
+    g+=`<text text-anchor="${anc}">${lines.map(([t,b],j)=>`<tspan x="${lx}" y="${y0+j*lh}" ${b?'font-size="12.5" font-weight="600" fill="#FFFFFF"':'font-size="11.5" fill="#B9C6FF"'}>${esc(t)}</tspan>`).join("")}</text>`});
   return `<figure class="fly"><svg viewBox="0 0 520 380" role="img" aria-label="${esc(ph.k)} decision flywheel" font-family="Geist,system-ui,sans-serif">
-    <defs><marker id="flyArr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4C7A2A"/></marker></defs>
-    <circle class="fly-ring" cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="#C9D4BC" stroke-width="7" stroke-dasharray="2 10" stroke-linecap="round"/>
-    <circle cx="${cx}" cy="${cy}" r="56" fill="#F3F7EC" stroke="#D6DFCA"/>
-    <text x="${cx}" y="${cy-4}" text-anchor="middle" font-size="13.5" font-weight="700" fill="#2F3A2C">${esc(ph.k)}</text>
-    <text x="${cx}" y="${cy+14}" text-anchor="middle" font-size="10" fill="#7D857A" font-family="ui-monospace,Menlo,monospace" letter-spacing=".06em">DECISION LOOP</text>${g}</svg>
+    <defs><linearGradient id="${u}g" x1="120" y1="60" x2="400" y2="320" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#8B5CF6"/><stop offset=".5" stop-color="#416EEF"/><stop offset="1" stop-color="#E936DB"/></linearGradient>
+      <radialGradient id="${u}n" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#6E7BFF"/><stop offset="1" stop-color="#3A1B9C"/></radialGradient>
+      <radialGradient id="${u}c" cx="50%" cy="40%" r="70%"><stop offset="0" stop-color="#2A1452"/><stop offset="1" stop-color="#14051F"/></radialGradient>
+      <marker id="${u}a" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#9DB3FF"/></marker></defs>
+    <circle class="fly-ring" cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="#5452E3" stroke-opacity=".55" stroke-width="7" stroke-dasharray="2 10" stroke-linecap="round"/>
+    <circle cx="${cx}" cy="${cy}" r="58" fill="url(#${u}c)" stroke="#416EEF" stroke-opacity=".8"/>
+    <text x="${cx}" y="${cy-4}" text-anchor="middle" font-size="13.5" font-weight="700" fill="#fff">${esc(ph.k)}</text>
+    <text x="${cx}" y="${cy+14}" text-anchor="middle" font-size="10" fill="#B6AD90" font-family="ui-monospace,Menlo,monospace" letter-spacing=".06em">DECISION LOOP</text>${g}</svg>
     <figcaption class="fly-cap">Teams I partnered with</figcaption>
     <ol class="fly-list">${st.map(([d,t])=>`<li><b>${esc(d)}</b><span>${esc(t)}</span></li>`).join("")}</ol></figure>`}
 const emCard=([k,subj,aud,img,loop])=>`<div class="em-item"><button type="button" class="em-card ${loop?"em-loop":"em-static"}" data-full="${img}" data-alt="${esc(subj)}" aria-label="View full email: ${esc(subj)}">${loop?`<span class="em-loop-track"><img src="${img}" alt="${esc(subj)}" loading="lazy"><i></i><img src="${img}" alt="" aria-hidden="true" loading="lazy"><i></i></span>`:`<img src="${img}" alt="${esc(subj)}" loading="lazy">`}</button>
@@ -1497,7 +1516,7 @@ const emCard=([k,subj,aud,img,loop])=>`<div class="em-item"><button type="button
 function emailsHTML(E){return `<div class="em-set"><h3 class="em-h">Email communication strategy</h3><p>${esc(E.intro)}</p>
   <div class="em-phases">${E.phases.map((ph,i)=>`<div class="em-phase">
     <div class="em-ph-head"><span class="em-ph-n">0${i+1}</span><div><span class="em-ph-k">${esc(ph.k)}</span><span class="em-ph-t">${esc(ph.t)}</span><p>${esc(ph.d)}</p></div></div>
-    <div class="em-ph-body${ph.mails.length>1?" multi":""}"><div class="em-mails n${ph.mails.length}">${ph.mails.map(emCard).join("")}</div>${flyHTML(ph)}</div></div>`).join("")}</div></div>`}
+    <div class="em-ph-body${ph.mails.length>1?" multi":""}">${flyHTML(ph,i)}<div class="em-mails n${ph.mails.length}">${ph.mails.map(emCard).join("")}</div></div></div>`).join("")}</div></div>`}
 function bindLoops(){document.querySelectorAll(".em-loop-track").forEach(t=>{const set=()=>{const h=t.scrollHeight/2;if(h>0)t.style.animationDuration=Math.max(12,h/20)+"s"};const im=t.querySelector("img");im.complete?set():im.addEventListener("load",set,{once:true})})}
 (()=>{let dlg=null;
   document.addEventListener("click",e=>{const c=e.target.closest&&e.target.closest(".em-card");if(!c)return;
