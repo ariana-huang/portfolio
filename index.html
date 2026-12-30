@@ -67,6 +67,18 @@
 .rm-cursor.on{opacity:1}
 .rm-cursor b{display:inline-block;transition:transform .2s ease}.rm-cursor.on b{transform:translateX(2px)}
 @media (hover:hover) and (pointer:fine){.wkf,.wkf *,.wkm,.wkm *{cursor:none!important}}
+
+html.cc-on,html.cc-on *{cursor:none!important}
+.cc{position:fixed;left:0;top:0;z-index:10000;pointer-events:none;opacity:0;transition:opacity .2s ease}
+.cc.show{opacity:1}.cc.hide{opacity:0}
+.cc-in{width:26px;height:26px;margin:-13px 0 0 -13px;transform:rotate(var(--tilt,0deg)) scale(1);transform-origin:50% 50%;transition:scale .25s cubic-bezier(.3,1.6,.5,1)}
+.cc-in svg{display:block;overflow:visible;animation:ccSway 3.2s ease-in-out infinite;transform-origin:50% 50%}
+@keyframes ccSway{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+.cc .cc-head{transform-origin:16px 16px;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.cc.hov .cc-in{scale:1.3}.cc.hov .cc-head{transform:rotate(45deg)}
+.cc.hov .cc-in svg{animation-duration:1.4s}
+.cc.pop .cc-head{animation:ccSpin .55s cubic-bezier(.2,.8,.3,1)}
+@keyframes ccSpin{0%{transform:rotate(0) scale(1)}35%{transform:rotate(200deg) scale(.82)}100%{transform:rotate(360deg) scale(1)}}
 </style>
 <title>Ari Huang Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -2539,6 +2551,25 @@ route();
     else if(on){on=false;pill.classList.remove("on")}},{passive:true});
   document.addEventListener("pointerleave",()=>{on=false;pill.classList.remove("on")});
   addEventListener("hashchange",()=>{on=false;pill.classList.remove("on")});
+})();
+
+(()=>{if(!matchMedia("(hover:hover) and (pointer:fine)").matches||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+  const el=document.createElement("div");el.className="cc";el.setAttribute("aria-hidden","true");
+  el.innerHTML='<div class="cc-in"><svg viewBox="0 0 32 32" width="26" height="26"><defs><radialGradient id="ccg" cx="50%" cy="85%" r="75%"><stop offset="0" stop-color="#8CC665"/><stop offset="1" stop-color="#4F8F33"/></radialGradient></defs><path d="M16.4 16.5 C17 21 18.3 25.5 21.8 29.6" fill="none" stroke="#3F6B26" stroke-width="1.5" stroke-linecap="round"/><g class="cc-head"><g class="ccl" style="--r:42deg" transform="rotate(42 16 16) translate(16 16) scale(1) translate(-16 -16)"><path d="M16 16 C11.2 13.4 8.6 8.6 11.3 6.2 C13.1 4.7 15.3 5.6 16 7.8 C16.7 5.6 18.9 4.7 20.7 6.2 C23.4 8.6 20.8 13.4 16 16 Z" fill="url(#ccg)" stroke="#2E5420" stroke-width=".7" stroke-linejoin="round"/><path d="M12.2 9.6 Q16 12.6 19.8 9.6" fill="none" stroke="#E6F2D3" stroke-opacity=".75" stroke-width="1.1" stroke-linecap="round"/><path d="M16 15.4 L16 7.9" stroke="#2E5420" stroke-opacity=".45" stroke-width=".55"/></g><g class="ccl" style="--r:132deg" transform="rotate(132 16 16) translate(16 16) scale(0.96) translate(-16 -16)"><path d="M16 16 C11.2 13.4 8.6 8.6 11.3 6.2 C13.1 4.7 15.3 5.6 16 7.8 C16.7 5.6 18.9 4.7 20.7 6.2 C23.4 8.6 20.8 13.4 16 16 Z" fill="url(#ccg)" stroke="#2E5420" stroke-width=".7" stroke-linejoin="round"/><path d="M12.2 9.6 Q16 12.6 19.8 9.6" fill="none" stroke="#E6F2D3" stroke-opacity=".75" stroke-width="1.1" stroke-linecap="round"/><path d="M16 15.4 L16 7.9" stroke="#2E5420" stroke-opacity=".45" stroke-width=".55"/></g><g class="ccl" style="--r:224deg" transform="rotate(224 16 16) translate(16 16) scale(1.02) translate(-16 -16)"><path d="M16 16 C11.2 13.4 8.6 8.6 11.3 6.2 C13.1 4.7 15.3 5.6 16 7.8 C16.7 5.6 18.9 4.7 20.7 6.2 C23.4 8.6 20.8 13.4 16 16 Z" fill="url(#ccg)" stroke="#2E5420" stroke-width=".7" stroke-linejoin="round"/><path d="M12.2 9.6 Q16 12.6 19.8 9.6" fill="none" stroke="#E6F2D3" stroke-opacity=".75" stroke-width="1.1" stroke-linecap="round"/><path d="M16 15.4 L16 7.9" stroke="#2E5420" stroke-opacity=".45" stroke-width=".55"/></g><g class="ccl" style="--r:314deg" transform="rotate(314 16 16) translate(16 16) scale(0.98) translate(-16 -16)"><path d="M16 16 C11.2 13.4 8.6 8.6 11.3 6.2 C13.1 4.7 15.3 5.6 16 7.8 C16.7 5.6 18.9 4.7 20.7 6.2 C23.4 8.6 20.8 13.4 16 16 Z" fill="url(#ccg)" stroke="#2E5420" stroke-width=".7" stroke-linejoin="round"/><path d="M12.2 9.6 Q16 12.6 19.8 9.6" fill="none" stroke="#E6F2D3" stroke-opacity=".75" stroke-width="1.1" stroke-linecap="round"/><path d="M16 15.4 L16 7.9" stroke="#2E5420" stroke-opacity=".45" stroke-width=".55"/></g><circle cx="16" cy="16" r=".9" fill="#2E5420"/></g></svg></div>';document.body.appendChild(el);document.documentElement.classList.add("cc-on");
+  const inner=el.firstChild;let x=-100,y=-100,px=x,vx=0,tilt=0,raf=0,shown=false;
+  const CLICK='a,button,[role=button],label,select,summary,input,textarea,.obj,.pcard,.fcard,.q-dot,.tl-go,.tip,.mw-card';
+  function loop(){vx=vx*.85+(x-px)*.15;px=x;tilt+=((Math.max(-28,Math.min(28,vx*2.2)))-tilt)*.18;
+    el.style.transform=`translate(${x}px,${y}px)`;inner.style.setProperty("--tilt",tilt.toFixed(2)+"deg");
+    raf=(Math.abs(tilt)>.05||Math.abs(vx)>.05)?requestAnimationFrame(loop):0}
+  document.addEventListener("pointermove",e=>{x=e.clientX;y=e.clientY;
+    if(!shown){shown=true;el.classList.add("show");px=x}
+    const t=e.target.closest?e.target:null;
+    el.classList.toggle("hov",!!(t&&t.closest(CLICK)));
+    el.classList.toggle("hide",!!(t&&t.closest(".wkf,.wkm")));
+    if(!raf)raf=requestAnimationFrame(loop)},{passive:true});
+  document.addEventListener("pointerdown",()=>{el.classList.remove("pop");void el.offsetWidth;el.classList.add("pop")});
+  document.documentElement.addEventListener("mouseleave",()=>{shown=false;el.classList.remove("show")});
+  addEventListener("blur",()=>{shown=false;el.classList.remove("show")});
 })();
 </script>
 
