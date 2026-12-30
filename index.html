@@ -1085,7 +1085,7 @@ const CASES = [
    stat:"$10B+ pipeline", role:"Digital Marketing Program Manager", when:"May 2025–Dec 2025", where:"AWS Global Executive Marketing · New York", org:{name:"AWS",url:"https://aws.amazon.com/"},
    tags:["Digital marketing","Event marketing","ABM","Enterprise B2B"],
    hideOutcome:true,
-   emails:{intro:"Every email went out through Marketo to its own qualified segment, so each executive got the version, language, and timing meant for them. The program ran in three phases.",
+   emails:{intro:"Once targeting was locked, every email went out through Marketo to its own qualified segment built on those criteria, so each executive got the version, language, and timing meant for them. The program ran in three phases.",
      phases:[
       {k:"Pre-event",t:"Invite and convert",d:"Get the right executives registered before the Sept. 30 close.",
        mails:[["Core invitation","You’re Invited to Executive Summit at AWS re:Invent","The main invitation for qualified business leaders.","images/exec-email-invite.jpg",1],
@@ -1099,7 +1099,9 @@ const CASES = [
       {k:"Post-event",t:"Follow up and learn",d:"Thank attendees, extend the content, and collect feedback for next year.",
        mails:[["Thank-you and survey","Thank you for joining us at Executive Summit at AWS re:Invent 2025","On-demand sessions, plus a feedback survey with a $100 AWS credit incentive.","images/exec-email-post.jpg",1]],
        fly:[["Package on-demand sessions","Content and video teams"],["Design the survey","Research and survey vendor"],["Approve credits and privacy terms","Legal and finance"],["Hand off engaged leads","Sales and account teams"],["Feed learnings into next year","Event program team"]]}]},
-      setup:"Executives have very full calendars, and re:Invent is AWS’s biggest event of the year. My job was to move the right leaders from “invited” to “in the room,” while running digital campaigns for executive and pan-Amazon engagements, account-based marketing, and sports marketing.",
+      setup:"AWS re:Invent is AWS’s largest event of the year: one week in Las Vegas where tech customers and partners come together in one shared space. Inside it, the Executive Track is built for the top of the top, senior executives across industries whose decisions shape where technology goes next.",
+   setup2:"I ran the digital campaigns that brought these leaders in. For them, the Executive Track meant 1:1 conversations with senior leadership across Amazon, not just AWS, plus invite-only, non-transferable experiences like Leaders Circle and the AWS Pro-Am.",
+   roadblocks:["Every seat had to go to the right person, and no single signal could decide who that was. Qualifying an executive meant weighing annual spend, estimated growth rate, title and decision-making power, and how closely their account manager and AWS senior leadership were already partnering with them.","That meant targeting couldn’t be a list pull. Sales, account teams, program managers, and leadership all had to agree on who qualified before a single email went out."],
    did:["Built the re:Invent demand generation strategy in Marketo, aimed at 5,000+ executives","Managed end-to-end digital campaigns for executive and pan-Amazon engagements, ABM, and sports marketing","Shaped audience targeting and personalized engagement for executive events and briefings","Tuned live campaigns in Salesforce and AI-enabled analytics tools on deliverability, open rate, CTR, and unsubscribes","Ran social for the AWS Executive Insights LinkedIn page","Scoped and piloted new event-tech vendors to cut manual work and get real-time feedback"],
    secs:[["Overview","Executives have very full calendars, and re:Invent is AWS’s biggest event of the year. My job was to move the right leaders from “invited” to “in the room,” while running digital campaigns for executive and pan-Amazon engagements, account-based marketing, and sports marketing.",[]],
      ["Designing the executive customer journey","",["Built the re:Invent demand generation strategy in Marketo, aimed at 5,000+ executives","Shaped audience targeting and personalized engagement for executive events and briefings"]],
@@ -1398,7 +1400,7 @@ const wkCard=(c,i)=>`<a class="card wk" href="#case-${c.id}">
   <h3>${esc(c.hook)}</h3>
   <div class="wk-foot"><span class="wk-stat"><i></i>${esc(c.stat)}</span><span class="go">Read <b>→</b></span></div></div></a>`;
 const WKBLURB={
- executive:"Moving AWS’s executive invitees from “invited” to “in the room” at re:Invent, with digital campaigns and account-based marketing behind it.",
+ executive:"Bringing top executives across industries to the AWS re:Invent Executive Track, with Marketo campaigns built on strict qualification criteria.",
  solutions:"Localizing multi-language launches across EMEA so the message landed the same way in every market and every channel.",
  growth:"Positioning an AI study copilot for students and faculty, then growing it through organic LinkedIn and events with no ad spend.",
  startup:"Running the AWS Activate email program that moved founders from sign-up to building on AWS.",
@@ -1554,9 +1556,9 @@ function workHTML(c){
   const sec=(h,body)=>`<section class="${body?"":"sec-empty"}"><h2>${h}</h2>${body||""}</section>`;
   const r0=c.results[0];
   return `
-      ${sec("Overview",`<p>${orgLink(c,esc(c.setup))}</p>${[...pick("res"),...pick("aud")].map(t=>`<p>${esc(t)}.</p>`).join("")}<dl class="ov-facts"><div><dt>Role</dt><dd>${esc(c.role)}</dd></div><div><dt>Duration</dt><dd>${esc(c.when)}</dd></div><div><dt>Where</dt><dd>${orgLink(c,esc(c.where))}</dd></div></dl>`)}
+      ${sec("Overview",`<p>${orgLink(c,esc(c.setup))}</p>${c.setup2?`<p>${esc(c.setup2)}</p>`:[...pick("res"),...pick("aud")].map(t=>`<p>${esc(t)}.</p>`).join("")}<dl class="ov-facts"><div><dt>Role</dt><dd>${esc(c.role)}</dd></div><div><dt>Duration</dt><dd>${esc(c.when)}</dd></div><div><dt>Where</dt><dd>${orgLink(c,esc(c.where))}</dd></div></dl>`)}
       ${sec("Outcome",r0&&!c.hideOutcome?`<p class="out-line t-${c.tint}"><b>${esc(r0[0])}</b> ${esc(r0[1])}</p>`:"")}
-      ${sec("Problems / roadblocks","")}
+      ${sec("Problems / roadblocks",c.roadblocks?c.roadblocks.map(t=>`<p>${esc(t)}</p>`).join(""):"")}
       ${sec("Proposed solutions",ul(rest))}
       <section class="decks"><h2>Design process</h2>${c.emails?emailsHTML(c.emails):""}${c.decks?`
         <div class="deck-tabs" role="tablist" aria-label="Strategy decks">${c.decks.map((d,i)=>`<button type="button" role="tab" class="deck-tab" id="dt-${i}" aria-controls="dp-${i}" aria-selected="${i===0}">${esc(d.name)}</button>`).join("")}</div>
