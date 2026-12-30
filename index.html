@@ -181,6 +181,8 @@ html.cc-on,html.cc-on *{cursor:none!important}
  .path-dot{grid-row:span 2;margin:0}
  .path-steps li:not(:last-child)::after{display:none}
  .path-head{justify-items:start;text-align:left}}
+.case-head .cover.cover-photo{padding:0;background:#20072E;overflow:hidden}.case-head .cover.cover-photo img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+.case-head .cover.cover-photo .cover-img{padding:0;object-fit:cover;filter:none;transform:none}
 </style>
 <title>Ari Huang Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1084,6 +1086,7 @@ const CASES = [
   {id:"executive", kind:"work", tint:"sky", name:"Executive Marketing", hook:"Executive Track at re:Invent 2025",
    stat:"$10B+ pipeline", role:"Digital Marketing Program Manager", when:"May 2025–Dec 2025", where:"AWS Global Executive Marketing · New York", org:{name:"AWS",url:"https://aws.amazon.com/"},
    tags:["Digital marketing","Event marketing","ABM","Enterprise B2B"],
+   headImg:["images/exec-collage.jpg","Collage of photos from the Executive Summit emails: the main stage, fireside chats, the audience, and a networking roundtable"],
    hideOutcome:true,
    emails:{intro:"Once targeting was locked, every email went out through Marketo to its own qualified segment built on those criteria, so each executive got the version, language, and timing meant for them. The program ran in three phases.",
      phases:[
@@ -1581,7 +1584,7 @@ function caseView(id){
         ${c.problem?`<div class="callout t-${c.tint}"><span class="label">${esc(c.problem[0])}</span><p>${esc(c.problem[1])}</p></div>`:""}
         ${c.facts?`<div class="facts head-facts">${c.facts.map(([l,v])=>`<div><span class="label">${esc(l)}</span><b>${esc(v)}</b></div>`).join("")}</div>`:""}
         ${c.exec&&c.facts?`<div class="exec"><span class="label">My role</span><p>${esc(c.exec)}</p></div>`:""}</div>
-      ${c.noCover?"":`<div class="cover t-${c.tint}">${c.shots?`<img src="${c.shots[1]?c.shots[1][0]:c.shots[0][0]}" alt="${esc((c.shots[1]||c.shots[0])[1])}">`:coverHTML(c)}</div>`}
+      ${c.noCover?"":`<div class="cover t-${c.tint}${c.headImg?" cover-photo":""}">${c.headImg?`<img class="cover-img" src="${c.headImg[0]}" alt="${esc(c.headImg[1])}">`:c.shots?`<img src="${c.shots[1]?c.shots[1][0]:c.shots[0][0]}" alt="${esc((c.shots[1]||c.shots[0])[1])}">`:coverHTML(c)}</div>`}
     </header>
     ${c.story||c.kind==="work"?"":`<div class="facts"><div><span class="label">Role</span><b>${esc(c.role)}</b></div><div><span class="label">Duration</span><b>${esc(c.when)}</b></div><div><span class="label">Where</span><b>${orgLink(c,esc(c.where))}</b></div></div>${c.exec?`<div class="exec"><span class="label">My role</span><p>${esc(c.exec)}</p></div>`:""}`}
     ${c.link&&!c.story?`<div class="row"><a class="btn solid" href="${c.link[1]}" target="_blank" rel="noopener">${esc(c.link[0])} ↗</a></div>`:""}
