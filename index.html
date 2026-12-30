@@ -51,7 +51,7 @@
 .wkf-meta{margin:0;font-size:15.5px;line-height:1.6;color:#7D857A}
 .wkf-foot{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
 .wkf-stat{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;font-weight:600;color:#2F3A2C;padding:5px 10px;border:1px solid #C9D4BC;border-radius:6px;background:#F3F7EC}
-.wkf-go{font-size:15.5px;font-weight:600;color:#2F5A23}.wkf-go b{display:inline-block;transition:transform .18s ease}.wkf:hover .wkf-go b,.wkm:hover .wkm-cap{transform:translateX(3px)}
+.wkf-go{font-size:15.5px;font-weight:600;color:#2F5A23}.wkf-go b{display:inline-block;margin-left:2px;opacity:0;transform:translateX(-6px);transition:opacity .18s ease,transform .18s ease}.wkf:hover .wkf-go b,.wkf:focus-visible .wkf-go b{opacity:1;transform:translateX(2px)}.wkm:hover .wkm-cap{transform:translateX(3px)}@media (hover:none){.wkf-go b{opacity:1;transform:none}}
 .wk-more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
 .wkm{display:grid;gap:14px;align-content:start;text-decoration:none;color:inherit}
 .wkm-vis{aspect-ratio:4/3;border-radius:18px;background:#E3EAD8;display:grid;place-items:center;overflow:hidden;transition:transform .2s ease}
@@ -1283,7 +1283,7 @@ function workView(){
         <p class="wkf-blurb">${esc(WKBLURB[c.id]||"")}</p>
         <hr>
         <p class="wkf-meta">${esc(c.role)} at ${esc(org(c))}. ${esc(c.tags.slice(0,2).join(", "))}.</p>
-        <div class="wkf-foot"><span class="wkf-stat">${esc(c.stat)}</span><span class="wkf-go">Read the case study <b>→</b></span></div>
+        <div class="wkf-foot"><span class="wkf-stat">${esc(c.stat)}</span><span class="wkf-go">Read more <b aria-hidden="true">→</b></span></div>
       </div>
     </a>`).join("")}</div></section>
   <section class="wk-sec"><h2 class="wk-h">More work</h2>
