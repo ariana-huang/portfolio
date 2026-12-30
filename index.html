@@ -74,6 +74,25 @@ html.cc-on,html.cc-on *{cursor:none!important}
 .cc.hov .cc-in svg{animation-duration:1.4s}
 .cc.pop .cc-head{animation:ccSpin .55s cubic-bezier(.2,.8,.3,1)}
 @keyframes ccSpin{0%{transform:rotate(0) scale(1)}35%{transform:rotate(200deg) scale(.82)}100%{transform:rotate(360deg) scale(1)}}
+
+.em-set{display:grid;gap:14px;margin-bottom:28px}
+.prose-clean .em-h{margin:6px 0 0;font-size:17px;font-weight:600;letter-spacing:-.01em;color:#2F3A2C;text-transform:none}
+.em-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:10px}
+.em-card{all:unset;box-sizing:border-box;display:grid;gap:8px;align-content:start;cursor:pointer}
+.em-shot{display:block;aspect-ratio:3/4;border-radius:12px;overflow:hidden;background:#0B0B12;border:1px solid #D6DFCA;box-shadow:0 12px 26px -20px rgba(20,30,15,.6);transition:transform .2s ease,box-shadow .2s ease}
+.em-shot img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.em-card:hover .em-shot,.em-card:focus-visible .em-shot{transform:translateY(-3px);box-shadow:0 20px 34px -22px rgba(20,30,15,.7)}
+.em-card:focus-visible .em-shot{outline:2px solid #4C7A2A;outline-offset:3px}
+.em-kick{margin-top:6px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#4C7A2A;font-weight:600}
+.em-subj{font-size:14.5px;line-height:1.4;font-weight:600;color:#2F3A2C}
+.em-aud{font-size:14px;line-height:1.55;color:#7D857A}
+.em-dlg{border:0;padding:0;background:transparent;max-width:min(680px,94vw);max-height:92vh;overflow:visible}
+.em-dlg::backdrop{background:rgba(18,24,15,.72);backdrop-filter:blur(3px)}
+.em-dlg-in{max-height:92vh;overflow:auto;border-radius:14px;background:#000}
+.em-dlg-in img{display:block;width:100%;height:auto}
+.em-x{position:absolute;top:-14px;right:-14px;width:36px;height:36px;border-radius:50%;border:0;background:#F3F7EC;color:#1F2A1C;font-size:22px;line-height:1;box-shadow:0 6px 16px -6px rgba(0,0,0,.5)}
+@media (max-width:900px){.em-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:420px){.em-grid{gap:14px}.em-x{top:8px;right:8px}}
 </style>
 <title>Ari Huang Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -977,7 +996,12 @@ const CASES = [
   {id:"executive", kind:"work", tint:"sky", name:"Executive Marketing", hook:"Executive Track at re:Invent 2025",
    stat:"$10B+ pipeline", role:"Digital Marketing Program Manager", when:"May 2025–Dec 2025", where:"AWS Global Executive Marketing · New York", org:{name:"AWS",url:"https://aws.amazon.com/"},
    tags:["Digital marketing","Event marketing","ABM","Enterprise B2B"],
-   setup:"Executives have very full calendars, and re:Invent is AWS’s biggest event of the year. My job was to move the right leaders from “invited” to “in the room,” while running digital campaigns for executive and pan-Amazon engagements, account-based marketing, and sports marketing.",
+   emails:{intro:"Every invitation went out through Marketo to its own qualified segment, so each executive got the version, language, and timing meant for them.",
+     list:[["Core invitation","You’re Invited to Executive Summit at AWS re:Invent","The main invitation for qualified business leaders.","images/exec-email-invite.jpg"],
+       ["Top-tier invitation","You’re Invited to Leaders Circle and Executive Summit at AWS re:Invent","A private reception hosted on behalf of the AWS CEO, plus Summit access, as a thank-you to key strategic customers.","images/exec-email-leaders.jpg"],
+       ["Localized","誠摯邀請您參加 AWS re:Invent 的 Executive Summit","The same invitation in Traditional Chinese, for executives in that market.","images/exec-email-zh.jpg"],
+       ["Reminder","Act Now: Executive Summit at AWS re:Invent Registration Closes Sept. 30","A deadline reminder to drive registrations before the Sept. 30 close.","images/exec-email-reminder.jpg"]]},
+      setup:"Executives have very full calendars, and re:Invent is AWS’s biggest event of the year. My job was to move the right leaders from “invited” to “in the room,” while running digital campaigns for executive and pan-Amazon engagements, account-based marketing, and sports marketing.",
    did:["Built the re:Invent demand generation strategy in Marketo, aimed at 5,000+ executives","Managed end-to-end digital campaigns for executive and pan-Amazon engagements, ABM, and sports marketing","Shaped audience targeting and personalized engagement for executive events and briefings","Tuned live campaigns in Salesforce and AI-enabled analytics tools on deliverability, open rate, CTR, and unsubscribes","Ran social for the AWS Executive Insights LinkedIn page","Scoped and piloted new event-tech vendors to cut manual work and get real-time feedback"],
    secs:[["Overview","Executives have very full calendars, and re:Invent is AWS’s biggest event of the year. My job was to move the right leaders from “invited” to “in the room,” while running digital campaigns for executive and pan-Amazon engagements, account-based marketing, and sports marketing.",[]],
      ["Designing the executive customer journey","",["Built the re:Invent demand generation strategy in Marketo, aimed at 5,000+ executives","Shaped audience targeting and personalized engagement for executive events and briefings"]],
@@ -1387,6 +1411,18 @@ const storyHTML=c=>c.story.map((st,i)=>`<section class="story-step">
   ${st.slides?carouselHTML(c.name+": "+st.title,c.tint,st.slides):""}
 </section>`).join("");
 const WORKPLAN={executive:{aud:[2],test:[3]},startup:{test:[2]},solutions:{aud:[2]},growth:{aud:[0]},digital:{test:[3]},sales:{res:[1]}};
+function emailsHTML(E){return `<div class="em-set"><h3 class="em-h">Email communication strategy</h3><p>${esc(E.intro)}</p>
+  <div class="em-grid">${E.list.map(([k,subj,aud,img],i)=>`<button type="button" class="em-card" data-full="${img}" data-alt="${esc(subj)}" aria-label="View full email: ${esc(subj)}">
+    <span class="em-shot"><img src="${img}" alt="${esc(subj)}" loading="lazy"></span>
+    <span class="em-kick">${String(i+1).padStart(2,"0")} · ${esc(k)}</span>
+    <span class="em-subj">${esc(subj)}</span>
+    <span class="em-aud">${esc(aud)}</span></button>`).join("")}</div></div>`}
+(()=>{let dlg=null;
+  document.addEventListener("click",e=>{const c=e.target.closest&&e.target.closest(".em-card");if(!c)return;
+    if(!dlg){dlg=document.createElement("dialog");dlg.className="em-dlg";dlg.innerHTML='<button type="button" class="em-x" aria-label="Close">×</button><div class="em-dlg-in"><img alt=""></div>';document.body.appendChild(dlg);
+      dlg.addEventListener("click",ev=>{if(ev.target===dlg||ev.target.closest(".em-x"))dlg.close()})}
+    const im=dlg.querySelector("img");im.src=c.dataset.full;im.alt=c.dataset.alt;dlg.querySelector(".em-dlg-in").scrollTop=0;dlg.showModal()});
+})();
 function workHTML(c){
   const P=WORKPLAN[c.id]||{}, used=new Set([...(P.res||[]),...(P.aud||[]),...(P.test||[])]);
   const pick=k=>(P[k]||[]).map(i=>c.did[i]).filter(Boolean), rest=c.did.filter((_,i)=>!used.has(i));
@@ -1398,7 +1434,7 @@ function workHTML(c){
       ${sec("Outcome",r0?`<p class="out-line t-${c.tint}"><b>${esc(r0[0])}</b> ${esc(r0[1])}</p>`:"")}
       ${sec("Problem","")}
       ${sec("Proposed solutions",ul(rest))}
-      <section class="decks"><h2>Design process</h2>${c.decks?`
+      <section class="decks"><h2>Design process</h2>${c.emails?emailsHTML(c.emails):""}${c.decks?`
         <div class="deck-tabs" role="tablist" aria-label="Strategy decks">${c.decks.map((d,i)=>`<button type="button" role="tab" class="deck-tab" id="dt-${i}" aria-controls="dp-${i}" aria-selected="${i===0}">${esc(d.name)}</button>`).join("")}</div>
         ${c.decks.map((d,i)=>`<div class="deck-panel" role="tabpanel" id="dp-${i}" aria-labelledby="dt-${i}" ${i?"hidden":""}><p class="deck-desc">${esc(d.desc)}</p>${carouselHTML(d.name,c.tint,d.slides)}</div>`).join("")}
       `:""}</section>
