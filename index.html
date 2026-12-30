@@ -194,6 +194,7 @@ body>nav>.wrap>.links{margin-left:auto}
 .to-top:hover{color:#2F5A23;transform:translateY(-3px)}.to-top:focus-visible{outline:2px solid #4C7A2A;outline-offset:2px;border-radius:10px}
 .to-top svg{display:block;width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 @media (max-width:560px){.to-top{right:14px;bottom:16px}}
+.mw-media.mw-banner{background:#20072E;padding:0}.mw-media.mw-banner img{width:100%;height:100%;object-fit:cover;object-position:left center;display:block;padding:0;filter:none;border-radius:0}
 </style>
 <title>Ari Huang Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -995,7 +996,7 @@ html,body{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3
 </div></nav>
 
 <main class="wrap" id="app"></main>
-<button type="button" class="to-top" id="toTop" aria-label="Back to top" title="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4M5 11l7-7 7 7"/></svg></button>
+<button type="button" class="to-top" id="toTop" aria-label="Back to top" title="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5h14M12 21V9M6.5 14.5 12 9l5.5 5.5"/></svg></button>
 
 <footer class="wrap" id="connect">
   <span class="label">Connect</span>
@@ -1099,6 +1100,7 @@ const CASES = [
    tags:["Digital marketing","Event marketing","ABM","Enterprise B2B"],
    headImg:["images/exec-collage.jpg","Collage of photos from the Executive Summit emails: the main stage, fireside chats, the audience, and a networking roundtable"],
    cardImg:"images/exec-collage-43.jpg",
+   tileImg:["images/exec-banner.jpg","AWS re:Invent Executive Summit email banner"],
    hideOutcome:true,
    emails:{intro:"Once targeting was locked, every email went out through Marketo to its own qualified segment built on those criteria, so each executive got the version, language, and timing meant for them. The program ran in three phases.",
      phases:[
@@ -2444,8 +2446,8 @@ function homeView(){
   <header class="mh-welcome"><h1>Welcome!</h1><p>Ariana is a marketer focused on creating thoughtful customer experiences, from product to digital to events. Over the past five years at AWS and startups, she’s built B2B experience across marketing and sales, from launches to campaigns.</p><p class="mh-learn"><span class="mh-learn-h">Hover over</span><span class="mh-learn-t">Tap</span> items to get to know me.</p></header>
   <div class="mh-scene2">${SCENE}<div class="mh-tip" id="mhTip" role="status" aria-live="polite"></div></div>
   <section class="mh-works" aria-labelledby="mhWorksH"><h2 id="mhWorksH">Selected works</h2>
-    <div class="mw-grid">${["executive","solutions","resilus","growth"].map(id=>CASES.find(c=>c.id===id)).filter(Boolean).map(c=>{const img=c.shots?c.shots[0]:null; const kick=c.kind==="project"?"Project":(c.org?c.org.name:"Work");
-      return `<a class="mw-card" href="#case-${c.id}"><span class="mw-media t-${c.tint}">${img?`<img src="${img[0]}" alt="${esc(img[1])}" loading="lazy">`:`<span class="mw-stat">${esc(c.stat||c.name)}</span>`}</span><span class="mw-body"><span class="mw-kick">${esc(kick)} · ${esc(c.name)}</span><span class="mw-hook">${esc(c.hook)}</span><span class="mw-go">Read the case study →</span></span></a>`;}).join("")}</div></section>
+    <div class="mw-grid">${["executive","solutions","resilus","growth"].map(id=>CASES.find(c=>c.id===id)).filter(Boolean).map(c=>{const img=c.tileImg||(c.shots?c.shots[0]:null); const kick=c.kind==="project"?"Project":(c.org?c.org.name:"Work");
+      return `<a class="mw-card" href="#case-${c.id}"><span class="mw-media t-${c.tint}${c.tileImg?" mw-banner":""}">${img?`<img src="${img[0]}" alt="${esc(img[1])}" loading="lazy">`:`<span class="mw-stat">${esc(c.stat||c.name)}</span>`}</span><span class="mw-body"><span class="mw-kick">${esc(kick)} · ${esc(c.name)}</span><span class="mw-hook">${esc(c.hook)}</span><span class="mw-go">Read the case study →</span></span></a>`;}).join("")}</div></section>
   <section class="mh-works mh-skills" aria-labelledby="mhSkillsH"><h2 id="mhSkillsH">Skills and tools</h2>
     <div class="ms-grid">
       <div class="ms-group"><span class="ms-label">Marketing skills</span><div class="ms-chips">${["Product marketing","Go-to-market strategy","Product launches","Integrated campaigns","Event marketing","Account-based marketing","Lifecycle email","Content strategy","Copywriting","Partnerships","Cross-functional leadership"].map(x=>`<span class="ms-chip">${x}</span>`).join("")}</div></div>
