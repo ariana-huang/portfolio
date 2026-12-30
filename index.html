@@ -1279,11 +1279,9 @@ function workHTML(c){
   const sec=(h,body)=>`<section class="${body?"":"sec-empty"}"><h2>${h}</h2>${body||""}</section>`;
   const r0=c.results[0];
   return `
-      ${sec("Overview",`<p>${orgLink(c,esc(c.setup))}</p><dl class="ov-facts"><div><dt>Role</dt><dd>${esc(c.role)}</dd></div><div><dt>Duration</dt><dd>${esc(c.when)}</dd></div><div><dt>Where</dt><dd>${orgLink(c,esc(c.where))}</dd></div></dl>`)}
+      ${sec("Overview",`<p>${orgLink(c,esc(c.setup))}</p>${[...pick("res"),...pick("aud")].map(t=>`<p>${esc(t)}.</p>`).join("")}<dl class="ov-facts"><div><dt>Role</dt><dd>${esc(c.role)}</dd></div><div><dt>Duration</dt><dd>${esc(c.when)}</dd></div><div><dt>Where</dt><dd>${orgLink(c,esc(c.where))}</dd></div></dl>`)}
       ${sec("Outcome",r0?`<p class="out-line t-${c.tint}"><b>${esc(r0[0])}</b> ${esc(r0[1])}</p>`:"")}
       ${sec("Problem","")}
-      ${sec("Research and insights",ul(pick("res")))}
-      ${sec("Primary audience",ul(pick("aud")))}
       ${sec("Proposed solutions",ul(rest))}
       <section class="decks"><h2>Design process</h2>${c.decks?`
         <div class="deck-tabs" role="tablist" aria-label="Strategy decks">${c.decks.map((d,i)=>`<button type="button" role="tab" class="deck-tab" id="dt-${i}" aria-controls="dp-${i}" aria-selected="${i===0}">${esc(d.name)}</button>`).join("")}</div>
