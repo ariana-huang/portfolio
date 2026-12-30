@@ -109,6 +109,42 @@ html.cc-on,html.cc-on *{cursor:none!important}
 @keyframes emLoop{to{transform:translateY(-50%)}}
 @media (prefers-reduced-motion:reduce){.em-loop-track{animation:none}.em-loop{overflow:auto}}
 @media (max-width:760px){.em-after{grid-template-columns:1fr;padding:22px;gap:22px}.em-loop{height:400px}}
+
+.em-phases{display:grid;gap:26px;margin-top:14px}
+.em-phase{display:grid;gap:22px;padding:28px 30px 30px;border-radius:20px;background:#E7EDDD;border-left:4px solid #2F4A2A}
+.em-ph-head{display:flex;gap:16px;align-items:flex-start}
+.em-ph-n{flex:none;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;font-weight:700;color:#F3F7EC;background:#2F4A2A;border-radius:6px;padding:5px 8px;margin-top:2px}
+.em-ph-head>div{display:grid;gap:3px}
+.em-ph-k{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:#4C7A2A;font-weight:600}
+.em-ph-t{font-size:21px;font-weight:600;letter-spacing:-.015em;color:#1F2A1C}
+.prose-clean .em-ph-head p{margin:2px 0 0;font-size:16px;line-height:1.6}
+.em-ph-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,480px);gap:28px;align-items:center}
+.em-ph-body:not(.multi){grid-template-columns:minmax(0,300px) minmax(0,1fr)}
+.em-mails{display:grid;gap:18px}
+.em-mails.n4{grid-template-columns:repeat(2,minmax(0,1fr))}
+.em-item{display:grid;gap:6px;align-content:start}
+.em-item .em-card{all:unset;box-sizing:border-box;display:block;cursor:pointer;aspect-ratio:3/4;border-radius:12px;overflow:hidden;background:#000;border:1px solid #2F3A2C;box-shadow:0 14px 28px -20px rgba(20,30,15,.65);position:relative;transition:transform .2s ease}
+.em-ph-body:not(.multi) .em-item .em-card{aspect-ratio:auto;height:420px}
+.em-item .em-card:hover{transform:translateY(-3px)}
+.em-item .em-card:focus-visible{outline:2px solid #4C7A2A;outline-offset:3px}
+.em-static img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.em-loop::after{content:"";position:absolute;inset:auto 0 0 0;height:44px;background:linear-gradient(transparent,rgba(0,0,0,.5));pointer-events:none}
+.em-item .em-kick{margin-top:8px}
+.em-item .em-subj{font-size:14px}.em-item .em-aud{font-size:13.5px;line-height:1.5}
+.fly{margin:0;display:grid;gap:4px;justify-items:center}
+.fly svg{width:100%;max-width:520px;height:auto;display:block;overflow:visible}
+.fly-ring{animation:flySpin 18s linear infinite;transform-origin:260px 190px}
+@keyframes flySpin{to{transform:rotate(360deg)}}
+.fly-cap{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#7D857A}
+.fly-list{display:none}
+@media (prefers-reduced-motion:reduce){.fly-ring{animation:none}}
+@media (max-width:900px){.em-ph-body,.em-ph-body:not(.multi){grid-template-columns:1fr}.em-ph-body:not(.multi) .em-item{max-width:360px}}
+@media (max-width:640px){.em-phase{padding:20px}.fly svg{display:none}.fly{justify-items:stretch}
+ .fly-list{display:grid;gap:10px;margin:6px 0 0;padding:0;list-style:none;counter-reset:f}
+ .prose-clean .fly-list li{counter-increment:f;display:grid;grid-template-columns:28px 1fr;column-gap:10px;row-gap:1px;font-size:15px;line-height:1.4;color:#2F3A2C}.prose-clean .fly-list li::marker{content:none}
+ .fly-list li::before{content:counter(f);grid-row:span 2;width:24px;height:24px;border-radius:50%;background:#2F4A2A;color:#F3F7EC;font:700 11px/24px ui-monospace,Menlo,monospace;text-align:center}
+ .prose-clean .fly-list b{color:#2F3A2C;font-weight:600}.prose-clean .fly-list span{color:#4C7A2A;font-size:13.5px}
+ .em-mails.n4{gap:14px}}
 </style>
 <title>Ari Huang Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1012,12 +1048,21 @@ const CASES = [
   {id:"executive", kind:"work", tint:"sky", name:"Executive Marketing", hook:"Executive Track at re:Invent 2025",
    stat:"$10B+ pipeline", role:"Digital Marketing Program Manager", when:"May 2025–Dec 2025", where:"AWS Global Executive Marketing · New York", org:{name:"AWS",url:"https://aws.amazon.com/"},
    tags:["Digital marketing","Event marketing","ABM","Enterprise B2B"],
-   emails:{intro:"Every invitation went out through Marketo to its own qualified segment, so each executive got the version, language, and timing meant for them.",
-     list:[["Core invitation","You’re Invited to Executive Summit at AWS re:Invent","The main invitation for qualified business leaders.","images/exec-email-invite.jpg"],
-       ["Top-tier invitation","You’re Invited to Leaders Circle and Executive Summit at AWS re:Invent","A private reception hosted on behalf of the AWS CEO, plus Summit access, as a thank-you to key strategic customers.","images/exec-email-leaders.jpg"],
-       ["Localized","誠摯邀請您參加 AWS re:Invent 的 Executive Summit","The same invitation in Traditional Chinese, for executives in that market.","images/exec-email-zh.jpg"],
-       ["Reminder","Act Now: Executive Summit at AWS re:Invent Registration Closes Sept. 30","A deadline reminder to drive registrations before the Sept. 30 close.","images/exec-email-reminder.jpg"]],
-     after:["Post-registration","Executive Summit attendee guide","Once executives registered, they got a guide to planning their Summit: main stage sessions to save, Ask a CXO meetings with AWS Executives in Residence, networking roundtables, and ways to bring their team.","images/exec-email-attendee.jpg"]},
+   hideOutcome:true,
+   emails:{intro:"Every email went out through Marketo to its own qualified segment, so each executive got the version, language, and timing meant for them. The program ran in three phases.",
+     phases:[
+      {k:"Pre-event",t:"Invite and convert",d:"Get the right executives registered before the Sept. 30 close.",
+       mails:[["Core invitation","You’re Invited to Executive Summit at AWS re:Invent","The main invitation for qualified business leaders.","images/exec-email-invite.jpg",1],
+         ["Top-tier invitation","You’re Invited to Leaders Circle and Executive Summit at AWS re:Invent","A private reception on behalf of the AWS CEO, plus Summit access, for key strategic customers.","images/exec-email-leaders.jpg",1],
+         ["Localized","誠摯邀請您參加 AWS re:Invent 的 Executive Summit","The same invitation in Traditional Chinese.","images/exec-email-zh.jpg",0],
+         ["Reminder","Act Now: Executive Summit at AWS re:Invent Registration Closes Sept. 30","A deadline push before registration closed.","images/exec-email-reminder.jpg",1]],
+       fly:[["Set who qualifies","Sales and account teams"],["Build segments and flows","Marketing operations (Marketo)"],["Write, design, and localize","Creative and localization"],["Review and approve","Legal and brand"],["Send, track, and optimize","Analytics (Salesforce)"]]},
+      {k:"During the event",t:"Prepare and engage",d:"Help registered executives plan their Summit and get the most out of it onsite.",
+       mails:[["Attendee guide","Executive Summit attendee guide","Sessions to save, Ask a CXO meetings, networking roundtables, and ways to bring their team.","images/exec-email-attendee.jpg",1]],
+       fly:[["Shape the agenda","Event program team"],["Line up Ask a CXO meetings","Executives in Residence and account managers"],["Build the guide and portal","Registration and web teams"],["Send and support onsite","Marketing operations and event support"]]},
+      {k:"Post-event",t:"Follow up and learn",d:"Thank attendees, extend the content, and collect feedback for next year.",
+       mails:[["Thank-you and survey","Thank you for joining us at Executive Summit at AWS re:Invent 2025","On-demand sessions, plus a feedback survey with a $100 AWS credit incentive.","images/exec-email-post.jpg",1]],
+       fly:[["Package on-demand sessions","Content and video teams"],["Design the survey","Research and survey vendor"],["Approve credits and privacy terms","Legal and finance"],["Hand off engaged leads","Sales and account teams"],["Feed learnings into next year","Event program team"]]}]},
       setup:"Executives have very full calendars, and re:Invent is AWS’s biggest event of the year. My job was to move the right leaders from “invited” to “in the room,” while running digital campaigns for executive and pan-Amazon engagements, account-based marketing, and sports marketing.",
    did:["Built the re:Invent demand generation strategy in Marketo, aimed at 5,000+ executives","Managed end-to-end digital campaigns for executive and pan-Amazon engagements, ABM, and sports marketing","Shaped audience targeting and personalized engagement for executive events and briefings","Tuned live campaigns in Salesforce and AI-enabled analytics tools on deliverability, open rate, CTR, and unsubscribes","Ran social for the AWS Executive Insights LinkedIn page","Scoped and piloted new event-tech vendors to cut manual work and get real-time feedback"],
    secs:[["Overview","Executives have very full calendars, and re:Invent is AWS’s biggest event of the year. My job was to move the right leaders from “invited” to “in the room,” while running digital campaigns for executive and pan-Amazon engagements, account-based marketing, and sports marketing.",[]],
@@ -1428,14 +1473,32 @@ const storyHTML=c=>c.story.map((st,i)=>`<section class="story-step">
   ${st.slides?carouselHTML(c.name+": "+st.title,c.tint,st.slides):""}
 </section>`).join("");
 const WORKPLAN={executive:{aud:[2],test:[3]},startup:{test:[2]},solutions:{aud:[2]},growth:{aud:[0]},digital:{test:[3]},sales:{res:[1]}};
+const emWrap=(str,max)=>{const w=String(str).split(" "),out=[];let l="";w.forEach(x=>{if((l+" "+x).trim().length>max&&l){out.push(l);l=x}else l=(l+" "+x).trim()});if(l)out.push(l);return out};
+function flyHTML(ph){const st=ph.fly,n=st.length,cx=260,cy=190,R=104,L=R+26,d2r=Math.PI/180;
+  const ang=i=>(-90+i*360/n)*d2r;let g="";
+  for(let i=0;i<n;i++){const a1=ang(i)+.30,a2=ang(i+1)-.30;
+    g+=`<path d="M${cx+R*Math.cos(a1)} ${cy+R*Math.sin(a1)} A${R} ${R} 0 0 1 ${cx+R*Math.cos(a2)} ${cy+R*Math.sin(a2)}" fill="none" stroke="#4C7A2A" stroke-width="1.6" marker-end="url(#flyArr)"/>`}
+  st.forEach(([dec,team],i)=>{const a=ang(i),x=cx+R*Math.cos(a),y=cy+R*Math.sin(a),c=Math.cos(a),sn=Math.sin(a);
+    const lx=cx+L*c,ly=cy+L*sn,anc=c>.3?"start":c<-.3?"end":"middle";
+    const lines=[...emWrap(dec,20).map(t=>[t,1]),...emWrap(team,24).map(t=>[t,0])],lh=14.5;
+    let y0=sn<-.6?ly-(lines.length-1)*lh-4:sn>.6?ly+12:ly-(lines.length-1)*lh/2+4;
+    g+=`<circle cx="${x}" cy="${y}" r="14" fill="#2F4A2A"/><text x="${x}" y="${y+4}" text-anchor="middle" font-size="11" font-weight="700" fill="#F3F7EC" font-family="ui-monospace,Menlo,monospace">${i+1}</text>`;
+    g+=`<text text-anchor="${anc}">${lines.map(([t,b],j)=>`<tspan x="${lx}" y="${y0+j*lh}" ${b?'font-size="12.5" font-weight="600" fill="#2F3A2C"':'font-size="11.5" fill="#4C7A2A"'}>${esc(t)}</tspan>`).join("")}</text>`});
+  return `<figure class="fly"><svg viewBox="0 0 520 380" role="img" aria-label="${esc(ph.k)} decision flywheel" font-family="Geist,system-ui,sans-serif">
+    <defs><marker id="flyArr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4C7A2A"/></marker></defs>
+    <circle class="fly-ring" cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="#C9D4BC" stroke-width="7" stroke-dasharray="2 10" stroke-linecap="round"/>
+    <circle cx="${cx}" cy="${cy}" r="56" fill="#F3F7EC" stroke="#D6DFCA"/>
+    <text x="${cx}" y="${cy-4}" text-anchor="middle" font-size="13.5" font-weight="700" fill="#2F3A2C">${esc(ph.k)}</text>
+    <text x="${cx}" y="${cy+14}" text-anchor="middle" font-size="10" fill="#7D857A" font-family="ui-monospace,Menlo,monospace" letter-spacing=".06em">DECISION LOOP</text>${g}</svg>
+    <figcaption class="fly-cap">Teams I partnered with</figcaption>
+    <ol class="fly-list">${st.map(([d,t])=>`<li><b>${esc(d)}</b><span>${esc(t)}</span></li>`).join("")}</ol></figure>`}
+const emCard=([k,subj,aud,img,loop])=>`<div class="em-item"><button type="button" class="em-card ${loop?"em-loop":"em-static"}" data-full="${img}" data-alt="${esc(subj)}" aria-label="View full email: ${esc(subj)}">${loop?`<span class="em-loop-track"><img src="${img}" alt="${esc(subj)}" loading="lazy"><i></i><img src="${img}" alt="" aria-hidden="true" loading="lazy"><i></i></span>`:`<img src="${img}" alt="${esc(subj)}" loading="lazy">`}</button>
+  <span class="em-kick">${esc(k)}</span><span class="em-subj">${esc(subj)}</span><span class="em-aud">${esc(aud)}</span></div>`;
 function emailsHTML(E){return `<div class="em-set"><h3 class="em-h">Email communication strategy</h3><p>${esc(E.intro)}</p>
-  <div class="em-grid">${E.list.map(([k,subj,aud,img],i)=>`<button type="button" class="em-card" data-full="${img}" data-alt="${esc(subj)}" aria-label="View full email: ${esc(subj)}">
-    <span class="em-shot"><img src="${img}" alt="${esc(subj)}" loading="lazy"></span>
-    <span class="em-kick">${String(i+1).padStart(2,"0")} · ${esc(k)}</span>
-    <span class="em-subj">${esc(subj)}</span>
-    <span class="em-aud">${esc(aud)}</span></button>`).join("")}</div>${E.after?(([k,t,d,img])=>`
-  <div class="em-after"><div class="em-after-txt"><span class="em-kick">${String(E.list.length+1).padStart(2,"0")} · ${esc(k)}</span><span class="em-after-t">${esc(t)}</span><p>${esc(d)}</p><span class="em-after-hint">Hover to pause · click to read the full email</span></div>
-  <button type="button" class="em-card em-loop" data-full="${img}" data-alt="${esc(t)}" aria-label="View full email: ${esc(t)}"><span class="em-loop-track"><img src="${img}" alt="${esc(t)}" loading="lazy"><i></i><img src="${img}" alt="" aria-hidden="true" loading="lazy"><i></i></span></button></div>`)(E.after):""}</div>`}
+  <div class="em-phases">${E.phases.map((ph,i)=>`<div class="em-phase">
+    <div class="em-ph-head"><span class="em-ph-n">0${i+1}</span><div><span class="em-ph-k">${esc(ph.k)}</span><span class="em-ph-t">${esc(ph.t)}</span><p>${esc(ph.d)}</p></div></div>
+    <div class="em-ph-body${ph.mails.length>1?" multi":""}"><div class="em-mails n${ph.mails.length}">${ph.mails.map(emCard).join("")}</div>${flyHTML(ph)}</div></div>`).join("")}</div></div>`}
+function bindLoops(){document.querySelectorAll(".em-loop-track").forEach(t=>{const set=()=>{const h=t.scrollHeight/2;if(h>0)t.style.animationDuration=Math.max(12,h/20)+"s"};const im=t.querySelector("img");im.complete?set():im.addEventListener("load",set,{once:true})})}
 (()=>{let dlg=null;
   document.addEventListener("click",e=>{const c=e.target.closest&&e.target.closest(".em-card");if(!c)return;
     if(!dlg){dlg=document.createElement("dialog");dlg.className="em-dlg";dlg.innerHTML='<button type="button" class="em-x" aria-label="Close">×</button><div class="em-dlg-in"><img alt=""></div>';document.body.appendChild(dlg);
@@ -1450,15 +1513,15 @@ function workHTML(c){
   const r0=c.results[0];
   return `
       ${sec("Overview",`<p>${orgLink(c,esc(c.setup))}</p>${[...pick("res"),...pick("aud")].map(t=>`<p>${esc(t)}.</p>`).join("")}<dl class="ov-facts"><div><dt>Role</dt><dd>${esc(c.role)}</dd></div><div><dt>Duration</dt><dd>${esc(c.when)}</dd></div><div><dt>Where</dt><dd>${orgLink(c,esc(c.where))}</dd></div></dl>`)}
-      ${sec("Outcome",r0?`<p class="out-line t-${c.tint}"><b>${esc(r0[0])}</b> ${esc(r0[1])}</p>`:"")}
-      ${sec("Problem","")}
+      ${sec("Outcome",r0&&!c.hideOutcome?`<p class="out-line t-${c.tint}"><b>${esc(r0[0])}</b> ${esc(r0[1])}</p>`:"")}
+      ${sec("Problems / roadblocks","")}
       ${sec("Proposed solutions",ul(rest))}
       <section class="decks"><h2>Design process</h2>${c.emails?emailsHTML(c.emails):""}${c.decks?`
         <div class="deck-tabs" role="tablist" aria-label="Strategy decks">${c.decks.map((d,i)=>`<button type="button" role="tab" class="deck-tab" id="dt-${i}" aria-controls="dp-${i}" aria-selected="${i===0}">${esc(d.name)}</button>`).join("")}</div>
         ${c.decks.map((d,i)=>`<div class="deck-panel" role="tabpanel" id="dp-${i}" aria-labelledby="dt-${i}" ${i?"hidden":""}><p class="deck-desc">${esc(d.desc)}</p>${carouselHTML(d.name,c.tint,d.slides)}</div>`).join("")}
       `:""}</section>
       ${sec("Testing and feedback",ul(pick("test")))}
-      ${sec("Outcome",c.results.length?`<div class="results">${c.results.map(([n,l])=>`<div class="t-${c.tint}"><span class="n">${esc(n)}</span><span class="l">${esc(l)}</span></div>`).join("")}</div>`:"")}
+      ${sec("Outcome",c.results.length&&!c.hideOutcome?`<div class="results">${c.results.map(([n,l])=>`<div class="t-${c.tint}"><span class="n">${esc(n)}</span><span class="l">${esc(l)}</span></div>`).join("")}</div>`:"")}
       ${sec("Key learnings",c.learned?`<p class="learn-head">${esc(c.learned.head)}</p>${c.learned.body.map(t=>`<p>${esc(t)}</p>`).join("")}`:"")}
       ${sec("Final thoughts","")}`;
 }
@@ -2575,7 +2638,7 @@ function route(){
   if(VIEWS[h]){app.innerHTML=VIEWS[h]();page=h}
   else if(h.startsWith("case-")&&CASES.some(c=>"case-"+c.id===h&&!c.upcoming)){const c=CASES.find(x=>"case-"+x.id===h);app.innerHTML=caseView(c.id);page=c.kind==="work"?"work":"projects"}
   else {app.innerHTML=aboutView();page="about"}
-  setNav(page); window.scrollTo(0,0); bindResume(); bindPath(); bindStack(); bindCarousel(); bindDecks(); bindHand(); bindFlips(); bindTimeline(); bindQuad(); bindAbout(); bindMatcha();
+  setNav(page); window.scrollTo(0,0); bindResume(); bindPath(); bindStack(); bindCarousel(); bindDecks(); bindHand(); bindFlips(); bindTimeline(); bindQuad(); bindAbout(); bindMatcha(); bindLoops();
 }
 function setNav(page){document.querySelectorAll("[data-nav]").forEach(a=>a.toggleAttribute("aria-current",false));const cur=document.querySelector(`[data-nav="${page}"]`);if(cur)cur.setAttribute("aria-current","page")}
 
