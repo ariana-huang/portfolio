@@ -60,6 +60,13 @@
 .wkm-cap{margin:0;font-size:17px;line-height:1.5;color:#2F3A2C;transition:transform .2s ease}
 @media (max-width:900px){.wkf{grid-template-columns:1fr;gap:28px;padding:22px 22px 28px}.wk-more{grid-template-columns:1fr 1fr}}
 @media (max-width:560px){.wk-more{grid-template-columns:1fr}.wkf{border-radius:20px}.wk-page{gap:64px}}
+
+.rm-cursor{position:fixed;left:0;top:0;z-index:9999;pointer-events:none;opacity:0;transition:opacity .15s ease}
+.rm-cursor::before{content:none}
+.rm-cursor{display:inline-flex;align-items:center;gap:6px;margin:-18px 0 0 -6px;padding:9px 15px;border-radius:999px;background:#1F2A1C;color:#F3F7EC;font:600 13.5px/1 var(--f-body);white-space:nowrap;box-shadow:0 10px 24px -12px rgba(20,30,15,.5)}
+.rm-cursor.on{opacity:1}
+.rm-cursor b{display:inline-block;transition:transform .2s ease}.rm-cursor.on b{transform:translateX(2px)}
+@media (hover:hover) and (pointer:fine){.wkf,.wkf *,.wkm,.wkm *{cursor:none!important}}
 </style>
 <title>Ari Huang Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -2523,6 +2530,16 @@ function bindResume(){
 }
 window.addEventListener("hashchange",route);
 route();
+
+(()=>{if(!matchMedia("(hover:hover) and (pointer:fine)").matches)return;
+  const pill=document.createElement("div");pill.className="rm-cursor";pill.setAttribute("aria-hidden","true");pill.innerHTML='Read more <b>→</b>';document.body.appendChild(pill);
+  let on=false;
+  document.addEventListener("pointermove",e=>{const t=e.target.closest&&e.target.closest(".wkf,.wkm");
+    if(t){pill.style.transform=`translate(${e.clientX}px,${e.clientY}px)`;if(!on){on=true;pill.classList.add("on")}}
+    else if(on){on=false;pill.classList.remove("on")}},{passive:true});
+  document.addEventListener("pointerleave",()=>{on=false;pill.classList.remove("on")});
+  addEventListener("hashchange",()=>{on=false;pill.classList.remove("on")});
+})();
 </script>
 
 </body>
