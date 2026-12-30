@@ -93,6 +93,22 @@ html.cc-on,html.cc-on *{cursor:none!important}
 .em-x{position:absolute;top:-14px;right:-14px;width:36px;height:36px;border-radius:50%;border:0;background:#F3F7EC;color:#1F2A1C;font-size:22px;line-height:1;box-shadow:0 6px 16px -6px rgba(0,0,0,.5)}
 @media (max-width:900px){.em-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:420px){.em-grid{gap:14px}.em-x{top:8px;right:8px}}
+
+.em-after{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:40px;align-items:center;margin-top:34px;padding:28px 32px;border-radius:18px;background:#E7EDDD}
+.em-after-txt{display:grid;gap:10px}.em-after-txt .em-kick{margin:0}
+.em-after-t{font-size:20px;font-weight:600;letter-spacing:-.01em;color:#2F3A2C}
+.prose-clean .em-after-txt p{margin:0;font-size:16.5px;line-height:1.7}
+.em-after-hint{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;color:#8B9585}
+.em-loop{display:block;height:440px;border-radius:14px;overflow:hidden;background:#000;border:1px solid #2F3A2C;box-shadow:0 18px 34px -22px rgba(20,30,15,.7);position:relative}
+.em-loop::after{content:"";position:absolute;inset:auto 0 0 0;height:56px;background:linear-gradient(transparent,rgba(0,0,0,.55));pointer-events:none}
+.em-loop-track{display:block;animation:emLoop 60s linear infinite}
+.em-loop-track img{display:block;width:100%;height:auto}
+.em-loop-track i{display:block;height:28px;background:#000}
+.em-loop:hover .em-loop-track,.em-loop:focus-visible .em-loop-track{animation-play-state:paused}
+.em-loop:focus-visible{outline:2px solid #4C7A2A;outline-offset:3px}
+@keyframes emLoop{to{transform:translateY(-50%)}}
+@media (prefers-reduced-motion:reduce){.em-loop-track{animation:none}.em-loop{overflow:auto}}
+@media (max-width:760px){.em-after{grid-template-columns:1fr;padding:22px;gap:22px}.em-loop{height:400px}}
 </style>
 <title>Ari Huang Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1000,7 +1016,8 @@ const CASES = [
      list:[["Core invitation","You’re Invited to Executive Summit at AWS re:Invent","The main invitation for qualified business leaders.","images/exec-email-invite.jpg"],
        ["Top-tier invitation","You’re Invited to Leaders Circle and Executive Summit at AWS re:Invent","A private reception hosted on behalf of the AWS CEO, plus Summit access, as a thank-you to key strategic customers.","images/exec-email-leaders.jpg"],
        ["Localized","誠摯邀請您參加 AWS re:Invent 的 Executive Summit","The same invitation in Traditional Chinese, for executives in that market.","images/exec-email-zh.jpg"],
-       ["Reminder","Act Now: Executive Summit at AWS re:Invent Registration Closes Sept. 30","A deadline reminder to drive registrations before the Sept. 30 close.","images/exec-email-reminder.jpg"]]},
+       ["Reminder","Act Now: Executive Summit at AWS re:Invent Registration Closes Sept. 30","A deadline reminder to drive registrations before the Sept. 30 close.","images/exec-email-reminder.jpg"]],
+     after:["Post-registration","Executive Summit attendee guide","Once executives registered, they got a guide to planning their Summit: main stage sessions to save, Ask a CXO meetings with AWS Executives in Residence, networking roundtables, and ways to bring their team.","images/exec-email-attendee.jpg"]},
       setup:"Executives have very full calendars, and re:Invent is AWS’s biggest event of the year. My job was to move the right leaders from “invited” to “in the room,” while running digital campaigns for executive and pan-Amazon engagements, account-based marketing, and sports marketing.",
    did:["Built the re:Invent demand generation strategy in Marketo, aimed at 5,000+ executives","Managed end-to-end digital campaigns for executive and pan-Amazon engagements, ABM, and sports marketing","Shaped audience targeting and personalized engagement for executive events and briefings","Tuned live campaigns in Salesforce and AI-enabled analytics tools on deliverability, open rate, CTR, and unsubscribes","Ran social for the AWS Executive Insights LinkedIn page","Scoped and piloted new event-tech vendors to cut manual work and get real-time feedback"],
    secs:[["Overview","Executives have very full calendars, and re:Invent is AWS’s biggest event of the year. My job was to move the right leaders from “invited” to “in the room,” while running digital campaigns for executive and pan-Amazon engagements, account-based marketing, and sports marketing.",[]],
@@ -1416,7 +1433,9 @@ function emailsHTML(E){return `<div class="em-set"><h3 class="em-h">Email commun
     <span class="em-shot"><img src="${img}" alt="${esc(subj)}" loading="lazy"></span>
     <span class="em-kick">${String(i+1).padStart(2,"0")} · ${esc(k)}</span>
     <span class="em-subj">${esc(subj)}</span>
-    <span class="em-aud">${esc(aud)}</span></button>`).join("")}</div></div>`}
+    <span class="em-aud">${esc(aud)}</span></button>`).join("")}</div>${E.after?(([k,t,d,img])=>`
+  <div class="em-after"><div class="em-after-txt"><span class="em-kick">${String(E.list.length+1).padStart(2,"0")} · ${esc(k)}</span><span class="em-after-t">${esc(t)}</span><p>${esc(d)}</p><span class="em-after-hint">Hover to pause · click to read the full email</span></div>
+  <button type="button" class="em-card em-loop" data-full="${img}" data-alt="${esc(t)}" aria-label="View full email: ${esc(t)}"><span class="em-loop-track"><img src="${img}" alt="${esc(t)}" loading="lazy"><i></i><img src="${img}" alt="" aria-hidden="true" loading="lazy"><i></i></span></button></div>`)(E.after):""}</div>`}
 (()=>{let dlg=null;
   document.addEventListener("click",e=>{const c=e.target.closest&&e.target.closest(".em-card");if(!c)return;
     if(!dlg){dlg=document.createElement("dialog");dlg.className="em-dlg";dlg.innerHTML='<button type="button" class="em-x" aria-label="Close">×</button><div class="em-dlg-in"><img alt=""></div>';document.body.appendChild(dlg);
