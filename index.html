@@ -722,6 +722,7 @@ html,body{cursor:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/200
 .mh-works{max-width:none;margin:64px 0 0;width:100%;display:grid;grid-template-columns:200px minmax(0,1fr);column-gap:40px;align-items:start}
 .mh-works>h2{grid-column:1;grid-row:1/3;position:sticky;top:90px}
 .mh-works>.mh-skills{margin-top:56px}
+.out-line{display:inline-flex;gap:10px;align-items:baseline;padding:12px 16px;border-radius:12px;margin:0}.out-line b{font-size:22px;letter-spacing:-.01em}
 .mh-works>.ms-grid{grid-column:2;width:100%;max-width:760px;justify-self:end;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 28px}
 .ms-group{display:grid;gap:10px;align-content:start}
 .ms-label{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
@@ -1259,6 +1260,27 @@ const storyHTML=c=>c.story.map((st,i)=>`<section class="story-step">
   ${st.callout?`<div class="callout t-${c.tint}"><span class="label">${esc(st.callout[0])}</span><p>${esc(st.callout[1])}</p></div>`:""}
   ${st.slides?carouselHTML(c.name+": "+st.title,c.tint,st.slides):""}
 </section>`).join("");
+const WORKPLAN={executive:{aud:[2],test:[3]},startup:{test:[2]},solutions:{aud:[2]},growth:{aud:[0]},digital:{test:[3]},sales:{res:[1]}};
+function workHTML(c){
+  const P=WORKPLAN[c.id]||{}, used=new Set([...(P.res||[]),...(P.aud||[]),...(P.test||[])]);
+  const pick=k=>(P[k]||[]).map(i=>c.did[i]).filter(Boolean), rest=c.did.filter((_,i)=>!used.has(i));
+  const ul=a=>`<ul>${a.map(d=>`<li>${esc(d)}</li>`).join("")}</ul>`;
+  const sec=(h,body)=>body?`<section><h2>${h}</h2>${body}</section>`:"";
+  const r0=c.results[0];
+  return `
+      ${sec("Overview",`<p>${orgLink(c,esc(c.setup))}</p>`)}
+      ${r0?sec("Outcome",`<p class="out-line t-${c.tint}"><b>${esc(r0[0])}</b> ${esc(r0[1])}</p>`):""}
+      ${pick("res").length?sec("Research and insights",ul(pick("res"))):""}
+      ${pick("aud").length?sec("Primary audience",ul(pick("aud"))):""}
+      ${rest.length?sec("Proposed solutions",ul(rest)):""}
+      ${c.decks?`<section class="decks"><h2>Design process</h2>
+        <div class="deck-tabs" role="tablist" aria-label="Strategy decks">${c.decks.map((d,i)=>`<button type="button" role="tab" class="deck-tab" id="dt-${i}" aria-controls="dp-${i}" aria-selected="${i===0}">${esc(d.name)}</button>`).join("")}</div>
+        ${c.decks.map((d,i)=>`<div class="deck-panel" role="tabpanel" id="dp-${i}" aria-labelledby="dt-${i}" ${i?"hidden":""}><p class="deck-desc">${esc(d.desc)}</p>${carouselHTML(d.name,c.tint,d.slides)}</div>`).join("")}
+      </section>`:""}
+      ${pick("test").length?sec("Testing and feedback",ul(pick("test"))):""}
+      ${c.results.length?`<section><h2>Outcome</h2><div class="results">${c.results.map(([n,l])=>`<div class="t-${c.tint}"><span class="n">${esc(n)}</span><span class="l">${esc(l)}</span></div>`).join("")}</div></section>`:""}
+      ${c.learned?`<section><h2>Key learnings</h2><p class="learn-head">${esc(c.learned.head)}</p>${c.learned.body.map(t=>`<p>${esc(t)}</p>`).join("")}</section>`:""}`;
+}
 function caseView(id){
   const c=CASES.find(x=>x.id===id), list=c.kind==="work"?WORK:PROJ.filter(x=>!x.upcoming), i=list.indexOf(c);
   const prev=list[(i+list.length-1)%list.length], next=list[(i+1)%list.length];
@@ -1276,7 +1298,7 @@ function caseView(id){
     ${c.story?"":`<div class="facts"><div><span class="label">Role</span><b>${esc(c.role)}</b></div><div><span class="label">When</span><b>${esc(c.when)}</b></div><div><span class="label">Where</span><b>${orgLink(c,esc(c.where))}</b></div></div>${c.exec?`<div class="exec"><span class="label">My role</span><p>${esc(c.exec)}</p></div>`:""}`}
     ${c.link&&!c.story?`<div class="row"><a class="btn solid" href="${c.link[1]}" target="_blank" rel="noopener">${esc(c.link[0])} ↗</a></div>`:""}
     <div class="prose">
-${c.story?storyHTML(c):`
+${c.story?storyHTML(c):c.kind==="work"?workHTML(c):`
       ${c.secs?c.secs.map(([h,p,ul])=>`<section><h2>${esc(h)}</h2>${p?`<p>${orgLink(c,esc(p))}</p>`:""}${ul&&ul.length?`<ul>${ul.map(d=>`<li>${esc(d)}</li>`).join("")}</ul>`:""}</section>`).join(""):`<section><h2>The setup</h2><p>${orgLink(c,esc(c.setup))}</p></section>`}
       ${c.map?`<section><h2>Mapping the problem</h2><p>${esc(c.map.text)}</p><figure class="richpic"><img src="${c.map.src}" alt="${esc(c.map.alt)}" loading="lazy"><figcaption>Our rich picture: a broad systems view of sleep for early-stage exploration</figcaption></figure></section>`:""}
       ${c.secs?"":`<section><h2>What I did</h2><ul>${c.did.map(d=>`<li>${esc(d)}</li>`).join("")}</ul></section>`}
