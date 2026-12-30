@@ -185,6 +185,7 @@ html.cc-on,html.cc-on *{cursor:none!important}
 .case-head .cover.cover-photo .cover-img{padding:0;object-fit:cover;filter:none;transform:none}
 .wkf-vis.photo{background:#20072E;border-color:#2B1A45}.wkf-vis.photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease}.wkf:hover .wkf-vis.photo img{transform:scale(1.03)}
 .prose-clean .em-ph-head p.em-own{margin-top:8px;font-size:15px;line-height:1.6;color:#4C5848}.em-own b{display:inline-block;margin-right:6px;padding:2px 8px;border-radius:5px;background:#2F4A2A;color:#F3F7EC;font:600 10.5px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.05em;text-transform:uppercase;vertical-align:1px}
+.dp-intro{display:grid;gap:12px;margin-bottom:26px}.prose-clean .dp-intro p{margin:0}
 </style>
 <title>Ari Huang Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1107,6 +1108,7 @@ const CASES = [
        fly:[["Package on-demand sessions","Content and video teams"],["Design the survey","Research and survey vendor"],["Approve credits and privacy terms","Legal and finance"],["Hand off engaged leads","Sales and account teams"],["Feed learnings into next year","Event program team"]]}]},
       setup:"AWS re:Invent is AWS’s largest event of the year: one week in Las Vegas where tech customers and partners come together in one shared space. Inside it, the Executive Track is built for the top of the top, senior executives across industries whose decisions shape where technology goes next.",
    setup2:"For attendees, the Executive Track meant 1:1 conversations with senior leadership across Amazon, not just AWS, plus invite-only, non-transferable experiences like Leaders Circle and the AWS Pro-Am. On the digital marketing team, I owned the execution strategy: how every communication was built, targeted, localized, and tested to get the right executives in the room.",
+   design:["I designed the full project and process journey, from customer communication through business operations, and mapped who owned each stage.","With this many internal stakeholders, a Gantt chart wasn’t enough. I built the ownership map in Figma instead, so every team could see which stages were theirs and where work handed off to the next owner."],
    solutions:["Built every communication in Marketo, from the first invitation through the attendee guide and post-event survey","Designed the targeting and segmentation, and ringfenced customers so each invite reached only the executives it was meant for","Localized the program so executives in non-English markets got the same experience in their language","Owned every digital touchpoint executives used, including attachments, PDFs, surveys, and attendee portal access"],
    testing:["I ran A/B tests across the program to improve open rate, click-through rate, and the overall customer experience.","The trickiest cases were executives invited to more than one experience, like Leaders Circle or the AWS Pro-Am on top of Executive Summit. Their communications had to work together, so they got one clear experience instead of overlapping invitations."],
    roadblocks:["Every seat had to go to the right person, and no single signal could decide who that was. Qualifying an executive meant weighing annual spend, estimated growth rate, title and decision-making power, and how closely their account manager and AWS senior leadership were already partnering with them.","That meant targeting couldn’t be a list pull. Sales, account teams, program managers, and leadership all had to agree on who qualified before a single email went out."],
@@ -1568,7 +1570,7 @@ function workHTML(c){
       ${sec("Outcome",r0&&!c.hideOutcome?`<p class="out-line t-${c.tint}"><b>${esc(r0[0])}</b> ${esc(r0[1])}</p>`:"")}
       ${sec("Problems / roadblocks",c.roadblocks?c.roadblocks.map(t=>`<p>${esc(t)}</p>`).join(""):"")}
       ${sec("Proposed solutions",c.solutions?ul(c.solutions):ul(rest))}
-      <section class="decks"><h2>Design process</h2>${c.emails?emailsHTML(c.emails):""}${c.decks?`
+      <section class="decks"><h2>Design process</h2>${c.design?`<div class="dp-intro">${c.design.map(t=>`<p>${esc(t)}</p>`).join("")}</div>`:""}${c.emails?emailsHTML(c.emails):""}${c.decks?`
         <div class="deck-tabs" role="tablist" aria-label="Strategy decks">${c.decks.map((d,i)=>`<button type="button" role="tab" class="deck-tab" id="dt-${i}" aria-controls="dp-${i}" aria-selected="${i===0}">${esc(d.name)}</button>`).join("")}</div>
         ${c.decks.map((d,i)=>`<div class="deck-panel" role="tabpanel" id="dp-${i}" aria-labelledby="dt-${i}" ${i?"hidden":""}><p class="deck-desc">${esc(d.desc)}</p>${carouselHTML(d.name,c.tint,d.slides)}</div>`).join("")}
       `:""}</section>
