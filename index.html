@@ -32,6 +32,7 @@
 .wk-stat{display:inline-flex;align-items:center;gap:8px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;font-weight:600;color:#2F3A2C}
 .wk-stat i{width:6px;height:6px;border-radius:2px;background:#4C7A2A}
 .card.wk .go{color:#4C7A2A;font-weight:600}.card.wk .go b{display:inline-block;transition:transform .18s ease}.card.wk:hover .go b{transform:translateX(3px)}
+.hero.wk-hero+.wk-grid{margin-top:-28px}
 </style>
 <title>Ari Huang Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1230,14 +1231,12 @@ const wkCover=c=>{const a=WKART[c.id]||{bar:c.name};const body=c.id==="growth"&&
   return `<div class="tw${a.dark?" dark":""}"><div class="tw-bar"><i></i><i></i><i></i><span>${esc(a.bar)}</span></div><div class="tw-body">${body}</div></div>`};
 const wkCard=(c,i)=>`<a class="card wk" href="#case-${c.id}">
   <div class="cover wk-cover">${wkCover(c)}</div>
-  <div class="meta"><div class="wk-top"><span class="wk-idx">${String(i+1).padStart(2,"0")}</span><span class="wk-kick">${esc(c.name)}</span><span class="wk-yr">${wkYrs(c)}</span></div>
+  <div class="meta"><div class="wk-top"><span class="wk-kick">${esc(c.name)}</span></div>
   <h3>${esc(c.hook)}</h3>
   <div class="wk-foot"><span class="wk-stat"><i></i>${esc(c.stat)}</span><span class="go">Read <b>→</b></span></div></div></a>`;
 function workView(){
   return `<div class="view">
-  <header class="hero wk-hero"><span class="label">Work experience</span>
-    <h1>Where I’ve put in <span class="hi">the reps</span>.</h1>
-    <div class="wk-sys"><span><i></i>${WORK.length} roles</span><span>AWS + startups</span><span>2021–2026</span><span>B2B · cloud · edtech</span></div></header>
+  <header class="hero wk-hero"><span class="label">Work experience</span></header>
   <div class="gallery wk-grid">${WORK.map(wkCard).join("")}</div>
   </div>`;
 }
