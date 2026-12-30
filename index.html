@@ -1584,8 +1584,7 @@ function workHTML(c){
       `:""}</section>
       ${sec("Testing and feedback",c.testing?c.testing.map(t=>`<p>${esc(t)}</p>`).join(""):ul(pick("test")))}
       ${sec("Outcome",c.results.length&&!c.hideOutcome?`<div class="results">${c.results.map(([n,l])=>`<div class="t-${c.tint}"><span class="n">${esc(n)}</span><span class="l">${esc(l)}</span></div>`).join("")}</div>`:"")}
-      ${sec("Key learnings",c.learned?`<p class="learn-head">${esc(c.learned.head)}</p>${c.learned.body.map(t=>`<p>${esc(t)}</p>`).join("")}`:"")}
-      ${sec("Final thoughts","")}`;
+      ${sec("Key learnings",c.learned?`<p class="learn-head">${esc(c.learned.head)}</p>${c.learned.body.map(t=>`<p>${esc(t)}</p>`).join("")}`:"")}`;
 }
 function caseView(id){
   const c=CASES.find(x=>x.id===id), list=c.kind==="work"?WORK:PROJ.filter(x=>!x.upcoming), i=list.indexOf(c);
