@@ -33,6 +33,33 @@
 .wk-stat i{width:6px;height:6px;border-radius:2px;background:#4C7A2A}
 .card.wk .go{color:#4C7A2A;font-weight:600}.card.wk .go b{display:inline-block;transition:transform .18s ease}.card.wk:hover .go b{transform:translateX(3px)}
 .hero.wk-hero+.wk-grid{margin-top:-28px}
+
+.wk-page{gap:88px}
+.wk-sec{display:grid;gap:30px}
+.wk-h{margin:0;font-family:var(--f-accent);font-weight:400;font-size:clamp(44px,6vw,72px);line-height:1;letter-spacing:-.02em;color:#1F2A1C}
+.wk-feat{display:grid;gap:24px}
+.wkf{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:52px;align-items:center;padding:40px 44px 40px 40px;border-radius:24px;background:#E7EDDD;border-left:4px solid #2F4A2A;text-decoration:none;color:inherit;transition:transform .2s ease,box-shadow .2s ease}
+.wkf:hover{transform:translateY(-3px);box-shadow:0 22px 40px -28px rgba(30,43,22,.45)}
+.wkf-vis{aspect-ratio:4/3;background:#fff;border:1px solid #DCE4D1;border-radius:16px;display:grid;place-items:center;overflow:hidden}
+.wkf-vis .tw,.wkm-vis .tw{width:84%;height:74%}
+.wkf:hover .tw,.wkm:hover .tw{transform:translate(-2px,-2px);box-shadow:6px 6px 0 rgba(76,122,42,.28)}
+.wkf-txt{display:grid;gap:16px;align-content:center}
+.wkf-kick{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:#5E6B58}
+.wkf h2{margin:0;font-family:var(--f-accent);font-weight:400;font-size:clamp(34px,3.6vw,48px);line-height:1.04;letter-spacing:-.015em;color:#1F2A1C}
+.wkf-blurb{margin:0;font-size:18px;line-height:1.6;color:#4C5848}
+.wkf hr{border:0;border-top:1px solid #CBD5BE;margin:6px 0 2px;width:100%}
+.wkf-meta{margin:0;font-size:15.5px;line-height:1.6;color:#7D857A}
+.wkf-foot{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.wkf-stat{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;font-weight:600;color:#2F3A2C;padding:5px 10px;border:1px solid #C9D4BC;border-radius:6px;background:#F3F7EC}
+.wkf-go{font-size:15.5px;font-weight:600;color:#2F5A23}.wkf-go b{display:inline-block;transition:transform .18s ease}.wkf:hover .wkf-go b,.wkm:hover .wkm-cap{transform:translateX(3px)}
+.wk-more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.wkm{display:grid;gap:14px;align-content:start;text-decoration:none;color:inherit}
+.wkm-vis{aspect-ratio:4/3;border-radius:18px;background:#E3EAD8;display:grid;place-items:center;overflow:hidden;transition:transform .2s ease}
+.wkm:hover .wkm-vis{transform:translateY(-3px)}
+.wkm .wkf-kick{margin-top:4px}
+.wkm-cap{margin:0;font-size:19px;line-height:1.4;color:#1F2A1C;transition:transform .2s ease}
+@media (max-width:900px){.wkf{grid-template-columns:1fr;gap:28px;padding:22px 22px 28px}.wk-more{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.wk-more{grid-template-columns:1fr}.wkf{border-radius:20px}.wk-page{gap:64px}}
 </style>
 <title>Ari Huang Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1234,10 +1261,38 @@ const wkCard=(c,i)=>`<a class="card wk" href="#case-${c.id}">
   <div class="meta"><div class="wk-top"><span class="wk-kick">${esc(c.name)}</span></div>
   <h3>${esc(c.hook)}</h3>
   <div class="wk-foot"><span class="wk-stat"><i></i>${esc(c.stat)}</span><span class="go">Read <b>→</b></span></div></div></a>`;
+const WKBLURB={
+ executive:"Moving AWS’s executive invitees from “invited” to “in the room” at re:Invent, with digital campaigns and account-based marketing behind it.",
+ solutions:"Localizing multi-language launches across EMEA so the message landed the same way in every market and every channel.",
+ growth:"Positioning an AI study copilot for students and faculty, then growing it through organic LinkedIn and events with no ad spend.",
+ startup:"Running the AWS Activate email program that moved founders from sign-up to building on AWS.",
+ digital:"Owning the editorial calendar and daily social voice for AWS’s executive marketing.",
+ sales:"Matching startups, SMBs, and enterprises with the right AWS experts, partners, and account teams."};
+const WKFEAT=["executive","solutions","growth"];
 function workView(){
-  return `<div class="view">
-  <header class="hero wk-hero"><span class="label">Work experience</span></header>
-  <div class="gallery wk-grid">${WORK.map(wkCard).join("")}</div>
+  const feat=WKFEAT.map(id=>WORK.find(c=>c.id===id)).filter(Boolean), more=WORK.filter(c=>!WKFEAT.includes(c.id));
+  const org=c=>c.org?c.org.name:(c.where||"").split("·")[0].trim();
+  return `<div class="view wk-page">
+  <section class="wk-sec"><h1 class="wk-h">Featured</h1>
+  <div class="wk-feat">${feat.map(c=>`
+    <a class="wkf" href="#case-${c.id}">
+      <div class="wkf-vis">${wkCover(c)}</div>
+      <div class="wkf-txt">
+        <span class="wkf-kick">${esc(c.name)}</span>
+        <h2>${esc(c.hook)}</h2>
+        <p class="wkf-blurb">${esc(WKBLURB[c.id]||"")}</p>
+        <hr>
+        <p class="wkf-meta">${esc(c.role)} at ${esc(org(c))}. ${esc(c.tags.slice(0,2).join(", "))}.</p>
+        <div class="wkf-foot"><span class="wkf-stat">${esc(c.stat)}</span><span class="wkf-go">Read the case study <b>→</b></span></div>
+      </div>
+    </a>`).join("")}</div></section>
+  <section class="wk-sec"><h2 class="wk-h">More work</h2>
+  <div class="wk-more">${more.map(c=>`
+    <a class="wkm" href="#case-${c.id}">
+      <div class="wkm-vis">${wkCover(c)}</div>
+      <span class="wkf-kick">${esc(c.name)}</span>
+      <p class="wkm-cap">${esc(WKBLURB[c.id]||c.hook)}</p>
+    </a>`).join("")}</div></section>
   </div>`;
 }
 function projectsView(){
