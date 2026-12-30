@@ -184,6 +184,7 @@ html.cc-on,html.cc-on *{cursor:none!important}
 .case-head .cover.cover-photo{padding:0;background:#20072E;overflow:hidden}.case-head .cover.cover-photo img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
 .case-head .cover.cover-photo .cover-img{padding:0;object-fit:cover;filter:none;transform:none}
 .wkf-vis.photo{background:#20072E;border-color:#2B1A45}.wkf-vis.photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease}.wkf:hover .wkf-vis.photo img{transform:scale(1.03)}
+.prose-clean .em-ph-head p.em-own{margin-top:8px;font-size:15px;line-height:1.6;color:#4C5848}.em-own b{display:inline-block;margin-right:6px;padding:2px 8px;border-radius:5px;background:#2F4A2A;color:#F3F7EC;font:600 10.5px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.05em;text-transform:uppercase;vertical-align:1px}
 </style>
 <title>Ari Huang Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1092,20 +1093,22 @@ const CASES = [
    hideOutcome:true,
    emails:{intro:"Once targeting was locked, every email went out through Marketo to its own qualified segment built on those criteria, so each executive got the version, language, and timing meant for them. The program ran in three phases.",
      phases:[
-      {k:"Pre-event",t:"Invite and convert",d:"Get the right executives registered before the Sept. 30 close.",
+      {k:"Pre-event",t:"Invite and convert",d:"Get the right executives registered before the Sept. 30 close.",own:"Targeting and segmentation design, ringfencing, Marketo builds, localization, and A/B tests to lift opens and clicks.",
        mails:[["Core invitation","You’re Invited to Executive Summit at AWS re:Invent","The main invitation for qualified business leaders.","images/exec-email-invite.jpg",1],
          ["Top-tier invitation","You’re Invited to Leaders Circle and Executive Summit at AWS re:Invent","A private reception on behalf of the AWS CEO, plus Summit access, for key strategic customers.","images/exec-email-leaders.jpg",1],
          ["Localized","誠摯邀請您參加 AWS re:Invent 的 Executive Summit","The same invitation in Traditional Chinese.","images/exec-email-zh.jpg",0],
          ["Reminder","Act Now: Executive Summit at AWS re:Invent Registration Closes Sept. 30","A deadline push before registration closed.","images/exec-email-reminder.jpg",1]],
        fly:[["Targeting","Sales, account teams, leadership approval, program managers"],["Segmentation","Digital marketer, operations teams"],["Localization","Digital marketer, agency partnership"],["Review and approve","Digital marketer, program managers"],["Tracking launch","Digital marketer, operations, program managers, sales"]]},
-      {k:"During the event",t:"Prepare and engage",d:"Help registered executives plan their Summit and get the most out of it onsite.",
+      {k:"During the event",t:"Prepare and engage",d:"Help registered executives plan their Summit and get the most out of it onsite.",own:"The attendee guide build, attendee portal access, and every PDF or attachment executives received.",
        mails:[["Attendee guide","Executive Summit attendee guide","Sessions to save, Ask a CXO meetings, networking roundtables, and ways to bring their team.","images/exec-email-attendee.jpg",1]],
        path:1,fly:[["Shape the session offerings","Event program team, content marketers"],["Build the next wave of communication","Digital marketing"],["Tracking launch","Digital marketing, operations, program managers"],["Request registration and onsite support","Digital marketing, operations, program managers, marketing security"]]},
-      {k:"Post-event",t:"Follow up and learn",d:"Thank attendees, extend the content, and collect feedback for next year.",
+      {k:"Post-event",t:"Follow up and learn",d:"Thank attendees, extend the content, and collect feedback for next year.",own:"The thank-you send, plus setting up and delivering the feedback survey.",
        mails:[["Thank-you and survey","Thank you for joining us at Executive Summit at AWS re:Invent 2025","On-demand sessions, plus a feedback survey with a $100 AWS credit incentive.","images/exec-email-post.jpg",1]],
        fly:[["Package on-demand sessions","Content and video teams"],["Design the survey","Research and survey vendor"],["Approve credits and privacy terms","Legal and finance"],["Hand off engaged leads","Sales and account teams"],["Feed learnings into next year","Event program team"]]}]},
       setup:"AWS re:Invent is AWS’s largest event of the year: one week in Las Vegas where tech customers and partners come together in one shared space. Inside it, the Executive Track is built for the top of the top, senior executives across industries whose decisions shape where technology goes next.",
-   setup2:"I ran the digital campaigns that brought these leaders in. For them, the Executive Track meant 1:1 conversations with senior leadership across Amazon, not just AWS, plus invite-only, non-transferable experiences like Leaders Circle and the AWS Pro-Am.",
+   setup2:"For attendees, the Executive Track meant 1:1 conversations with senior leadership across Amazon, not just AWS, plus invite-only, non-transferable experiences like Leaders Circle and the AWS Pro-Am. On the digital marketing team, I owned the execution strategy: how every communication was built, targeted, localized, and tested to get the right executives in the room.",
+   solutions:["Built every communication in Marketo, from the first invitation through the attendee guide and post-event survey","Designed the targeting and segmentation, and ringfenced customers so each invite reached only the executives it was meant for","Localized the program so executives in non-English markets got the same experience in their language","Owned every digital touchpoint executives used, including attachments, PDFs, surveys, and attendee portal access"],
+   testing:["I ran A/B tests across the program to improve open rate, click-through rate, and the overall customer experience.","The trickiest cases were executives invited to more than one experience, like Leaders Circle or the AWS Pro-Am on top of Executive Summit. Their communications had to work together, so they got one clear experience instead of overlapping invitations."],
    roadblocks:["Every seat had to go to the right person, and no single signal could decide who that was. Qualifying an executive meant weighing annual spend, estimated growth rate, title and decision-making power, and how closely their account manager and AWS senior leadership were already partnering with them.","That meant targeting couldn’t be a list pull. Sales, account teams, program managers, and leadership all had to agree on who qualified before a single email went out."],
    did:["Built the re:Invent demand generation strategy in Marketo, aimed at 5,000+ executives","Managed end-to-end digital campaigns for executive and pan-Amazon engagements, ABM, and sports marketing","Shaped audience targeting and personalized engagement for executive events and briefings","Tuned live campaigns in Salesforce and AI-enabled analytics tools on deliverability, open rate, CTR, and unsubscribes","Ran social for the AWS Executive Insights LinkedIn page","Scoped and piloted new event-tech vendors to cut manual work and get real-time feedback"],
    secs:[["Overview","Executives have very full calendars, and re:Invent is AWS’s biggest event of the year. My job was to move the right leaders from “invited” to “in the room,” while running digital campaigns for executive and pan-Amazon engagements, account-based marketing, and sports marketing.",[]],
@@ -1545,7 +1548,7 @@ const emCard=([k,subj,aud,img,loop])=>`<div class="em-item"><button type="button
   <span class="em-kick">${esc(k)}</span><span class="em-subj">${esc(subj)}</span><span class="em-aud">${esc(aud)}</span></div>`;
 function emailsHTML(E){return `<div class="em-set"><h3 class="em-h">Email communication strategy</h3><p>${esc(E.intro)}</p>
   <div class="em-phases">${E.phases.map((ph,i)=>`<div class="em-phase">
-    <div class="em-ph-head"><span class="em-ph-n">0${i+1}</span><div><span class="em-ph-k">${esc(ph.k)}</span><span class="em-ph-t">${esc(ph.t)}</span><p>${esc(ph.d)}</p></div></div>
+    <div class="em-ph-head"><span class="em-ph-n">0${i+1}</span><div><span class="em-ph-k">${esc(ph.k)}</span><span class="em-ph-t">${esc(ph.t)}</span><p>${esc(ph.d)}</p>${ph.own?`<p class="em-own"><b>What I owned</b> ${esc(ph.own)}</p>`:""}</div></div>
     <div class="em-ph-body${ph.mails.length>1?" multi":""}">${ph.path?pathHTML(ph):flyHTML(ph,i)}<div class="em-mails n${ph.mails.length}">${ph.mails.map(emCard).join("")}</div></div></div>`).join("")}</div></div>`}
 function bindLoops(){document.querySelectorAll(".em-loop-track").forEach(t=>{const set=()=>{const h=t.scrollHeight/2;if(h>0)t.style.animationDuration=Math.max(12,h/20)+"s"};const im=t.querySelector("img");im.complete?set():im.addEventListener("load",set,{once:true})})}
 (()=>{let dlg=null;
@@ -1564,12 +1567,12 @@ function workHTML(c){
       ${sec("Overview",`<p>${orgLink(c,esc(c.setup))}</p>${c.setup2?`<p>${esc(c.setup2)}</p>`:[...pick("res"),...pick("aud")].map(t=>`<p>${esc(t)}.</p>`).join("")}<dl class="ov-facts"><div><dt>Role</dt><dd>${esc(c.role)}</dd></div><div><dt>Duration</dt><dd>${esc(c.when)}</dd></div><div><dt>Where</dt><dd>${orgLink(c,esc(c.where))}</dd></div></dl>`)}
       ${sec("Outcome",r0&&!c.hideOutcome?`<p class="out-line t-${c.tint}"><b>${esc(r0[0])}</b> ${esc(r0[1])}</p>`:"")}
       ${sec("Problems / roadblocks",c.roadblocks?c.roadblocks.map(t=>`<p>${esc(t)}</p>`).join(""):"")}
-      ${sec("Proposed solutions",ul(rest))}
+      ${sec("Proposed solutions",c.solutions?ul(c.solutions):ul(rest))}
       <section class="decks"><h2>Design process</h2>${c.emails?emailsHTML(c.emails):""}${c.decks?`
         <div class="deck-tabs" role="tablist" aria-label="Strategy decks">${c.decks.map((d,i)=>`<button type="button" role="tab" class="deck-tab" id="dt-${i}" aria-controls="dp-${i}" aria-selected="${i===0}">${esc(d.name)}</button>`).join("")}</div>
         ${c.decks.map((d,i)=>`<div class="deck-panel" role="tabpanel" id="dp-${i}" aria-labelledby="dt-${i}" ${i?"hidden":""}><p class="deck-desc">${esc(d.desc)}</p>${carouselHTML(d.name,c.tint,d.slides)}</div>`).join("")}
       `:""}</section>
-      ${sec("Testing and feedback",ul(pick("test")))}
+      ${sec("Testing and feedback",c.testing?c.testing.map(t=>`<p>${esc(t)}</p>`).join(""):ul(pick("test")))}
       ${sec("Outcome",c.results.length&&!c.hideOutcome?`<div class="results">${c.results.map(([n,l])=>`<div class="t-${c.tint}"><span class="n">${esc(n)}</span><span class="l">${esc(l)}</span></div>`).join("")}</div>`:"")}
       ${sec("Key learnings",c.learned?`<p class="learn-head">${esc(c.learned.head)}</p>${c.learned.body.map(t=>`<p>${esc(t)}</p>`).join("")}`:"")}
       ${sec("Final thoughts","")}`;
