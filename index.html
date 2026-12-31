@@ -203,6 +203,16 @@ body>nav>.wrap>.links{margin-left:auto}
 .yt-label{position:absolute;left:14px;bottom:14px;padding:6px 11px;border-radius:999px;background:rgba(15,20,30,.72);color:#fff;font:600 12.5px/1 var(--f-body);letter-spacing:.01em;backdrop-filter:blur(4px)}
 .yt-loop-box{position:relative;width:100%;height:100%;overflow:hidden;background:radial-gradient(120% 90% at 85% 0%,rgba(65,110,239,.55),transparent 55%),linear-gradient(160deg,#0E1A3A,#1B2C5E)}.yt-loop-box>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.yt-loop-box iframe{position:absolute;top:0;left:-17%;width:134%;height:100%;border:0;pointer-events:none;opacity:0;transition:opacity .5s ease}.yt-loop-box iframe.on{opacity:1}
 .la-panel .em-ph-body:not(.multi) .em-item .em-card{height:auto;aspect-ratio:auto;background:#fff}.la-panel .em-static img{height:auto;object-fit:contain}.la-panel .em-item .em-card::after{content:"Click to enlarge";position:absolute;right:10px;bottom:10px;padding:5px 9px;border-radius:999px;background:rgba(31,42,28,.78);color:#fff;font:600 11.5px/1 var(--f-body);opacity:0;transition:opacity .2s ease}.la-panel .em-item .em-card:hover::after,.la-panel .em-item .em-card:focus-visible::after{opacity:1}@media (hover:none){.la-panel .em-item .em-card::after{content:"Tap to enlarge";opacity:1}}
+.pr-wall{margin-top:30px;display:grid;gap:10px}.prose-clean .pr-d{margin:0;font-size:15.5px;line-height:1.6}
+.pr-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:8px}
+.pr-card{display:grid;gap:10px;align-content:start;padding:18px 20px;border-radius:14px;background:#FBFCF8;border:1px solid #D6DFCA;text-decoration:none;color:inherit;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+a.pr-card:hover{transform:translateY(-2px);border-color:#4C7A2A;box-shadow:0 14px 26px -20px rgba(20,30,15,.5)}
+.pr-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.pr-o{font-weight:700;font-size:14px;color:#1F2A1C}
+.pr-date{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;letter-spacing:.04em;color:#8B9585;white-space:nowrap}
+.pr-h{font-size:16.5px;line-height:1.4;font-weight:600;color:#2F3A2C;letter-spacing:-.005em}
+.pr-foot{display:flex;justify-content:space-between;align-items:center;margin-top:2px}.pr-k{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:#4C7A2A;font-weight:600}
+.pr-go{font-size:13.5px;font-weight:600;color:#2F5A23}
+@media (max-width:640px){.pr-grid{grid-template-columns:1fr}}
 </style>
 <title>Ari Huang Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1146,8 +1156,13 @@ const CASES = [
   {id:"solutions", kind:"work", tint:"pink", name:"Solutions Marketing", hook:"Localizing Launches Across EMEA",
    stat:"15,000+ interactions", role:"Channels Marketing Manager", when:"Aug 2025–Jun 2026", where:"AWS Integrated Demand Center · New York", org:{name:"AWS",url:"https://aws.amazon.com/"},
    tags:["Product launches","Localization","EMEA","Integrated campaigns"],
-   setup:"On January 15, 2026, AWS launched the AWS European Sovereign Cloud, a new independent cloud for Europe that’s built, operated, controlled, and secured inside the EU. The official launch took place in Brandenburg, Germany, home of its first Region, and it went live across every digital channel at once: paid media, email, social media, and events in Germany.",
+   setup:"On January 15, 2026, AWS launched the AWS European Sovereign Cloud, a new independent cloud for Europe that’s built, operated, controlled, and secured inside the EU. The official launch took place in Potsdam, in the German state of Brandenburg, home of its first Region, and it went live across every digital channel at once: paid media, email, social media, and events in Germany.",
    setup2:"AWS launches don’t happen in one language or one channel. I led localization for multi-language launches across EMEA, including European Sovereign Cloud and developer tools, and lined up the launch campaigns across channels. My first taste of solutions marketing came earlier, as an intern at SAP.",
+   press:{t:"The launch in the news",d:"Coverage from launch week. I didn’t write these, but they show the scale of the moment the campaigns supported.",
+     list:[["CNBC","News","Jan 15, 2026","Amazon’s European sovereign cloud launch is a ‘big bet,’ AWS CEO Garman tells CNBC","https://www.cnbc.com/2026/01/15/amazon-sovereign-cloud-europe-expansion.html"],
+       ["Amazon News","Press release","Jan 15, 2026","AWS Launches AWS European Sovereign Cloud and Announces Expansion Across Europe","https://press.aboutamazon.com/aws/2026/1/aws-launches-aws-european-sovereign-cloud-and-announces-expansion-across-europe"],
+       ["AWS Newsroom","LinkedIn post","Jan 2026","AWS announced the general availability of the AWS European Sovereign Cloud, a new independent cloud for Europe entirely located within the EU",""],
+       ["Cloud Security Alliance","Analysis","Jan 16, 2026","AWS Launches European Sovereign Cloud: What You Need to Know and What You Need to Do","https://cloudsecurityalliance.org/blog/2026/01/16/aws-launches-european-sovereign-cloud-what-you-need-to-know-and-what-you-need-to-do"]]},
    cardLoop:{id:"XzNokqHN4u0",start:0,len:10},
    headVideo:["XzNokqHN4u0","AWS European Sovereign Cloud promo video"],
    journeyMap:{t:"Email nurture journey",d:"I mapped the email nurture journey in Figma: every on-ramp customers could enter from, and the drip sequence each one moved into next."},
@@ -1584,6 +1599,8 @@ function bindLoops(){document.querySelectorAll(".em-loop-track").forEach(t=>{con
       dlg.addEventListener("click",ev=>{if(ev.target===dlg||ev.target.closest(".em-x"))dlg.close()})}
     const im=dlg.querySelector("img");im.src=c.dataset.full;im.alt=c.dataset.alt;dlg.querySelector(".em-dlg-in").scrollTop=0;dlg.showModal()});
 })();
+function pressHTML(P){return `<div class="pr-wall"><h3 class="em-h">${esc(P.t)}</h3><p class="pr-d">${esc(P.d)}</p><div class="pr-grid">${P.list.map(([o,k,d,h,u])=>{const inner=`<span class="pr-top"><span class="pr-o">${esc(o)}</span><span class="pr-date">${esc(d)}</span></span><span class="pr-h">${esc(h)}</span><span class="pr-foot"><span class="pr-k">${esc(k)}</span>${u?`<span class="pr-go">Read ↗</span>`:""}</span>`;
+  return u?`<a class="pr-card" href="${u}" target="_blank" rel="noopener">${inner}</a>`:`<div class="pr-card">${inner}</div>`}).join("")}</div></div>`}
 function workHTML(c){
   const P=WORKPLAN[c.id]||{}, used=new Set([...(P.res||[]),...(P.aud||[]),...(P.test||[])]);
   const pick=k=>(P[k]||[]).map(i=>c.did[i]).filter(Boolean), rest=c.did.filter((_,i)=>!used.has(i));
@@ -1591,7 +1608,7 @@ function workHTML(c){
   const sec=(h,body)=>`<section class="${body?"":"sec-empty"}"><h2>${h}</h2>${body||""}</section>`;
   const r0=c.results[0];
   return `
-      ${sec("Overview",`<p>${orgLink(c,esc(c.setup))}</p>${c.setup2?`<p>${esc(c.setup2)}</p>`:[...pick("res"),...pick("aud")].map(t=>`<p>${esc(t)}.</p>`).join("")}<dl class="ov-facts"><div><dt>Role</dt><dd>${esc(c.role)}</dd></div><div><dt>Duration</dt><dd>${esc(c.when)}</dd></div><div><dt>Where</dt><dd>${orgLink(c,esc(c.where))}</dd></div></dl>`)}
+      ${sec("Overview",`<p>${orgLink(c,esc(c.setup))}</p>${c.setup2?`<p>${esc(c.setup2)}</p>`:[...pick("res"),...pick("aud")].map(t=>`<p>${esc(t)}.</p>`).join("")}<dl class="ov-facts"><div><dt>Role</dt><dd>${esc(c.role)}</dd></div><div><dt>Duration</dt><dd>${esc(c.when)}</dd></div><div><dt>Where</dt><dd>${orgLink(c,esc(c.where))}</dd></div></dl>${c.press?pressHTML(c.press):""}`)}
       ${sec("Outcome",r0&&!c.hideOutcome?`<p class="out-line t-${c.tint}"><b>${esc(r0[0])}</b> ${esc(r0[1])}</p>`:"")}
       ${sec("Problems / roadblocks",c.roadblocks?c.roadblocks.map(t=>`<p>${esc(t)}</p>`).join(""):"")}
       ${sec("Proposed solutions",c.solutions?ul(c.solutions):ul(rest))}
