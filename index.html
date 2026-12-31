@@ -1159,6 +1159,7 @@ const CASES = [
    tags:["Product launches","Localization","EMEA","Integrated campaigns"],
    setup:"On January 15, 2026, AWS launched the AWS European Sovereign Cloud, a new independent cloud for Europe that’s built, operated, controlled, and secured inside the EU. The official launch took place in Potsdam, in the German state of Brandenburg, home of its first Region, and it went live across every digital channel at once: paid media, email, social media, and events in Germany.",
    setup2:"AWS launches don’t happen in one language or one channel. I led localization for multi-language launches across EMEA, including European Sovereign Cloud and developer tools, and lined up the launch campaigns across channels.",
+   noBottomOutcome:true, noTesting:true,
    roadblocks:["A large-scale reorg within AWS marketing moved digital marketers into a new, centralized organization: the Integrated Demand Center. That shift made me the subject matter expert on executive communications, specifically email in Marketo.","I had to ramp up fast on building and localizing large-scale emails for executives across EMEA whose organizations could benefit from the AWS European Sovereign Cloud.","The timeline was tight. I supported re:Invent 2025, which wrapped in early December, then moved straight into this project and my new role with a January 15 launch date. That left about a month and a half, holidays included.","Making it a success meant working cross-functionally and globally: with legal, product marketers, principal marketers who knew EMEA sovereignty and its policies, field teams, and our localization agency, all pulling toward the same launch day."],
    press:{t:"The launch in the news",d:"Coverage from launch week. I didn’t write these, but they show the scale of the moment the campaigns supported.",
      list:[["CNBC","News","Jan 15, 2026","Amazon’s European sovereign cloud launch is a ‘big bet,’ AWS CEO Garman tells CNBC","https://www.cnbc.com/2026/01/15/amazon-sovereign-cloud-europe-expansion.html"],
@@ -1620,8 +1621,8 @@ function workHTML(c){
         <div class="deck-tabs" role="tablist" aria-label="Strategy decks">${c.decks.map((d,i)=>`<button type="button" role="tab" class="deck-tab" id="dt-${i}" aria-controls="dp-${i}" aria-selected="${i===0}">${esc(d.name)}</button>`).join("")}</div>
         ${c.decks.map((d,i)=>`<div class="deck-panel" role="tabpanel" id="dp-${i}" aria-labelledby="dt-${i}" ${i?"hidden":""}><p class="deck-desc">${esc(d.desc)}</p>${carouselHTML(d.name,c.tint,d.slides)}</div>`).join("")}
       `:""}</section>
-      ${sec("Testing and feedback",c.testing?c.testing.map(t=>`<p>${esc(t)}</p>`).join(""):ul(pick("test")))}
-      ${sec("Outcome",c.results.length&&!c.hideOutcome?`<div class="results">${c.results.map(([n,l])=>`<div class="t-${c.tint}"><span class="n">${esc(n)}</span><span class="l">${esc(l)}</span></div>`).join("")}</div>`:"")}
+      ${c.noTesting?"":sec("Testing and feedback",c.testing?c.testing.map(t=>`<p>${esc(t)}</p>`).join(""):ul(pick("test")))}
+      ${c.noBottomOutcome?"":sec("Outcome",c.results.length&&!c.hideOutcome?`<div class="results">${c.results.map(([n,l])=>`<div class="t-${c.tint}"><span class="n">${esc(n)}</span><span class="l">${esc(l)}</span></div>`).join("")}</div>`:"")}
       ${sec("Key learnings",c.learned?`<p class="learn-head">${esc(c.learned.head)}</p>${c.learned.body.map(t=>`<p>${esc(t)}</p>`).join("")}`:"")}`;
 }
 function caseView(id){
