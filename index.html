@@ -197,6 +197,7 @@ body>nav>.wrap>.links{margin-left:auto}
 .mw-media.mw-banner{background:#20072E;padding:0}.mw-media.mw-banner img{width:100%;height:100%;object-fit:cover;object-position:left center;display:block;padding:0;filter:none;border-radius:0}
 .navlink.nav-dl{display:inline-flex;align-items:center;gap:5px}.navlink.nav-dl svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s ease}.navlink.nav-dl:hover svg{transform:translateY(2px)}
 @media (max-width:440px){.navlink.nav-dl svg{display:none}}
+.wk-kickrow{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.wk-ind{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:#8B9585;white-space:nowrap;text-align:right}.wkm .wk-kickrow{margin-top:4px}.wkm .wk-kickrow .wkf-kick{margin-top:0}
 </style>
 <title>Ari Huang Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1429,6 +1430,8 @@ const WKBLURB={
  digital:"Owning the editorial calendar and daily social voice for AWS’s executive marketing.",
  sales:"Matching startups, SMBs, and enterprises with the right AWS experts, partners, and account teams."};
 const WKFEAT=["executive","solutions","growth"];
+const WKIND={executive:"Cloud computing",solutions:"Cloud computing",startup:"Cloud computing",digital:"Cloud computing",sales:"Cloud computing",growth:"Edtech"};
+const wkKick=c=>`<span class="wk-kickrow"><span class="wkf-kick">${esc(c.name)}</span>${WKIND[c.id]?`<span class="wk-ind">${esc(WKIND[c.id])}</span>`:""}</span>`;
 function workView(){
   const feat=WKFEAT.map(id=>WORK.find(c=>c.id===id)).filter(Boolean), more=WORK.filter(c=>!WKFEAT.includes(c.id));
   const org=c=>c.org?c.org.name:(c.where||"").split("·")[0].trim();
@@ -1438,7 +1441,7 @@ function workView(){
     <a class="wkf" href="#case-${c.id}">
       <div class="wkf-vis${c.headImg?" photo":""}">${c.headImg?`<img src="${c.cardImg||c.headImg[0]}" alt="${esc(c.headImg[1])}" loading="lazy">`:wkCover(c)}</div>
       <div class="wkf-txt">
-        <span class="wkf-kick">${esc(c.name)}</span>
+        ${wkKick(c)}
         <h2>${esc(c.hook)}</h2>
         <p class="wkf-blurb">${esc(WKBLURB[c.id]||"")}</p>
         <hr>
@@ -1450,7 +1453,7 @@ function workView(){
   <div class="wk-more">${more.map(c=>`
     <a class="wkm" href="#case-${c.id}">
       <div class="wkm-vis">${wkCover(c)}</div>
-      <span class="wkf-kick">${esc(c.name)}</span>
+      ${wkKick(c)}
       <p class="wkm-cap">${esc(WKBLURB[c.id]||c.hook)}</p>
     </a>`).join("")}</div></section>
   </div>`;
