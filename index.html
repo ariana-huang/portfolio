@@ -201,6 +201,8 @@ body>nav>.wrap>.links{margin-left:auto}
 .la-panel{margin-bottom:30px}.la-txt{display:grid;gap:10px;align-content:center}.prose-clean .la-txt p{margin:0;font-size:16.5px;line-height:1.7}.la-link{justify-self:start;font-weight:600;color:#2F5A23;text-decoration:none;border-bottom:1px solid #9DB58A}.la-link:hover{border-color:#2F5A23}.la-panel .em-item .em-aud,.la-panel .em-item .em-kick,.la-panel .em-item .em-subj{display:none}
 .yt-lite{-webkit-appearance:none;appearance:none;border:0;padding:0;margin:0;width:100%;height:100%;position:relative;display:block;background:radial-gradient(120% 90% at 85% 0%,rgba(65,110,239,.55),transparent 55%),linear-gradient(160deg,#0E1A3A,#1B2C5E);cursor:pointer;overflow:hidden}.yt-lite img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease,filter .35s ease}.yt-lite:hover img{transform:scale(1.03);filter:brightness(.9)}.yt-play{position:absolute;left:50%;top:50%;width:68px;height:48px;transform:translate(-50%,-50%);transition:transform .2s ease}.yt-play svg{width:100%;height:100%;display:block}.yt-lite:hover .yt-play path:first-child{fill:#f00;fill-opacity:1}.yt-lite:focus-visible{outline:3px solid #4C7A2A;outline-offset:-3px}.yt-frame{width:100%;height:100%;border:0;display:block}
 .yt-label{position:absolute;left:14px;bottom:14px;padding:6px 11px;border-radius:999px;background:rgba(15,20,30,.72);color:#fff;font:600 12.5px/1 var(--f-body);letter-spacing:.01em;backdrop-filter:blur(4px)}
+.yt-loop-box{position:relative;width:100%;height:100%;overflow:hidden;background:radial-gradient(120% 90% at 85% 0%,rgba(65,110,239,.55),transparent 55%),linear-gradient(160deg,#0E1A3A,#1B2C5E)}.yt-loop-box>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.yt-loop-box iframe{position:absolute;top:0;left:-17%;width:134%;height:100%;border:0;pointer-events:none;opacity:0;transition:opacity .5s ease}.yt-loop-box iframe.on{opacity:1}
+.la-panel .em-ph-body:not(.multi) .em-item .em-card{height:auto;aspect-ratio:auto;background:#fff}.la-panel .em-static img{height:auto;object-fit:contain}.la-panel .em-item .em-card::after{content:"Click to enlarge";position:absolute;right:10px;bottom:10px;padding:5px 9px;border-radius:999px;background:rgba(31,42,28,.78);color:#fff;font:600 11.5px/1 var(--f-body);opacity:0;transition:opacity .2s ease}.la-panel .em-item .em-card:hover::after,.la-panel .em-item .em-card:focus-visible::after{opacity:1}@media (hover:none){.la-panel .em-item .em-card::after{content:"Tap to enlarge";opacity:1}}
 </style>
 <title>Ari Huang Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1144,8 +1146,9 @@ const CASES = [
   {id:"solutions", kind:"work", tint:"pink", name:"Solutions Marketing", hook:"Localizing Launches Across EMEA",
    stat:"15,000+ interactions", role:"Channels Marketing Manager", when:"Aug 2025–Jun 2026", where:"AWS Integrated Demand Center · New York", org:{name:"AWS",url:"https://aws.amazon.com/"},
    tags:["Product launches","Localization","EMEA","Integrated campaigns"],
-   setup:"On January 15, 2026, AWS launched the AWS European Sovereign Cloud, a new independent cloud for Europe that’s built, operated, controlled, and secured inside the EU. It went live across every digital channel at once: paid media, email, social media, and events in Germany.",
+   setup:"On January 15, 2026, AWS launched the AWS European Sovereign Cloud, a new independent cloud for Europe that’s built, operated, controlled, and secured inside the EU. The official launch took place in Brandenburg, Germany, home of its first Region, and it went live across every digital channel at once: paid media, email, social media, and events in Germany.",
    setup2:"AWS launches don’t happen in one language or one channel. I led localization for multi-language launches across EMEA, including European Sovereign Cloud and developer tools, and lined up the launch campaigns across channels. My first taste of solutions marketing came earlier, as an intern at SAP.",
+   cardLoop:{id:"XzNokqHN4u0",start:0,len:10},
    headVideo:["XzNokqHN4u0","AWS European Sovereign Cloud promo video"],
    journeyMap:{t:"Email nurture journey",d:"I mapped the email nurture journey in Figma: every on-ramp customers could enter from, and the drip sequence each one moved into next."},
    launchAsset:{k:"Launch email",t:"AWS European Sovereign Cloud launch email (English)",d:"The English source email for the January 15 launch. Every localized version was built from this one, so the message landed the same way in every market.",img:"images/sol-esc-email.jpg",link:["Visit aws.eu","https://www.aws.eu/"]},
@@ -1446,7 +1449,7 @@ function workView(){
   <section class="wk-sec"><h1 class="wk-h">Featured</h1>
   <div class="wk-feat">${feat.map(c=>`
     <a class="wkf" href="#case-${c.id}">
-      <div class="wkf-vis${c.headImg?" photo":""}">${c.headImg?`<img src="${c.cardImg||c.headImg[0]}" alt="${esc(c.headImg[1])}" loading="lazy">`:wkCover(c)}</div>
+      <div class="wkf-vis${c.headImg||c.cardLoop?" photo":""}">${c.cardLoop?`<div class="yt-loop-box"><img src="https://i.ytimg.com/vi/${c.cardLoop.id}/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><div class="yt-loop" data-yt="${c.cardLoop.id}" data-start="${c.cardLoop.start}" data-len="${c.cardLoop.len}"></div></div>`:c.headImg?`<img src="${c.cardImg||c.headImg[0]}" alt="${esc(c.headImg[1])}" loading="lazy">`:wkCover(c)}</div>
       <div class="wkf-txt">
         ${wkKick(c)}
         <h2>${esc(c.hook)}</h2>
@@ -1592,7 +1595,7 @@ function workHTML(c){
       ${sec("Outcome",r0&&!c.hideOutcome?`<p class="out-line t-${c.tint}"><b>${esc(r0[0])}</b> ${esc(r0[1])}</p>`:"")}
       ${sec("Problems / roadblocks",c.roadblocks?c.roadblocks.map(t=>`<p>${esc(t)}</p>`).join(""):"")}
       ${sec("Proposed solutions",c.solutions?ul(c.solutions):ul(rest))}
-      <section class="decks"><h2>Design process</h2>${c.launchAsset?(A=>`<div class="em-phase la-panel"><div class="em-ph-body"><div class="la-txt"><span class="em-ph-k">${esc(A.k)}</span><span class="em-ph-t">${esc(A.t)}</span><p>${esc(A.d)}</p>${A.link?`<a class="la-link" href="${A.link[1]}" target="_blank" rel="noopener">${esc(A.link[0])} ↗</a>`:""}</div><div class="em-mails n1">${emCard([A.k,A.t,"",A.img,1])}</div></div></div>`)(c.launchAsset):""}${c.journeyMap?`<div class="dp-intro"><p>${esc(c.journeyMap.d)}</p><div class="dp-map" role="img" aria-label="${esc(c.journeyMap.t)} in Figma, coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="4.5" cy="6" r="2"/><circle cx="4.5" cy="18" r="2"/><rect x="10" y="9.5" width="5" height="5" rx="1.2"/><circle cx="19.5" cy="7" r="2"/><circle cx="19.5" cy="17" r="2"/><path d="M6.5 6.5 10 11M6.5 17.5 10 13M15 11l2.6-3M15 13l2.6 3"/></svg><span class="dp-map-t">${esc(c.journeyMap.t)}</span><span class="dp-map-s">Figma · coming soon</span></div></div>`:""}${c.design?`<div class="dp-intro">${c.design.map(t=>`<p>${esc(t)}</p>`).join("")}<div class="dp-map" role="img" aria-label="Figma ownership map, coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="7" height="6" rx="1.5"/><rect x="14" y="4" width="7" height="6" rx="1.5"/><rect x="8.5" y="14" width="7" height="6" rx="1.5"/><path d="M6.5 10v2h11v-2M12 12v2"/></svg><span class="dp-map-t">Ownership map</span><span class="dp-map-s">Figma · coming soon</span></div></div>`:""}${c.emails?emailsHTML(c.emails):""}${c.decks?`
+      <section class="decks"><h2>Design process</h2>${c.launchAsset?(A=>`<div class="em-phase la-panel"><div class="em-ph-body"><div class="la-txt"><span class="em-ph-k">${esc(A.k)}</span><span class="em-ph-t">${esc(A.t)}</span><p>${esc(A.d)}</p>${A.link?`<a class="la-link" href="${A.link[1]}" target="_blank" rel="noopener">${esc(A.link[0])} ↗</a>`:""}</div><div class="em-mails n1">${emCard([A.k,A.t,"",A.img,0])}</div></div></div>`)(c.launchAsset):""}${c.journeyMap?`<div class="dp-intro"><p>${esc(c.journeyMap.d)}</p><div class="dp-map" role="img" aria-label="${esc(c.journeyMap.t)} in Figma, coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="4.5" cy="6" r="2"/><circle cx="4.5" cy="18" r="2"/><rect x="10" y="9.5" width="5" height="5" rx="1.2"/><circle cx="19.5" cy="7" r="2"/><circle cx="19.5" cy="17" r="2"/><path d="M6.5 6.5 10 11M6.5 17.5 10 13M15 11l2.6-3M15 13l2.6 3"/></svg><span class="dp-map-t">${esc(c.journeyMap.t)}</span><span class="dp-map-s">Figma · coming soon</span></div></div>`:""}${c.design?`<div class="dp-intro">${c.design.map(t=>`<p>${esc(t)}</p>`).join("")}<div class="dp-map" role="img" aria-label="Figma ownership map, coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="7" height="6" rx="1.5"/><rect x="14" y="4" width="7" height="6" rx="1.5"/><rect x="8.5" y="14" width="7" height="6" rx="1.5"/><path d="M6.5 10v2h11v-2M12 12v2"/></svg><span class="dp-map-t">Ownership map</span><span class="dp-map-s">Figma · coming soon</span></div></div>`:""}${c.emails?emailsHTML(c.emails):""}${c.decks?`
         <div class="deck-tabs" role="tablist" aria-label="Strategy decks">${c.decks.map((d,i)=>`<button type="button" role="tab" class="deck-tab" id="dt-${i}" aria-controls="dp-${i}" aria-selected="${i===0}">${esc(d.name)}</button>`).join("")}</div>
         ${c.decks.map((d,i)=>`<div class="deck-panel" role="tabpanel" id="dp-${i}" aria-labelledby="dt-${i}" ${i?"hidden":""}><p class="deck-desc">${esc(d.desc)}</p>${carouselHTML(d.name,c.tint,d.slides)}</div>`).join("")}
       `:""}</section>
@@ -2713,7 +2716,7 @@ function route(){
   if(VIEWS[h]){app.innerHTML=VIEWS[h]();page=h}
   else if(h.startsWith("case-")&&CASES.some(c=>"case-"+c.id===h&&!c.upcoming)){const c=CASES.find(x=>"case-"+x.id===h);app.innerHTML=caseView(c.id);page=c.kind==="work"?"work":"projects"}
   else {app.innerHTML=aboutView();page="about"}
-  setNav(page); window.scrollTo(0,0); bindResume(); bindPath(); bindStack(); bindCarousel(); bindDecks(); bindHand(); bindFlips(); bindTimeline(); bindQuad(); bindAbout(); bindMatcha(); bindLoops();
+  setNav(page); window.scrollTo(0,0); bindResume(); bindPath(); bindStack(); bindCarousel(); bindDecks(); bindHand(); bindFlips(); bindTimeline(); bindQuad(); bindAbout(); bindMatcha(); bindLoops(); bindYtLoops();
 }
 function setNav(page){document.querySelectorAll("[data-nav]").forEach(a=>a.toggleAttribute("aria-current",false));const cur=document.querySelector(`[data-nav="${page}"]`);if(cur)cur.setAttribute("aria-current","page")}
 
@@ -2759,6 +2762,15 @@ route();
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".yt-lite");if(!b)return;
   const f=document.createElement("iframe");f.src=`https://www.youtube-nocookie.com/embed/${b.dataset.yt}?autoplay=1&rel=0`;f.title=b.dataset.title;
   f.allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";f.allowFullscreen=true;f.referrerPolicy="strict-origin-when-cross-origin";f.className="yt-frame";b.replaceWith(f)});
+
+/* ---------- muted 10s YouTube loops on cards ---------- */
+function bindYtLoops(){const els=[...document.querySelectorAll(".yt-loop:not([data-bound])")];if(!els.length||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+  const go=()=>els.forEach(el=>{el.dataset.bound="1";const st=+el.dataset.start||0,len=+el.dataset.len||10;
+    const p=new YT.Player(el,{videoId:el.dataset.yt,host:"https://www.youtube-nocookie.com",playerVars:{autoplay:1,mute:1,controls:0,disablekb:1,fs:0,iv_load_policy:3,modestbranding:1,playsinline:1,rel:0,start:st},
+      events:{onReady:e=>{e.target.mute();e.target.playVideo();const t=setInterval(()=>{if(!document.body.contains(e.target.getIframe())){clearInterval(t);return}
+          try{if(e.target.getCurrentTime()>=st+len)e.target.seekTo(st,true)}catch(_){}},250)},
+        onStateChange:e=>{if(e.data===0){e.target.seekTo(st,true);e.target.playVideo()}if(e.data===1)e.target.getIframe().classList.add("on")}}})});
+  if(window.YT&&YT.Player)go();else{(window._ytq=window._ytq||[]).push(go);if(!window._ytLoading){window._ytLoading=1;const prev=window.onYouTubeIframeAPIReady;window.onYouTubeIframeAPIReady=()=>{prev&&prev();(window._ytq||[]).forEach(f=>f());window._ytq=[]};const sc=document.createElement("script");sc.src="https://www.youtube.com/iframe_api";document.head.appendChild(sc)}}}
 </script>
 
 </body>
