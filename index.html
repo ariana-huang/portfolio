@@ -199,6 +199,8 @@ body>nav>.wrap>.links{margin-left:auto}
 @media (max-width:440px){.navlink.nav-dl svg{display:none}}
 .wk-kickrow{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.wk-ind{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:#8B9585;white-space:nowrap;text-align:right}.wkm .wk-kickrow{margin-top:4px}.wkm .wk-kickrow .wkf-kick{margin-top:0}
 .la-panel{margin-bottom:30px}.la-txt{display:grid;gap:10px;align-content:center}.prose-clean .la-txt p{margin:0;font-size:16.5px;line-height:1.7}.la-link{justify-self:start;font-weight:600;color:#2F5A23;text-decoration:none;border-bottom:1px solid #9DB58A}.la-link:hover{border-color:#2F5A23}.la-panel .em-item .em-aud,.la-panel .em-item .em-kick,.la-panel .em-item .em-subj{display:none}
+.yt-lite{-webkit-appearance:none;appearance:none;border:0;padding:0;margin:0;width:100%;height:100%;position:relative;display:block;background:radial-gradient(120% 90% at 85% 0%,rgba(65,110,239,.55),transparent 55%),linear-gradient(160deg,#0E1A3A,#1B2C5E);cursor:pointer;overflow:hidden}.yt-lite img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease,filter .35s ease}.yt-lite:hover img{transform:scale(1.03);filter:brightness(.9)}.yt-play{position:absolute;left:50%;top:50%;width:68px;height:48px;transform:translate(-50%,-50%);transition:transform .2s ease}.yt-play svg{width:100%;height:100%;display:block}.yt-lite:hover .yt-play path:first-child{fill:#f00;fill-opacity:1}.yt-lite:focus-visible{outline:3px solid #4C7A2A;outline-offset:-3px}.yt-frame{width:100%;height:100%;border:0;display:block}
+.yt-label{position:absolute;left:14px;bottom:14px;padding:6px 11px;border-radius:999px;background:rgba(15,20,30,.72);color:#fff;font:600 12.5px/1 var(--f-body);letter-spacing:.01em;backdrop-filter:blur(4px)}
 </style>
 <title>Ari Huang Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1144,6 +1146,7 @@ const CASES = [
    tags:["Product launches","Localization","EMEA","Integrated campaigns"],
    setup:"On January 15, 2026, AWS launched the AWS European Sovereign Cloud, a new independent cloud for Europe that’s built, operated, controlled, and secured inside the EU. It went live across every digital channel at once: paid media, email, social media, and events in Germany.",
    setup2:"AWS launches don’t happen in one language or one channel. I led localization for multi-language launches across EMEA, including European Sovereign Cloud and developer tools, and lined up the launch campaigns across channels. My first taste of solutions marketing came earlier, as an intern at SAP.",
+   headVideo:["XzNokqHN4u0","AWS European Sovereign Cloud promo video"],
    journeyMap:{t:"Email nurture journey",d:"I mapped the email nurture journey in Figma: every on-ramp customers could enter from, and the drip sequence each one moved into next."},
    launchAsset:{k:"Launch email",t:"AWS European Sovereign Cloud launch email (English)",d:"The English source email for the January 15 launch. Every localized version was built from this one, so the message landed the same way in every market.",img:"images/sol-esc-email.jpg",link:["Visit aws.eu","https://www.aws.eu/"]},
    did:["Led localization for multi-language launches across product lines, using email and A/B tests to optimize messaging","Aligned launch and activation campaigns across email, organic social, paid media, and paid search for developer tools and European Sovereign Cloud in EMEA","Built B2B targeting and campaign messaging with product marketing, creative, sales, and analytics","At SAP (2019), organized 150+ content assets from the SAP Fieldglass and SAP Ariba solution marketing teams into one shared platform, and helped plan SAP Fieldglass’s largest tradeshow"],
@@ -1609,7 +1612,7 @@ function caseView(id){
         ${c.problem?`<div class="callout t-${c.tint}"><span class="label">${esc(c.problem[0])}</span><p>${esc(c.problem[1])}</p></div>`:""}
         ${c.facts?`<div class="facts head-facts">${c.facts.map(([l,v])=>`<div><span class="label">${esc(l)}</span><b>${esc(v)}</b></div>`).join("")}</div>`:""}
         ${c.exec&&c.facts?`<div class="exec"><span class="label">My role</span><p>${esc(c.exec)}</p></div>`:""}</div>
-      ${c.noCover?"":`<div class="cover t-${c.tint}${c.headImg?" cover-photo":""}">${c.headImg?`<img class="cover-img" src="${c.headImg[0]}" alt="${esc(c.headImg[1])}">`:c.shots?`<img src="${c.shots[1]?c.shots[1][0]:c.shots[0][0]}" alt="${esc((c.shots[1]||c.shots[0])[1])}">`:coverHTML(c)}</div>`}
+      ${c.noCover?"":`<div class="cover t-${c.tint}${c.headImg||c.headVideo?" cover-photo":""}">${c.headVideo?`<button type="button" class="yt-lite" data-yt="${c.headVideo[0]}" data-title="${esc(c.headVideo[1])}" aria-label="Play video: ${esc(c.headVideo[1])}"><img src="https://i.ytimg.com/vi/${c.headVideo[0]}/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="yt-label">Watch the launch video</span><span class="yt-play" aria-hidden="true"><svg viewBox="0 0 68 48"><path d="M66.5 7.7a8.5 8.5 0 0 0-6-6C55.2.3 34 .3 34 .3s-21.2 0-26.5 1.4a8.5 8.5 0 0 0-6 6C.1 13 .1 24 .1 24s0 11 1.4 16.3a8.5 8.5 0 0 0 6 6C12.8 47.7 34 47.7 34 47.7s21.2 0 26.5-1.4a8.5 8.5 0 0 0 6-6C67.9 35 67.9 24 67.9 24s0-11-1.4-16.3z" fill="#212121" fill-opacity=".85"/><path d="M45 24 27 14v20z" fill="#fff"/></svg></span></button>`:c.headImg?`<img class="cover-img" src="${c.headImg[0]}" alt="${esc(c.headImg[1])}">`:c.shots?`<img src="${c.shots[1]?c.shots[1][0]:c.shots[0][0]}" alt="${esc((c.shots[1]||c.shots[0])[1])}">`:coverHTML(c)}</div>`}
     </header>
     ${c.story||c.kind==="work"?"":`<div class="facts"><div><span class="label">Role</span><b>${esc(c.role)}</b></div><div><span class="label">Duration</span><b>${esc(c.when)}</b></div><div><span class="label">Where</span><b>${orgLink(c,esc(c.where))}</b></div></div>${c.exec?`<div class="exec"><span class="label">My role</span><p>${esc(c.exec)}</p></div>`:""}`}
     ${c.link&&!c.story?`<div class="row"><a class="btn solid" href="${c.link[1]}" target="_blank" rel="noopener">${esc(c.link[0])} ↗</a></div>`:""}
@@ -2752,6 +2755,10 @@ route();
   const upd=()=>b.classList.toggle("is-on",scrollY>500);addEventListener("scroll",upd,{passive:true});addEventListener("hashchange",()=>setTimeout(upd,50));upd();
   b.addEventListener("click",()=>{scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});const n=document.querySelector("nav .navlink");n&&n.focus({preventScroll:true})});
 })();
+
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".yt-lite");if(!b)return;
+  const f=document.createElement("iframe");f.src=`https://www.youtube-nocookie.com/embed/${b.dataset.yt}?autoplay=1&rel=0`;f.title=b.dataset.title;
+  f.allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";f.allowFullscreen=true;f.referrerPolicy="strict-origin-when-cross-origin";f.className="yt-frame";b.replaceWith(f)});
 </script>
 
 </body>
