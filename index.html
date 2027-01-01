@@ -228,6 +228,11 @@ a.pr-card:hover{transform:translateY(-2px);border-color:#4C7A2A;box-shadow:0 14p
 .wkf-go{font-size:14.5px}
 @media (max-width:900px){.wkf{grid-template-columns:1fr;gap:18px;padding:16px 16px 22px}}
 .mw-media .yt-loop-box{display:block}.mw-media .yt-loop-box iframe{top:-40%;left:-14%;width:128%;height:180%}
+.pj-jump{display:flex;align-items:center;gap:10px;margin-top:14px;font-size:15px;color:#9AA592}
+.pj-jump button{-webkit-appearance:none;appearance:none;background:none;border:0;padding:4px 2px;font:600 15px/1.2 var(--f-body);color:#2F5A23;border-bottom:1.5px solid transparent;cursor:pointer}
+.pj-jump button:hover,.pj-jump button:focus-visible{border-bottom-color:#2F5A23}
+.pj-pov{display:grid;gap:14px;margin-top:96px;scroll-margin-top:90px}.pj-pov-d{margin:0 0 14px;font-size:17px;color:#7D857A}
+#pjList{scroll-margin-top:90px}
 </style>
 <title>Ari Huang Portfolio</title>
 <link rel="preconnect" href="https://www.youtube-nocookie.com"><link rel="preconnect" href="https://i.ytimg.com"><link rel="preconnect" href="https://www.youtube.com"><link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1024,7 +1029,7 @@ html,body{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3
     <a class="navlink" href="#work" data-nav="work">Work</a>
     <a class="navlink" href="#projects" data-nav="projects">Projects</a>
     <a class="navlink resume-btn nav-dl" href="resume.pdf" download="Ariana_Huang_Resume.pdf" title="Download résumé (PDF)">Résumé<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg></a>
-    <a class="navlink" href="#pov" data-nav="pov">Industry POV</a>
+    
   </div>
 </div></nav>
 
@@ -1514,8 +1519,9 @@ function workView(){
 }
 function projectsView(){
   return `<div class="view">
-  <header class="hero"><span class="label">Projects</span></header>
-  <div class="showcase">${PROJ.map((c,i)=>`
+  <header class="hero pj-hero"><span class="label">Projects</span>
+    <div class="pj-jump" role="navigation" aria-label="On this page"><button type="button" data-jump="pjList">Projects</button><span aria-hidden="true">·</span><button type="button" data-jump="pjPov">Industry POV</button></div></header>
+  <div class="showcase" id="pjList">${PROJ.map((c,i)=>`
     <article class="show${i%2?" flip":""}">
       <div class="show-text">
         <div class="wm-row"><span class="wordmark">${esc(c.name)}</span>${c.status?`<span class="status ${c.status[1]}"><i></i>${esc(c.status[0])}</span>`:""}</div>
@@ -1534,7 +1540,8 @@ function projectsView(){
         <span class="floater">${esc(c.where)} · ${esc(c.when)}</span>
       </a>`}
     </article>`).join("")}
-  </div></div>`;
+  </div><section class="pj-pov" id="pjPov" aria-labelledby="pjPovH"><h2 class="wk-h" id="pjPovH">Industry POV</h2><p class="pj-pov-d">How I think about where markets are going.</p>${povCards()}</section>
+  </div>`;
 }
 const carouselHTML=(label,tint,slides)=>`<div class="carousel${slides.length===1?" single":""}" tabindex="0" aria-roledescription="carousel" aria-label="${esc(label)}">
   <div class="car-track">${slides.map(([src,alt],i)=>`<figure class="car-slide" aria-roledescription="slide" aria-label="${i+1} of ${slides.length}"><div class="stage t-${tint}"><img src="${src}" alt="${esc(alt)}" ${i?'loading="lazy"':''} decoding="async"></div><figcaption>${esc(alt)}</figcaption></figure>`).join("")}</div>
@@ -1756,6 +1763,14 @@ const POV=[
    ["Resilience tools that help property owners plan and fund upgrades, the problem behind Resilus","Wellness products that win on daily habits rather than features, the lesson behind SleepPillow"],
    "Go-to-market for products where the buyer needs a defensible reason to spend."]
 ];
+function povCards(){return `<div class="pov">${POV.map(([t,name,take,money,watch,angle])=>`
+    <article class="panel pov-card t-${t}">
+      <span class="label">${esc(name)}</span>
+      <h2 class="take">${esc(take)}</h2>
+      <div class="pov-row"><b>How the money flows</b><p>${esc(money)}</p></div>
+      <div class="pov-row"><b>What I’m watching</b><ul>${watch.map(w=>`<li>${esc(w)}</li>`).join("")}</ul></div>
+      <div class="pov-row"><b>Where I add value</b><p>${esc(angle)}</p></div>
+    </article>`).join("")}</div>`}
 function povView(){
   return `<div class="view">
   <header class="hero"><span class="label">Industry POV</span>
@@ -2756,13 +2771,14 @@ const app=document.getElementById("app");
 const VIEWS={home:homeView,work:workView,projects:projectsView,resume:resumeView,pov:povView,about:aboutView};
 function route(){
   let h=(location.hash||"#home").slice(1);
-  const OLD={"case-reinvent":"case-executive","case-channels":"case-solutions","case-boostability":"case-growth","case-insights":"case-digital"}; if(OLD[h]) h=OLD[h]; if(h==="now") h="about"; if(h==="interests") h="pov";
+  const OLD={"case-reinvent":"case-executive","case-channels":"case-solutions","case-boostability":"case-growth","case-insights":"case-digital"}; if(OLD[h]) h=OLD[h]; if(h==="now") h="about"; if(h==="interests") h="pov"; let jumpPov=false; if(h==="pov"){h="projects";jumpPov=true}
   let page;
   if(h==="connect"){ if(!app.innerHTML) {app.innerHTML=homeView();setNav("home");bindMatcha()} bindResume(); document.getElementById("connect").scrollIntoView(); return }
   if(VIEWS[h]){app.innerHTML=VIEWS[h]();page=h}
   else if(h.startsWith("case-")&&CASES.some(c=>"case-"+c.id===h&&!c.upcoming)){const c=CASES.find(x=>"case-"+x.id===h);app.innerHTML=caseView(c.id);page=c.kind==="work"?"work":"projects"}
   else {app.innerHTML=aboutView();page="about"}
   setNav(page); window.scrollTo(0,0); bindResume(); bindPath(); bindStack(); bindCarousel(); bindDecks(); bindHand(); bindFlips(); bindTimeline(); bindQuad(); bindAbout(); bindMatcha(); bindLoops(); bindYtLoops();
+  if(jumpPov){const t=document.getElementById("pjPov");if(t)requestAnimationFrame(()=>t.scrollIntoView())}
 }
 function setNav(page){document.querySelectorAll("[data-nav]").forEach(a=>a.toggleAttribute("aria-current",false));const cur=document.querySelector(`[data-nav="${page}"]`);if(cur)cur.setAttribute("aria-current","page")}
 
@@ -2818,6 +2834,8 @@ function bindYtLoops(){const els=[...document.querySelectorAll(".yt-loop:not([da
           try{if(e.target.getCurrentTime()>=st+len)e.target.seekTo(st,true)}catch(_){}},250)},
         onStateChange:e=>{const f=e.target.getIframe();if(e.data===0){e.target.seekTo(st,true);e.target.playVideo();return}if(e.data===1){if(!f.dataset.rev){f.dataset.rev="1";setTimeout(()=>f.classList.add("on"),250)}else f.classList.add("on")}else if(e.data===2||e.data===5||e.data===-1){f.classList.remove("on");e.target.playVideo()}}}})});
   if(window.YT&&YT.Player)go();else{(window._ytq=window._ytq||[]).push(go);if(!window._ytLoading){window._ytLoading=1;const prev=window.onYouTubeIframeAPIReady;window.onYouTubeIframeAPIReady=()=>{prev&&prev();(window._ytq||[]).forEach(f=>f());window._ytq=[]};const sc=document.createElement("script");sc.src="https://www.youtube.com/iframe_api";document.head.appendChild(sc)}}}
+
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-jump]");if(!b)return;const t=document.getElementById(b.dataset.jump);if(t)t.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"start"})});
 </script>
 
 </body>
