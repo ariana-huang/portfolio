@@ -233,6 +233,11 @@ a.pr-card:hover{transform:translateY(-2px);border-color:#4C7A2A;box-shadow:0 14p
 .pj-jump button:hover,.pj-jump button:focus-visible{border-bottom-color:#2F5A23}
 .pj-pov{display:grid;gap:14px;margin-top:96px;scroll-margin-top:90px}.pj-pov-d{margin:0 0 14px;font-size:17px;color:#7D857A}
 #pjList{scroll-margin-top:90px}
+.pj-tabs{display:inline-flex;width:fit-content;justify-self:start;align-self:start;gap:4px;margin-top:16px;padding:4px;border-radius:999px;background:#E3EAD8;border:1px solid #D2DCC4}
+.pj-tabs a{padding:8px 18px;border-radius:999px;font:600 14.5px/1 var(--f-body);color:#4C5848;text-decoration:none;transition:background .2s ease,color .2s ease}
+.pj-tabs a:hover{color:#1F2A1C}.pj-tabs a[aria-current="page"]{background:#1F2A1C;color:#F3F7EC}
+.pj-tabs a:focus-visible{outline:2px solid #4C7A2A;outline-offset:2px}
+.pj-pov{margin-top:8px}
 </style>
 <title>Ari Huang Portfolio</title>
 <link rel="preconnect" href="https://www.youtube-nocookie.com"><link rel="preconnect" href="https://i.ytimg.com"><link rel="preconnect" href="https://www.youtube.com"><link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1517,11 +1522,12 @@ function workView(){
     </a>`).join("")}</div></section>
   </div>`;
 }
-function projectsView(){
+function projectsView(tab){
+  const pov=tab==="pov";
   return `<div class="view">
   <header class="hero pj-hero"><span class="label">Projects</span>
-    <div class="pj-jump" role="navigation" aria-label="On this page"><button type="button" data-jump="pjList">Projects</button><span aria-hidden="true">·</span><button type="button" data-jump="pjPov">Industry POV</button></div></header>
-  <div class="showcase" id="pjList">${PROJ.map((c,i)=>`
+    <nav class="pj-tabs" aria-label="Projects sections"><a href="#projects"${pov?"":' aria-current="page"'}>Projects</a><a href="#pov"${pov?' aria-current="page"':""}>Industry POV</a></nav></header>
+  ${pov?"":`<div class="showcase" id="pjList">${PROJ.map((c,i)=>`
     <article class="show${i%2?" flip":""}">
       <div class="show-text">
         <div class="wm-row"><span class="wordmark">${esc(c.name)}</span>${c.status?`<span class="status ${c.status[1]}"><i></i>${esc(c.status[0])}</span>`:""}</div>
@@ -1540,7 +1546,7 @@ function projectsView(){
         <span class="floater">${esc(c.where)} · ${esc(c.when)}</span>
       </a>`}
     </article>`).join("")}
-  </div><section class="pj-pov" id="pjPov" aria-labelledby="pjPovH"><h2 class="wk-h" id="pjPovH">Industry POV</h2><p class="pj-pov-d">How I think about where markets are going.</p>${povCards()}</section>
+  </div>`}${pov?`<section class="pj-pov" id="pjPov" aria-labelledby="pjPovH"><h2 class="wk-h" id="pjPovH">My take on how these industries work</h2><p class="pj-pov-d">How I think about where markets are going.</p>${povCards()}</section>`:""}
   </div>`;
 }
 const carouselHTML=(label,tint,slides)=>`<div class="carousel${slides.length===1?" single":""}" tabindex="0" aria-roledescription="carousel" aria-label="${esc(label)}">
@@ -2771,14 +2777,14 @@ const app=document.getElementById("app");
 const VIEWS={home:homeView,work:workView,projects:projectsView,resume:resumeView,pov:povView,about:aboutView};
 function route(){
   let h=(location.hash||"#home").slice(1);
-  const OLD={"case-reinvent":"case-executive","case-channels":"case-solutions","case-boostability":"case-growth","case-insights":"case-digital"}; if(OLD[h]) h=OLD[h]; if(h==="now") h="about"; if(h==="interests") h="pov"; let jumpPov=false; if(h==="pov"){h="projects";jumpPov=true}
+  const OLD={"case-reinvent":"case-executive","case-channels":"case-solutions","case-boostability":"case-growth","case-insights":"case-digital"}; if(OLD[h]) h=OLD[h]; if(h==="now") h="about"; if(h==="interests") h="pov"; 
   let page;
   if(h==="connect"){ if(!app.innerHTML) {app.innerHTML=homeView();setNav("home");bindMatcha()} bindResume(); document.getElementById("connect").scrollIntoView(); return }
-  if(VIEWS[h]){app.innerHTML=VIEWS[h]();page=h}
+  if(h==="pov"){app.innerHTML=projectsView("pov");page="projects"}
+  else if(VIEWS[h]){app.innerHTML=VIEWS[h]();page=h}
   else if(h.startsWith("case-")&&CASES.some(c=>"case-"+c.id===h&&!c.upcoming)){const c=CASES.find(x=>"case-"+x.id===h);app.innerHTML=caseView(c.id);page=c.kind==="work"?"work":"projects"}
   else {app.innerHTML=aboutView();page="about"}
   setNav(page); window.scrollTo(0,0); bindResume(); bindPath(); bindStack(); bindCarousel(); bindDecks(); bindHand(); bindFlips(); bindTimeline(); bindQuad(); bindAbout(); bindMatcha(); bindLoops(); bindYtLoops();
-  if(jumpPov){const t=document.getElementById("pjPov");if(t)requestAnimationFrame(()=>t.scrollIntoView())}
 }
 function setNav(page){document.querySelectorAll("[data-nav]").forEach(a=>a.toggleAttribute("aria-current",false));const cur=document.querySelector(`[data-nav="${page}"]`);if(cur)cur.setAttribute("aria-current","page")}
 
