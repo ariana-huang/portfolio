@@ -1486,7 +1486,7 @@ const WKFEAT=["executive","solutions","growth"];
 const WKIND={executive:"Cloud computing",solutions:"Cloud computing",startup:"Cloud computing",digital:"Cloud computing",sales:"Cloud computing",sports:"Cloud computing",growth:"Edtech"};
 const wkKick=c=>`<span class="wk-kickrow"><span class="wkf-kick">${esc(c.name)}</span>${WKIND[c.id]?`<span class="wk-ind">${esc(WKIND[c.id])}</span>`:""}</span>`;
 function workView(){
-  const feat=WKFEAT.map(id=>WORK.find(c=>c.id===id)).filter(Boolean), more=WORK.filter(c=>!WKFEAT.includes(c.id));
+  const feat=WKFEAT.map(id=>WORK.find(c=>c.id===id)).filter(Boolean), more=WORK.filter(c=>!WKFEAT.includes(c.id)).sort((a,b)=>{const o=["startup","sports","digital"];return (o.indexOf(a.id)+99)%99-(o.indexOf(b.id)+99)%99});
   const org=c=>c.org?c.org.name:(c.where||"").split("·")[0].trim();
   return `<div class="view wk-page">
   <section class="wk-sec"><h1 class="wk-h">Featured</h1>
