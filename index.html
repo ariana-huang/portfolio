@@ -227,6 +227,7 @@ a.pr-card:hover{transform:translateY(-2px);border-color:#4C7A2A;box-shadow:0 14p
 .wkf-meta{font-size:14px;line-height:1.5}
 .wkf-go{font-size:14.5px}
 @media (max-width:900px){.wkf{grid-template-columns:1fr;gap:18px;padding:16px 16px 22px}}
+.mw-media .yt-loop-box{display:block}.mw-media .yt-loop-box iframe{top:-40%;left:-14%;width:128%;height:180%}
 </style>
 <title>Ari Huang Portfolio</title>
 <link rel="preconnect" href="https://www.youtube-nocookie.com"><link rel="preconnect" href="https://i.ytimg.com"><link rel="preconnect" href="https://www.youtube.com"><link rel="preconnect" href="https://fonts.googleapis.com">
@@ -2506,8 +2507,8 @@ function homeView(){
   <header class="mh-welcome"><h1>Welcome!</h1><p>Ariana is a marketer focused on creating thoughtful customer experiences, from product to digital to events. Over the past five years at AWS and startups, she’s built B2B experience across marketing and sales, from launches to campaigns.</p><p class="mh-learn"><span class="mh-learn-h">Hover over</span><span class="mh-learn-t">Tap</span> items to get to know me.</p></header>
   <div class="mh-scene2">${SCENE}<div class="mh-tip" id="mhTip" role="status" aria-live="polite"></div></div>
   <section class="mh-works" aria-labelledby="mhWorksH"><h2 id="mhWorksH">Selected works</h2>
-    <div class="mw-grid">${["executive","solutions","resilus","growth"].map(id=>CASES.find(c=>c.id===id)).filter(Boolean).map(c=>{const img=c.tileImg||(c.shots?c.shots[0]:null); const kick=c.kind==="project"?"Project":(c.org?c.org.name:"Work");
-      return `<a class="mw-card" href="#case-${c.id}"><span class="mw-media t-${c.tint}${c.tileImg?" mw-banner":""}">${img?`<img src="${img[0]}" alt="${esc(img[1])}" loading="lazy">`:`<span class="mw-stat">${esc(c.stat||c.name)}</span>`}</span><span class="mw-body"><span class="mw-kick">${esc(kick)} · ${esc(c.name)}</span><span class="mw-hook">${esc(c.hook)}</span><span class="mw-go">Read the case study →</span></span></a>`;}).join("")}</div></section>
+    <div class="mw-grid">${["executive","solutions","resilus","growth"].map(id=>CASES.find(c=>c.id===id)).filter(Boolean).map(c=>{const img=c.tileImg||(c.shots?c.shots[0]:null)||(c.img||null); const kick=c.kind==="project"?"Project":(c.org?c.org.name:"Work");
+      return `<a class="mw-card" href="#case-${c.id}"><span class="mw-media t-${c.tint}${c.tileImg||c.cardLoop?" mw-banner":""}">${c.cardLoop?`<span class="yt-loop-box"><img src="https://i.ytimg.com/vi/${c.cardLoop.id}/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="yt-loop" data-yt="${c.cardLoop.id}" data-start="${c.cardLoop.start}" data-len="${c.cardLoop.len}"></span></span>`:img?`<img src="${img[0]}" alt="${esc(img[1])}" loading="lazy">`:`<span class="mw-stat">${esc(c.stat||c.name)}</span>`}</span><span class="mw-body"><span class="mw-kick">${esc(kick)} · ${esc(c.name)}</span><span class="mw-hook">${esc(c.hook)}</span><span class="mw-go">Read the case study →</span></span></a>`;}).join("")}</div></section>
   <section class="mh-works mh-skills" aria-labelledby="mhSkillsH"><h2 id="mhSkillsH">Skills and tools</h2>
     <div class="ms-grid">
       <div class="ms-group"><span class="ms-label">Marketing skills</span><div class="ms-chips">${["Product marketing","Go-to-market strategy","Product launches","Integrated campaigns","Event marketing","Account-based marketing","Lifecycle email","Content strategy","Copywriting","Partnerships","Cross-functional leadership"].map(x=>`<span class="ms-chip">${x}</span>`).join("")}</div></div>
